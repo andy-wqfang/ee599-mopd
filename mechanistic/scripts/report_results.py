@@ -37,9 +37,11 @@ import random
 import math
 
 if __package__:
+    from . import vllm_stage3_contract as local_vllm
     from .evaluate_domains import file_hash, object_hash, make_tasks, planned_batches
     from .validate_run import check_inventory, is_sha, parse_json, read_json, require
 else:
+    import vllm_stage3_contract as local_vllm
     from evaluate_domains import file_hash, object_hash, make_tasks, planned_batches
     from validate_run import check_inventory, is_sha, parse_json, read_json, require
 
@@ -82,7 +84,7 @@ def read_inputs(path, expect_sha, stage):
     return rows
 
 
-def read_candidate_artifacts(expected, observed, root):
+def read_candidate_artifacts(expected, observed, root, strict_base=False):
     """Pin candidate identity using files, never path names on an ephemeral VM."""
     kind = expected["kind"]
     require(kind in {"baseline", "full", "lora"}, "Unsupported candidate kind")
@@ -118,6 +120,11 @@ def read_candidate_artifacts(expected, observed, root):
         require(observed["model"]["files"] == expected["model_files"] and observed["adapter"] is not None
                 and observed["adapter"]["files"] == files, "Evaluation did not load the validated LoRA and pinned base")
     if kind == "lora":
+        if strict_base:
+            base_files = receipt["base_identity"]["files"]
+            evaluation_files = {k: v for k, v in base_files.items() if k in ("config.json", "generation_config.json",
+                                "special_tokens_map.json") or k.startswith(("tokenizer", "chat_template", "model", "pytorch_model"))}
+            require(evaluation_files == expected["model_files"], "LoRA base config/tokenizer or weights differ from the archive base")
         packed_base_weights = {name: item for name, item in receipt["base_identity"]["files"].items()
                                if name.endswith(".safetensors")}
         evaluated_base_weights = {name: item for name, item in expected["model_files"].items()
@@ -127,6 +134,79 @@ def read_candidate_artifacts(expected, observed, root):
     training_identity["probe"] = {k: receipt["probe"][k] for k in ("dev_sha256", "questions", "boundaries")}
     return {"kind": kind, "run_id": receipt["run_id"], "parameter_identity": identity,
             "validation_sha256": expected["validation_sha256"], "training_identity": training_identity}
+
+
+def vllm_dev_candidate_sha(expected):
+    """Bind a dev result to science identity, not a mutable report roster/path."""
+    kind = expected["kind"]
+    fields = (("kind", "model_files") if kind == "baseline" else
+              ("kind", "run_id", "validation_sha256", "frozen_config_sha256", "model_files") if kind == "lora" else
+              ("kind", "run_id", "validation_sha256", "frozen_config_sha256"))
+    return object_hash({key: expected[key] for key in fields})
+
+
+def validate_vllm_final_roster(spec, root):
+    """Validate all finalist/archive metadata before accessing any scored input."""
+    required = {"stage", "engine_profile", "data", "data_sha256", "protocol_sha256", "runtime_sha256", "candidates"}
+    require(isinstance(spec, dict) and required <= set(spec) <= required | {"bootstrap_draws", "bootstrap_seed"}
+            and spec["stage"] == "final" and spec["engine_profile"] in local_vllm.PROFILES
+            and all(is_sha(spec[key]) for key in ("data_sha256", "protocol_sha256", "runtime_sha256"))
+            and isinstance(spec["data"], str) and spec["data"]
+            and type(spec.get("bootstrap_draws", 2000)) is int and spec.get("bootstrap_draws", 2000) > 0
+            and type(spec.get("bootstrap_seed", 1701)) is int and spec.get("bootstrap_seed", 1701) >= 0
+            and isinstance(spec["candidates"], dict) and len(spec["candidates"]) >= 2,
+            "Invalid frozen vLLM final roster schema")
+    data_path = (root / spec["data"]).resolve()
+    destinations, training, run_ids = set(), [], set()
+    for name, expected in spec["candidates"].items():
+        require(isinstance(name, str) and name.strip() and isinstance(expected, dict)
+                and isinstance(expected.get("evaluation"), str) and expected["evaluation"], "Invalid frozen finalist name/path")
+        destination = (root / expected["evaluation"]).resolve()
+        require(destination not in destinations and destination != data_path
+                and destination not in data_path.parents, "Duplicate or unsafe finalist output path")
+        destinations.add(destination)
+        kind = expected.get("kind")
+        base = {"kind", "evaluation"}
+        trained = {"run_id", "validation", "validation_sha256", "frozen_config_sha256", "archive_receipt", "archive_receipt_sha256"}
+        if kind == "baseline":
+            require(set(expected) == base | {"model_files"}, "Invalid baseline finalist schema")
+            check_inventory(expected["model_files"], "full")
+            continue
+        require(kind in {"full", "lora"} and set(expected) == base | trained | ({"model_files"} if kind == "lora" else set()),
+                "Invalid trained finalist schema")
+        require(isinstance(expected["run_id"], str) and expected["run_id"] and expected["run_id"] not in run_ids
+                and all(isinstance(expected[k], str) and expected[k] for k in ("validation", "archive_receipt"))
+                and all(is_sha(expected[k]) for k in ("validation_sha256", "frozen_config_sha256", "archive_receipt_sha256")),
+                "Invalid finalist validation/pack pins or duplicate training run")
+        run_ids.add(expected["run_id"])
+        validation, archive = ((root / expected[k]).resolve() for k in ("validation", "archive_receipt"))
+        require(validation != archive and data_path not in {validation, archive}
+                and file_hash(validation) == expected["validation_sha256"]
+                and file_hash(archive) == expected["archive_receipt_sha256"], "Frozen finalist validation or archive receipt changed")
+        receipt, proof = read_json(validation), read_json(archive)
+        files = receipt["checkpoint_files"]
+        observed = {"model": {"files": files if kind == "full" else expected["model_files"]},
+                    "adapter": {"files": files} if kind == "lora" else None}
+        training.append(read_candidate_artifacts(expected, observed, root, strict_base=True)["training_identity"])
+        digest_key = "student_sha256" if kind == "full" else "adapter_sha256"
+        stored = proof["archive"]
+        require(receipt["archive_receipt_sha256"] == expected["archive_receipt_sha256"]
+                and proof["format"] == 1 and proof["run_id"] == expected["run_id"] and proof["parameterization"] == kind
+                and proof["purpose"] == "weights-only evaluation backup"
+                and proof["exact_resume_supported"] is False and proof["base"] == receipt["base_identity"]
+                and receipt["checkpoint_label"] in {"final", "batch-00008"}
+                and proof["checkpoint_relative_path"] == f'checkpoints/{receipt["checkpoint_label"]}'
+                and proof["checkpoint_identity"]["completed_rollout_batches"] == 8
+                and proof["checkpoint_identity"]["optimizer_steps"] == 32
+                and proof["checkpoint_identity"][digest_key] == receipt["parameter_identity"][digest_key]
+                and proof["run_metadata_sha256"] == {k: receipt["run_file_sha256"][k] for k in ("status.json", "resolved_config.json")}
+                and all(proof["reconstructed_files"].get(k) == v for k, v in files.items())
+                and proof["reconstructed_files"]["checkpoint_receipt.json"]["sha256"] == receipt["checkpoint_receipt_sha256"]
+                and isinstance(stored["name"], str) and Path(stored["name"]).name == stored["name"]
+                and type(stored["bytes"]) is int and stored["bytes"] > 0 and is_sha(stored["sha256"])
+                and proof["codec"] == ("MOPD-checkpoint-delta-v1+gzip" if kind == "full" else "tar+gzip"),
+                "Frozen finalist archive identity differs from validated checkpoint")
+    require(not training or all(t == training[0] for t in training), "Frozen roster mixes training schedules, sources, or backends")
 
 
 def runtime_key(runtime):
@@ -139,6 +219,12 @@ def runtime_key(runtime):
             and all(is_sha(key[field]) for field in ("chat_template_sha256", "tokenizer_vocab_sha256")),
             "Incomplete evaluator runtime identity")
     return key
+
+
+def validate_vllm_analysis_sources(protocol):
+    require(protocol["sources"]["reporter"] == file_hash(__file__)
+            and protocol["sources"]["training_validator"] == file_hash(local_vllm.VALIDATOR_SOURCE),
+            "Executed vLLM report or training validator differs from frozen analysis code")
 
 
 def unclosed_think(text):
@@ -192,11 +278,28 @@ def score_item(item, source, eos_ids):
             "passed_instructions": sum(checks), "instructions": len(checks)}
 
 
-def read_evaluation(directory, expected, root, rows, data_hash, stage):
+def read_evaluation(directory, expected, root, rows, data_hash, stage, engine_profile=None,
+                    frozen_spec_sha=None, candidate_name=None):
     manifest = read_json(directory / "manifest.json")
     summary = read_json(directory / "summary.json")
-    runtime = runtime_key(read_json(directory / "runtime.json"))
+    raw_runtime = read_json(directory / "runtime.json")
     protocol = manifest["protocol"]
+    engine = protocol.get("engine")
+    if engine is None:
+        require(engine_profile in (None, "hf"), "Explicit evaluation engine does not match HF")
+        runtime = runtime_key(raw_runtime)
+    else:
+        require(engine_profile in local_vllm.PROFILES and engine.get("profile") == engine_profile,
+                "vLLM evaluation needs an explicit matching spec engine profile")
+        local_vllm.validate_protocol(protocol, stage, data_hash)
+        validate_vllm_analysis_sources(protocol)
+        runtime = local_vllm.validate_runtime(raw_runtime, protocol)
+        require(stage != "final" or (is_sha(frozen_spec_sha) and manifest["frozen_final_spec_sha256"] == frozen_spec_sha
+                and manifest["candidate"] == candidate_name
+                and manifest["expected_runtime_sha256"] == object_hash(runtime)), "Final result differs from its externally frozen spec")
+        require(stage != "dev" or (is_sha(manifest["dev_spec_sha256"])
+                and manifest["dev_candidate_sha256"] == vllm_dev_candidate_sha(expected)
+                and manifest["candidate"] == candidate_name), "Development result differs from its pinned candidate identity")
     phash, mhash = object_hash(protocol), object_hash(manifest)
     repeats = 1 if stage == "dev" else 8
     require(manifest["schema_version"] == 1 and protocol["data_sha256"] == data_hash
@@ -205,7 +308,7 @@ def read_evaluation(directory, expected, root, rows, data_hash, stage):
             "Incorrect comparison protocol or sampling")
     if stage == "final":
         require(all(protocol[key] == val for key, val in FINAL_DECODER.items()), "Final decoder policy differs")
-    identity = read_candidate_artifacts(expected, manifest["artifacts"], root)
+    identity = read_candidate_artifacts(expected, manifest["artifacts"], root, strict_base=engine is not None)
     settings = {"data_sha256", "math_samples_per_prompt", "if_samples_per_prompt",
                 "math_max_new_tokens", "if_max_new_tokens", "max_prompt_tokens", "seed",
                 "math_temperature", "if_temperature", "top_p", "top_k", "batch_sizes",
@@ -218,8 +321,29 @@ def read_evaluation(directory, expected, root, rows, data_hash, stage):
                     for domain in DOMAINS), "Incomplete frozen decoder/scorer protocol")
     task_list = make_tasks(list(rows.values()), repeats)
     tasks = {task["request_id"]: task for task in task_list}
-    planned = {task["request_id"]: (seed, [item["request_id"] for item in batch])
-               for batch, seed in planned_batches(task_list, protocol["batch_sizes"], protocol["seed"]) for task in batch}
+    if engine is None:
+        planned = {task["request_id"]: (seed, [item["request_id"] for item in batch])
+                   for batch, seed in planned_batches(task_list, protocol["batch_sizes"], protocol["seed"]) for task in batch}
+    else:
+        plan = local_vllm.validate_plan(read_json(directory / "request-plan.json"), manifest, task_list)
+        rhash = object_hash(runtime)
+        require(summary["engine_profile"] == engine_profile and summary["runtime_sha256"] == rhash
+                and summary["request_plan_sha256"] == manifest["request_plan_sha256"]
+                and summary["responses_sha256"] == file_hash(directory / "responses.jsonl"),
+                "vLLM runtime, request plan, or response file differs from summary")
+        state = read_json(directory / "state.json")
+        require(state["phase"] == "complete" and state["manifest_sha256"] == mhash, "Uncommitted vLLM result")
+        observed_adapter = manifest["artifacts"]["adapter"]
+        require(manifest["artifacts"]["evaluated_adapter_policy"] == (local_vllm.ADAPTER if observed_adapter else None)
+                and manifest["artifacts"]["model_content_sha256"] == object_hash(manifest["artifacts"]["model"]["files"])
+                and (not observed_adapter or manifest["artifacts"]["adapter_base_sha256"] ==
+                     manifest["artifacts"]["model_content_sha256"]), "vLLM adapter precision or base identity differs")
+        planned = {}
+        for index, chunk in local_vllm.committed(directory, manifest, runtime, plan, complete=True):
+            batch = plan[index]
+            ids = [r["request_id"] for r in batch]
+            for req, raw_item in zip(batch, chunk["rows"], strict=True):
+                planned[req["request_id"]] = (index, ids, req, raw_item)
     require(summary["manifest_sha256"] == mhash and summary["status"] == "complete"
             and summary["resolved_responses"] == summary["expected_responses"] == len(tasks),
             "Evaluation incomplete or summary identity mismatch")
@@ -239,8 +363,22 @@ def read_evaluation(directory, expected, root, rows, data_hash, stage):
                     and type(sample) is int and sample == task["sample_index"]
                     and item["id"] == source["id"] and item["domain"] == domain
                     and item["prompt"] == source["prompt"]
-                    and (item["batch_seed"], item["batch_request_ids"]) == planned[key]
                     and is_sha(item["prompt_token_ids_sha256"]), "Response differs from frozen input, manifest or batch plan")
+            if engine is None:
+                require((item["batch_seed"], item["batch_request_ids"]) == planned[key], "HF batch seed or request order differs")
+            else:
+                index, ids, req, raw_item = planned[key]
+                require("batch_seed" not in item and item["attempt"] == 1 and item["request_status"] == "resolved"
+                        and item["engine_profile"] == engine_profile and item["runtime_sha256"] == rhash
+                        and (item["chunk_index"], item["batch_request_ids"]) == (index, ids)
+                        and item["request_seed"] == req["seed"]
+                        and item["prompt_token_ids_sha256"] == req["prompt_token_ids_sha256"]
+                        and item["prompt_tokens"] == len(req["prompt_token_ids"])
+                        and item["checker_prefix"] == req["checker_prefix"]
+                        and item["generation_template_suffix"] == req["template_suffix"]
+                        and all(item[k] == raw_item[k] for k in ("generated_token_ids", "finish_reason",
+                              "engine_request_id", "engine_finish_reason", "engine_stop_reason")),
+                        "vLLM response differs from request seed, prompt, or committed trajectory")
             if item["request_status"] == "interrupted":
                 require(item["verification"]["status"] == "interrupted" and item["finish_reason"] == "wall_time_limit",
                         "Inconsistent interrupted response")
@@ -263,6 +401,8 @@ def read_evaluation(directory, expected, root, rows, data_hash, stage):
         question_scores[key] = sum(x["correct"] for x in samples.values()) / len(samples)
     report = {"benchmarks": {}, "domains": {}, "manifest_sha256": mhash,
               "responses_sha256": file_hash(directory / "responses.jsonl"), "identity": identity}
+    if engine is not None:
+        report["request_plan_sha256"] = manifest["request_plan_sha256"]
     for (domain, name), items in sorted(per_group.items()):
         group = f"{domain}/{name}"
         count = sum((r["domain"], benchmark(r)) == (domain, name) for r in rows.values())
@@ -395,9 +535,20 @@ def build_report(spec_path, frozen_final_sha=None):
                 and is_sha(spec.get("protocol_sha256")) and is_sha(spec.get("runtime_sha256")),
                 "Final report requires the externally frozen roster/spec, protocol and runtime hashes")
     root = spec_path.resolve().parent
+    if spec.get("engine_profile") in local_vllm.PROFILES:
+        if stage == "dev":
+            local_vllm.validate_development_data(root / spec["data"], spec["data_sha256"])
+        else:
+            validate_vllm_final_roster(spec, root)
+            for expected in spec["candidates"].values():
+                manifest = read_json(root / expected["evaluation"] / "manifest.json")
+                protocol = manifest["protocol"]
+                local_vllm.validate_protocol(protocol, "final", spec["data_sha256"])
+                require(object_hash(protocol) == spec["protocol_sha256"], "Final candidate protocol differs from frozen spec")
+                validate_vllm_analysis_sources(protocol)
     rows = read_inputs(root / spec["data"], spec["data_sha256"], stage)
     models, scores = {}, {}
-    protocol_hash, common_runtime = None, None
+    protocol_hash, common_runtime, common_plan = None, None, None
     roster = spec["candidates"]
     require(isinstance(roster, dict) and len(roster) >= 2, "A paired report needs at least two candidates")
     seen_evaluations = set()
@@ -406,10 +557,13 @@ def build_report(spec_path, frozen_final_sha=None):
         require(directory not in seen_evaluations, "Evaluation directory listed twice")
         seen_evaluations.add(directory)
         protocol, runtime, scores[name], models[name] = read_evaluation(
-            directory, expected, root, rows, spec["data_sha256"], stage)
+            directory, expected, root, rows, spec["data_sha256"], stage, spec.get("engine_profile"),
+            spec_sha, name)
         if protocol_hash is None:
             protocol_hash, common_runtime = protocol, runtime
+            common_plan = models[name].get("request_plan_sha256")
         require(protocol == protocol_hash and runtime == common_runtime, "Comparison uses mixed protocols or backends")
+        require(models[name].get("request_plan_sha256") == common_plan, "Comparison uses differing vLLM request plans")
     require(spec.get("protocol_sha256", protocol_hash) == protocol_hash
             and spec.get("runtime_sha256", object_hash(common_runtime)) == object_hash(common_runtime),
             "Protocol or runtime differs from the frozen reporting spec")

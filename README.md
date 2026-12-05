@@ -25,25 +25,39 @@ optimizer weights are excluded from Git.
 
 ## Mechanistic follow-up
 
+The [AGY handoff](mechanistic/AGY_HANDOFF.md) records the December 5, 2026
+11:40 UTC / 20:40 KST snapshot. Both full H1 cells at `1e-6`
+([C100](mechanistic/analysis/stage2-h1-full-c100/README.md) and
+[C000](mechanistic/analysis/stage2-h1-full-c000/README.md)) and the
+[unfrozen H2 C100 at `3e-6`](mechanistic/analysis/stage2-h2-full-c100-lr3e6/README.md)
+finished eight training batches and have verified local weights-only backups.
+The matched frozen H2 cell was still training. Same-A100 LoRA C100 and full
+C101 were queued behind verified H2 completion and live budget gates, not running.
 
-The [AGY handoff](mechanistic/AGY_HANDOFF.md) describes the current experiment state.
-All six [Stage 1A full-screen probes](mechanistic/analysis/stage1a-full/FULL-READOUT.md) completed.
-The [replay EOS-rank analysis](mechanistic/analysis/stage1a-full/REPLAY-EOS-RANK.md) separates
-EOS outranking close from EOS being the top token.
-The [Hugging Face decoder timing pilot](mechanistic/analysis/decoder-cost-hf/README.md)
-was censored and is not a throughput estimate or a selection result.
+The RTX 3090 [production dev restart proof](mechanistic/evals/vllm-stage3-graph-r2-dev-r3/proof-completion.json)
+completed all 256 MixSFT requests after a controlled interruption. The first
+scientific dev candidate, full C100 at `1e-6`, was in progress on the separately
+released [dev-only route](mechanistic/host/LOCAL_STAGE3_DEV_EXTENSION.md). The
+six-candidate [selection rule](mechanistic/DEV_SELECTION_RULE.md) and
+[scheduling clarification](mechanistic/DEV_SELECTION_SCHEDULING.md) were fixed
+before the MixSFT proof completed. The sealed test was not accessed.
 
-The [first H1 C100 cell](mechanistic/analysis/stage2-h1-full-c100/README.md) completed eight batches and its local
-weights-only evaluation archive was verified. The remaining scientific grid is
-not reported as complete, and the final held-out test remains sealed.
+The [interim synthesis](mechanistic/analysis/interim-synthesis/README.md)
+separates prefix preservation, content recovery, and accuracy. The
+[tied-matrix audit](mechanistic/analysis/TIED_EMBEDDING_AUDIT.md) documents the
+weight comparison and the independent exact-equality gate for the frozen export.
+See [execution decisions](mechanistic/EXECUTION_DECISIONS.md) for allocation and
+control-training priorities.
 
-See the [local full Stage 1B readout](mechanistic/analysis/stage1b-local-full/report.md) for the matched RTX 3090 analysis.
+In the local research checkout with offline fixtures and CUDA hidden, the full
+mechanistic `tests/` suite passed 79 tests
+and the separate tied-matrix audit suite passed 7.
+Neither run was a new GPU or sealed-test evaluation.
 
-This source snapshot passed 57 local CPU tests.
-
-Source, curated figures, and derived analysis are included. Checkpoint bytes, raw
-trajectories/responses, local PNGs, runtime logs, credentials, and sealed test inputs
-are excluded from this update.
+This source update includes curated readouts, hash inventories, and the restart
+proof receipt. It adds no raw prompts, token streams, checkpoint bytes, runtime
+logs, credentials, or sealed inputs. Previously tracked files are retained.
+The handoff also links to operator-only evidence and paths not held in GitHub.
 
 ## Start in Colab
 

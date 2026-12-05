@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "outcome": "descriptive_only",
+  "run_id": "full-C100-lr1e6-seed29",
+  "freeze_embeddings": false,
+  "checkpoint_identity": {
+    "checkpoint_format": 1,
+    "completed_rollout_batches": 8,
+    "optimizer_steps": 32,
+    "student_sha256": "14b445f69e7550564fa1dce4b4e67824d0cebfa1b3db394beabf91bcf8d3181b"
+  },
+  "pack_receipt_sha256": "50003591813f9af467d0b703caf557dda20bda710cecf54490f4c498feeb1890",
+  "resolved_config_sha256": "b9ecb0534da6c443d4da0fcd489b9ec4e923c02556b14f52eac9fe7fb68b7086",
+  "base_revision": "c9e7bad031667828656ead188d7e8ea162c048a4",
+  "model_lock_sha256": "15e1dd847de8ca920c1186dc8553294c2a3a30bfb7d6334c61195d98054c1301",
+  "verified_base_files": {
+    "model.safetensors": {
+      "bytes": 6675571824,
+      "sha256": "b5d4c1d8ae80f5b9086ef460ff1b63746e729beea7571b769f438ebd1d29f1c3"
+    },
+    "chat_template.jinja": {
+      "bytes": 5430,
+      "sha256": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47"
+    },
+    "config.json": {
+      "bytes": 2078,
+      "sha256": "487d07a23a948bc2ebfcc44444ed56d59be7ba4dd0a8a16d548f0ac1ab94c92f"
+    },
+    "generation_config.json": {
+      "bytes": 116,
+      "sha256": "81864abfa53c437fd5433e4bd3f5be198ea866b34ae937913f0ef454c473952d"
+    },
+    "special_tokens_map.json": {
+      "bytes": 289,
+      "sha256": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515"
+    },
+    "tokenizer.json": {
+      "bytes": 17208861,
+      "sha256": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5"
+    },
+    "tokenizer_config.json": {
+      "bytes": 50476,
+      "sha256": "509a0fd132a5b270e5f2661693fec2467c5c35da12aa856359dc2f8630c2fb5e"
+    }
+  },
+  "verified_checkpoint_files": {
+    "chat_template.jinja": {
+      "bytes": 5430,
+      "sha256": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47"
+    },
+    "checkpoint_receipt.json": {
+      "bytes": 320,
+      "sha256": "646a36eecf17aa42c738e67303d330139e4c29bd4e6718d9b14f1f966336fdbe"
+    },
+    "config.json": {
+      "bytes": 2080,
+      "sha256": "d06cc5f1337d0f7484be720d36a0feef3683b6138a18f5870521e9fbca993eed"
+    },
+    "generation_config.json": {
+      "bytes": 117,
+      "sha256": "3fc9ce3b4ade6bc1c1c4b4099575e3bec808ff2b9607a23698c4b44002c14ddf"
+    },
+    "model.safetensors": {
+      "bytes": 6150235096,
+      "sha256": "eb18aecb3481990e70046728f15b012ad1be7770c55931945054d3b83e053cbb"
+    },
+    "tokenizer.json": {
+      "bytes": 17208861,
+      "sha256": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5"
+    },
+    "tokenizer_config.json": {
+      "bytes": 354,
+      "sha256": "6d2332a6530b9e45d3da3535b943e8f63b4585b56182f29da3f60dc3f469a74e"
+    }
+  },
+  "estimate_definition": "Changes count distinct stored element bits. Updates use checkpoint minus base in float64. Relative update L2 is the update norm divided by the base norm (null if zero).",
+  "scope": "Descriptive checkpoint differences only. The matrix is tied across input embeddings and output projection, and hidden states can also change. These differences do not isolate a causal output-row effect, establish intermediate training behavior, or measure evaluation performance.",
+  "shape": [
+    128256,
+    2048
+  ],
+  "safetensors_dtype": "BF16",
+  "base_serialized_names": {
+    "lm_head.weight": "model.safetensors",
+    "model.embed_tokens.weight": "model.safetensors"
+  },
+  "checkpoint_serialized_names": {
+    "model.embed_tokens.weight": "model.safetensors"
+  },
+  "whole_matrix": {
+    "elements": 262668288,
+    "bitwise_changed_elements": 885252,
+    "changed_element_fraction": 0.003370227927933196,
+    "bitwise_equal": false,
+    "base_l2": 2672.0400724446718,
+    "checkpoint_l2": 2672.040072416854,
+    "update_l2": 0.0070975418186672995,
+    "relative_update_l2": 2.6562258148223427e-06,
+    "update_rms": 4.379294364830292e-07,
+    "mean_abs_update": 2.0763538765535647e-08,
+    "max_abs_update": 6.103515625e-05
+  },
+  "token_rows": {
+    "128002": {
+      "elements": 2048,
+      "bitwise_changed_elements": 90,
+      "changed_element_fraction": 0.0439453125,
+      "bitwise_equal": false,
+      "base_l2": 7.692310165570513,
+      "checkpoint_l2": 7.6923099290550825,
+      "update_l2": 0.00016666396637199957,
+      "relative_update_l2": 2.1666308662118108e-05,
+      "update_rms": 3.6827881500339878e-06,
+      "mean_abs_update": 6.793998181819916e-07,
+      "max_abs_update": 3.0517578125e-05
+    },
+    "128003": {
+      "elements": 2048,
+      "bitwise_changed_elements": 87,
+      "changed_element_fraction": 0.04248046875,
+      "bitwise_equal": false,
+      "base_l2": 7.679233953084797,
+      "checkpoint_l2": 7.679233908699119,
+      "update_l2": 0.0001364556406778995,
+      "relative_update_l2": 1.776943397109088e-05,
+      "update_rms": 3.015272151703051e-06,
+      "mean_abs_update": 5.71482814848423e-07,
+      "max_abs_update": 3.0517578125e-05
+    },
+    "128012": {
+      "elements": 2048,
+      "bitwise_changed_elements": 87,
+      "changed_element_fraction": 0.04248046875,
+      "bitwise_equal": false,
+      "base_l2": 7.695151347670146,
+      "checkpoint_l2": 7.695150723650127,
+      "update_l2": 0.00022072564913161365,
+      "relative_update_l2": 2.8683730723300532e-05,
+      "update_rms": 4.877393852586456e-06,
+      "mean_abs_update": 9.424984455108643e-07,
+      "max_abs_update": 3.0517578125e-05
+    },
+    "33413": {
+      "elements": 2048,
+      "bitwise_changed_elements": 80,
+      "changed_element_fraction": 0.0390625,
+      "bitwise_equal": false,
+      "base_l2": 4.85945821646937,
+      "checkpoint_l2": 4.859457895760278,
+      "update_l2": 0.00018132606807569928,
+      "relative_update_l2": 3.731405024970899e-05,
+      "update_rms": 4.006777885694391e-06,
+      "mean_abs_update": 7.26897269487381e-07,
+      "max_abs_update": 3.0517578125e-05
+    },
+    "198": {
+      "elements": 2048,
+      "bitwise_changed_elements": 58,
+      "changed_element_fraction": 0.0283203125,
+      "bitwise_equal": false,
+      "base_l2": 6.938232140208292,
+      "checkpoint_l2": 6.93823210673477,
+      "update_l2": 0.00011391803143554997,
+      "relative_update_l2": 1.641888439785326e-05,
+      "update_rms": 2.5172566414843645e-06,
+      "mean_abs_update": 3.584617616070318e-07,
+      "max_abs_update": 3.0517578125e-05
+    }
+  }
+}
