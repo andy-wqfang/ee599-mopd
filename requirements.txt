@@ -1,0 +1,20 @@
+# Keep the CUDA-enabled torch supplied by Colab. Prior GPU run: torch 2.13.0+cu130.
+# Installs against that preinstalled torch; do not use --upgrade on the whole runtime.
+transformers==5.19.0
+peft==0.21.2
+# Keep compatibility with Colab's datasets 4.8.5, which requires hub <2.
+huggingface-hub==1.33.0
+accelerate==1.15.0
+safetensors==0.8.0
+tokenizers==0.23.3
+
+# Official math, Nemotron, IFEval, and IFBench runtime dependencies.
+math-verify==0.9.0
+antlr4-python3-runtime==4.13.2
+nltk==3.10.4
+langdetect==1.0.9
+immutabledict==4.3.1
+emoji==2.16.0
+syllapy==0.8.0
+absl-py==2.5.1
+pandas>=2.2,<4

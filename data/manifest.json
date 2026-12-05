@@ -1,0 +1,44 @@
+{
+  "source": {
+    "repo": "BytedTsinghua-SIA/Open-MOPD-Data",
+    "resolved_revision": "9e897efe3257599d4300e2d5ee865a1cc714af87",
+    "source_files": {
+      "rl_prompt_mix/train.parquet": {
+        "sha256": "5243f3e61e7c0841a102389e509bd0822405c27f949e4d04cb7dd1615d4e5b2e",
+        "bytes": 935454839
+      }
+    }
+  },
+  "selection": "stable SHA256 priority, no model scores; normalized exact question deduplication",
+  "selection_seed": 599,
+  "decontamination_limit": "NFKC/casefold/whitespace exact text matching; not semantic paraphrase detection",
+  "files": {
+    "dev.jsonl": {
+      "bytes": 726118,
+      "sha256": "1e50259d4c789cf5f3ae3bb57e6e1a9ef08f62e136808aa929457a366db2eb25",
+      "rows": 256,
+      "domains": {
+        "math": 128,
+        "if": 128
+      }
+    },
+    "screen.jsonl": {
+      "bytes": 150922,
+      "sha256": "8bfb68a4aaf9fad0208f6d46ae8a3b15809f336e468d646195bc51317fe0f071",
+      "rows": 48,
+      "domains": {
+        "math": 16,
+        "if": 32
+      }
+    },
+    "train.jsonl": {
+      "bytes": 2973421,
+      "sha256": "59159fa3a14fd5b78ef55ccab1691bf55189ac640d0f28d0cde4ac79f4778612",
+      "rows": 1024,
+      "domains": {
+        "math": 512,
+        "if": 512
+      }
+    }
+  }
+}
