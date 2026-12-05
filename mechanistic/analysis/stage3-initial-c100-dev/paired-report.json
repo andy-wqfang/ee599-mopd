@@ -1,0 +1,514 @@
+{
+  "comparison_protocol_sha256": "074f79e16bdb3d736b6b8bcb4f99691dfb6f6fd027e91c8c10423e94e67b420e",
+  "data_sha256": "1e50259d4c789cf5f3ae3bb57e6e1a9ef08f62e136808aa929457a366db2eb25",
+  "dev_rank_by_domain_mean": [
+    "full-C100-lr1e6-seed29",
+    "MixSFT"
+  ],
+  "estimand": "Mean correctness per question; question-weighted within domain; equal-domain macro.",
+  "paired": [
+    {
+      "candidate": "full-C100-lr1e6-seed29",
+      "difference": {
+        "domain_mean": {
+          "ci95": [
+            -0.02734375,
+            0.08984375
+          ],
+          "estimate": 0.03125
+        },
+        "if": {
+          "ci95": [
+            0.0234375,
+            0.1796875
+          ],
+          "estimate": 0.1015625
+        },
+        "if/nemotron_if_rl": {
+          "ci95": [
+            0.0234375,
+            0.1796875
+          ],
+          "estimate": 0.1015625
+        },
+        "math": {
+          "ci95": [
+            -0.11738281249999999,
+            0.0390625
+          ],
+          "estimate": -0.0390625
+        },
+        "math/math_dapo_boxed": {
+          "ci95": [
+            -0.11738281249999999,
+            0.0390625
+          ],
+          "estimate": -0.0390625
+        }
+      },
+      "reference": "MixSFT"
+    }
+  ],
+  "publication_copy": {
+    "only_top_level_runtime_inventory_omitted": true,
+    "source_sha256": "cd220324f13864aaa6ab166852c5a52b47dda4a034676ea205d63fad5b1e2ac9"
+  },
+  "results": {
+    "MixSFT": {
+      "benchmarks": {
+        "if/nemotron_if_rl": {
+          "accuracy": 0.4375,
+          "content_ok": {
+            "count": 56,
+            "n": 128,
+            "rate": 0.4375
+          },
+          "correct_responses": 56,
+          "eos": {
+            "count": 115,
+            "n": 128,
+            "rate": 0.8984375
+          },
+          "questions": 128,
+          "responses": 128,
+          "strict_instruction_accuracy": {
+            "correct": 197,
+            "n": 296,
+            "rate": 0.6655405405405406
+          },
+          "think_format_ok": {
+            "count": 128,
+            "n": 128,
+            "rate": 1.0
+          },
+          "token_cap": {
+            "count": 13,
+            "n": 128,
+            "rate": 0.1015625
+          },
+          "unclosed_think": {
+            "count": 0,
+            "n": 128,
+            "rate": 0.0
+          }
+        },
+        "math/math_dapo_boxed": {
+          "accuracy": 0.359375,
+          "correct_responses": 46,
+          "eos": {
+            "count": 51,
+            "n": 128,
+            "rate": 0.3984375
+          },
+          "questions": 128,
+          "responses": 128,
+          "token_cap": {
+            "count": 77,
+            "n": 128,
+            "rate": 0.6015625
+          },
+          "unclosed_think": {
+            "count": 72,
+            "n": 128,
+            "rate": 0.5625
+          }
+        }
+      },
+      "domains": {
+        "if": {
+          "accuracy": 0.4375,
+          "content_ok": {
+            "count": 56,
+            "n": 128,
+            "rate": 0.4375
+          },
+          "correct_responses": 56,
+          "eos": {
+            "count": 115,
+            "n": 128,
+            "rate": 0.8984375
+          },
+          "pooled_question_accuracy": 0.4375,
+          "questions": 128,
+          "responses": 128,
+          "strict_if_accuracy": 0.4375,
+          "strict_instruction_accuracy": {
+            "correct": 197,
+            "n": 296,
+            "rate": 0.6655405405405406
+          },
+          "think_format_ok": {
+            "count": 128,
+            "n": 128,
+            "rate": 1.0
+          },
+          "token_cap": {
+            "count": 13,
+            "n": 128,
+            "rate": 0.1015625
+          },
+          "unclosed_think": {
+            "count": 0,
+            "n": 128,
+            "rate": 0.0
+          }
+        },
+        "math": {
+          "accuracy": 0.359375,
+          "correct_responses": 46,
+          "eos": {
+            "count": 51,
+            "n": 128,
+            "rate": 0.3984375
+          },
+          "pooled_question_accuracy": 0.359375,
+          "questions": 128,
+          "responses": 128,
+          "token_cap": {
+            "count": 77,
+            "n": 128,
+            "rate": 0.6015625
+          },
+          "unclosed_think": {
+            "count": 72,
+            "n": 128,
+            "rate": 0.5625
+          }
+        }
+      },
+      "identity": {
+        "kind": "baseline",
+        "model_files": {
+          "chat_template.jinja": {
+            "bytes": 5430,
+            "sha256": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47"
+          },
+          "config.json": {
+            "bytes": 2078,
+            "sha256": "487d07a23a948bc2ebfcc44444ed56d59be7ba4dd0a8a16d548f0ac1ab94c92f"
+          },
+          "generation_config.json": {
+            "bytes": 116,
+            "sha256": "81864abfa53c437fd5433e4bd3f5be198ea866b34ae937913f0ef454c473952d"
+          },
+          "model.safetensors": {
+            "bytes": 6675571824,
+            "sha256": "b5d4c1d8ae80f5b9086ef460ff1b63746e729beea7571b769f438ebd1d29f1c3"
+          },
+          "special_tokens_map.json": {
+            "bytes": 289,
+            "sha256": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515"
+          },
+          "tokenizer.json": {
+            "bytes": 17208861,
+            "sha256": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5"
+          },
+          "tokenizer_config.json": {
+            "bytes": 50476,
+            "sha256": "509a0fd132a5b270e5f2661693fec2467c5c35da12aa856359dc2f8630c2fb5e"
+          }
+        }
+      },
+      "manifest_sha256": "290ebfb8bba7a6039ceae687ae823b168bf908e98dedcb507ae7eef8eefce2fb",
+      "request_plan_sha256": "90364509b04375ca9b71a89211010226760cf5f14dc33d2cc55af1f199836f06",
+      "responses_sha256": "43bff7f41d7e303d1e93ea6e5c549ced5743b322b95e44946931e82a4f70f37a",
+      "scores": {
+        "domain_mean": {
+          "ci95": [
+            0.33984375,
+            0.4609375
+          ],
+          "estimate": 0.3984375
+        },
+        "if": {
+          "ci95": [
+            0.359375,
+            0.5234375
+          ],
+          "estimate": 0.4375
+        },
+        "if/nemotron_if_rl": {
+          "ci95": [
+            0.359375,
+            0.5234375
+          ],
+          "estimate": 0.4375
+        },
+        "math": {
+          "ci95": [
+            0.28125,
+            0.4453125
+          ],
+          "estimate": 0.359375
+        },
+        "math/math_dapo_boxed": {
+          "ci95": [
+            0.28125,
+            0.4453125
+          ],
+          "estimate": 0.359375
+        }
+      }
+    },
+    "full-C100-lr1e6-seed29": {
+      "benchmarks": {
+        "if/nemotron_if_rl": {
+          "accuracy": 0.5390625,
+          "content_ok": {
+            "count": 69,
+            "n": 128,
+            "rate": 0.5390625
+          },
+          "correct_responses": 69,
+          "eos": {
+            "count": 122,
+            "n": 128,
+            "rate": 0.953125
+          },
+          "questions": 128,
+          "responses": 128,
+          "strict_instruction_accuracy": {
+            "correct": 223,
+            "n": 296,
+            "rate": 0.7533783783783784
+          },
+          "think_format_ok": {
+            "count": 128,
+            "n": 128,
+            "rate": 1.0
+          },
+          "token_cap": {
+            "count": 6,
+            "n": 128,
+            "rate": 0.046875
+          },
+          "unclosed_think": {
+            "count": 0,
+            "n": 128,
+            "rate": 0.0
+          }
+        },
+        "math/math_dapo_boxed": {
+          "accuracy": 0.3203125,
+          "correct_responses": 41,
+          "eos": {
+            "count": 31,
+            "n": 128,
+            "rate": 0.2421875
+          },
+          "questions": 128,
+          "responses": 128,
+          "token_cap": {
+            "count": 97,
+            "n": 128,
+            "rate": 0.7578125
+          },
+          "unclosed_think": {
+            "count": 95,
+            "n": 128,
+            "rate": 0.7421875
+          }
+        }
+      },
+      "domains": {
+        "if": {
+          "accuracy": 0.5390625,
+          "content_ok": {
+            "count": 69,
+            "n": 128,
+            "rate": 0.5390625
+          },
+          "correct_responses": 69,
+          "eos": {
+            "count": 122,
+            "n": 128,
+            "rate": 0.953125
+          },
+          "pooled_question_accuracy": 0.5390625,
+          "questions": 128,
+          "responses": 128,
+          "strict_if_accuracy": 0.5390625,
+          "strict_instruction_accuracy": {
+            "correct": 223,
+            "n": 296,
+            "rate": 0.7533783783783784
+          },
+          "think_format_ok": {
+            "count": 128,
+            "n": 128,
+            "rate": 1.0
+          },
+          "token_cap": {
+            "count": 6,
+            "n": 128,
+            "rate": 0.046875
+          },
+          "unclosed_think": {
+            "count": 0,
+            "n": 128,
+            "rate": 0.0
+          }
+        },
+        "math": {
+          "accuracy": 0.3203125,
+          "correct_responses": 41,
+          "eos": {
+            "count": 31,
+            "n": 128,
+            "rate": 0.2421875
+          },
+          "pooled_question_accuracy": 0.3203125,
+          "questions": 128,
+          "responses": 128,
+          "token_cap": {
+            "count": 97,
+            "n": 128,
+            "rate": 0.7578125
+          },
+          "unclosed_think": {
+            "count": 95,
+            "n": 128,
+            "rate": 0.7421875
+          }
+        }
+      },
+      "identity": {
+        "kind": "full",
+        "parameter_identity": {
+          "student_sha256": "14b445f69e7550564fa1dce4b4e67824d0cebfa1b3db394beabf91bcf8d3181b"
+        },
+        "run_id": "full-C100-lr1e6-seed29",
+        "training_identity": {
+          "base_identity": {
+            "files": {
+              "chat_template.jinja": {
+                "bytes": 5430,
+                "sha256": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47"
+              },
+              "config.json": {
+                "bytes": 2078,
+                "sha256": "487d07a23a948bc2ebfcc44444ed56d59be7ba4dd0a8a16d548f0ac1ab94c92f"
+              },
+              "generation_config.json": {
+                "bytes": 116,
+                "sha256": "81864abfa53c437fd5433e4bd3f5be198ea866b34ae937913f0ef454c473952d"
+              },
+              "model.safetensors": {
+                "bytes": 6675571824,
+                "sha256": "b5d4c1d8ae80f5b9086ef460ff1b63746e729beea7571b769f438ebd1d29f1c3"
+              },
+              "special_tokens_map.json": {
+                "bytes": 289,
+                "sha256": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515"
+              },
+              "tokenizer.json": {
+                "bytes": 17208861,
+                "sha256": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5"
+              },
+              "tokenizer_config.json": {
+                "bytes": 50476,
+                "sha256": "509a0fd132a5b270e5f2661693fec2467c5c35da12aa856359dc2f8630c2fb5e"
+              }
+            },
+            "model_lock_sha256": "15e1dd847de8ca920c1186dc8553294c2a3a30bfb7d6334c61195d98054c1301",
+            "repo_id": "BytedTsinghua-SIA/Open-MOPD-SmolLM3-3B-MixSFT",
+            "revision": "c9e7bad031667828656ead188d7e8ea162c048a4"
+          },
+          "probe": {
+            "boundaries": 9,
+            "dev_sha256": "1e50259d4c789cf5f3ae3bb57e6e1a9ef08f62e136808aa929457a366db2eb25",
+            "questions": 32
+          },
+          "runtime": {
+            "allocator_backend": "native",
+            "allocator_environment": {
+              "PYTORCH_ALLOC_CONF": null,
+              "PYTORCH_CUDA_ALLOC_CONF": null
+            },
+            "attention_backend": "auto",
+            "hardware": {
+              "architecture": "NVIDIA A100-SXM4-40GB",
+              "gpu": "NVIDIA A100-SXM4-40GB",
+              "memory_gib": 39.4935302734375
+            },
+            "versions": {
+              "accelerate": "1.15.0",
+              "cuda": "13.0",
+              "hip": null,
+              "peft": "0.21.2",
+              "torch": "2.14.1+cu130",
+              "transformers": "5.19.0"
+            }
+          },
+          "schedule": {
+            "ordered_schedule_sha256": "7507f943683a8e3a8149518c7479cda4b8cf6d1d8926b7eb2f070d16bcb1fa1e",
+            "ordered_trajectories": 256,
+            "trajectories_per_batch": 32
+          },
+          "training_data_sha256": "59159fa3a14fd5b78ef55ccab1691bf55189ac640d0f28d0cde4ac79f4778612"
+        },
+        "validation_sha256": "0ea39bbd48d21766257d8f4ab804223f394ac486eb89c430eab40156647c2797"
+      },
+      "manifest_sha256": "dde2378edb50a60d18224fa9df4353af7d2b676ec2fa126aec65de1683b76e77",
+      "request_plan_sha256": "90364509b04375ca9b71a89211010226760cf5f14dc33d2cc55af1f199836f06",
+      "responses_sha256": "0e83e807a5f7269f4d6a1bd4e31204702fca240a46f10b2f99b38d3caf3533af",
+      "scores": {
+        "domain_mean": {
+          "ci95": [
+            0.37109375,
+            0.48828125
+          ],
+          "estimate": 0.4296875
+        },
+        "if": {
+          "ci95": [
+            0.453125,
+            0.625
+          ],
+          "estimate": 0.5390625
+        },
+        "if/nemotron_if_rl": {
+          "ci95": [
+            0.453125,
+            0.625
+          ],
+          "estimate": 0.5390625
+        },
+        "math": {
+          "ci95": [
+            0.2421875,
+            0.3984375
+          ],
+          "estimate": 0.3203125
+        },
+        "math/math_dapo_boxed": {
+          "ci95": [
+            0.2421875,
+            0.3984375
+          ],
+          "estimate": 0.3203125
+        }
+      }
+    }
+  },
+  "runtime_sha256": "9098e28c548565e5caecfa3be40db8bef6f10870c9def73477bd1234102acd1e",
+  "schema_version": 1,
+  "spec_sha256": "243b52a3ba4ba1887cdeaf152bb9f878110fd4107c9cef2341f6caf4bf92b508",
+  "stage": "dev",
+  "strata": {
+    "if/nemotron_if_rl": {
+      "clusters": 128,
+      "questions": 128
+    },
+    "math/math_dapo_boxed": {
+      "clusters": 128,
+      "questions": 128
+    }
+  },
+  "uncertainty": {
+    "conditional_on": "Observed training seed/models and fixed decoding draws; not training-seed uncertainty",
+    "draws": 2000,
+    "interval": "Percentile, paired question-cluster bootstrap within benchmarks",
+    "seed": 1701
+  }
+}

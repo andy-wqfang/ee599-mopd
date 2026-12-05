@@ -1,0 +1,54 @@
+{
+  "stage": "dev",
+  "engine_profile": "vllm-0.32.0-cu130-rtx3090-full-decode-graph-r2-stage3-v1",
+  "data": "/home/ubuntu/ee599/mopd-mechanistic/data/dev.jsonl",
+  "data_sha256": "1e50259d4c789cf5f3ae3bb57e6e1a9ef08f62e136808aa929457a366db2eb25",
+  "candidates": {
+    "full-C100-lr1e6-seed29": {
+      "kind": "full",
+      "run_id": "full-C100-lr1e6-seed29",
+      "evaluation": "/home/ubuntu/ee599/mopd-mechanistic/evals/vllm-stage3-graph-r2-dev-r3-extension/full-C100-lr1e6-seed29/result",
+      "validation": "/home/ubuntu/ee599/mopd-mechanistic/evals/vllm-stage3-graph-r2-dev-r3-extension/full-C100-lr1e6-seed29/validation.json",
+      "validation_sha256": "0ea39bbd48d21766257d8f4ab804223f394ac486eb89c430eab40156647c2797",
+      "frozen_config_sha256": "8325070c31f539e8b3618ea6cd8adc820fe3fc6c406be7643dc20fd9a09a809c",
+      "archive_receipt": "/home/ubuntu/ee599/mopd-mechanistic/checkpoints/full-C100-lr1e6-seed29/final-eval-archive.json",
+      "archive_receipt_sha256": "50003591813f9af467d0b703caf557dda20bda710cecf54490f4c498feeb1890"
+    },
+    "MixSFT": {
+      "kind": "baseline",
+      "evaluation": "/home/ubuntu/ee599/mopd-mechanistic/evals/vllm-stage3-graph-r2-dev-r3/results/MixSFT",
+      "model_files": {
+        "model.safetensors": {
+          "bytes": 6675571824,
+          "sha256": "b5d4c1d8ae80f5b9086ef460ff1b63746e729beea7571b769f438ebd1d29f1c3"
+        },
+        "chat_template.jinja": {
+          "bytes": 5430,
+          "sha256": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47"
+        },
+        "config.json": {
+          "bytes": 2078,
+          "sha256": "487d07a23a948bc2ebfcc44444ed56d59be7ba4dd0a8a16d548f0ac1ab94c92f"
+        },
+        "generation_config.json": {
+          "bytes": 116,
+          "sha256": "81864abfa53c437fd5433e4bd3f5be198ea866b34ae937913f0ef454c473952d"
+        },
+        "special_tokens_map.json": {
+          "bytes": 289,
+          "sha256": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515"
+        },
+        "tokenizer.json": {
+          "bytes": 17208861,
+          "sha256": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5"
+        },
+        "tokenizer_config.json": {
+          "bytes": 50476,
+          "sha256": "509a0fd132a5b270e5f2661693fec2467c5c35da12aa856359dc2f8630c2fb5e"
+        }
+      }
+    }
+  },
+  "runtime_sha256": "9098e28c548565e5caecfa3be40db8bef6f10870c9def73477bd1234102acd1e",
+  "protocol_sha256": "074f79e16bdb3d736b6b8bcb4f99691dfb6f6fd027e91c8c10423e94e67b420e"
+}

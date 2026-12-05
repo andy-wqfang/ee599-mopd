@@ -26,38 +26,28 @@ optimizer weights are excluded from Git.
 ## Mechanistic follow-up
 
 The [AGY handoff](mechanistic/AGY_HANDOFF.md) records the December 5, 2026
-11:40 UTC / 20:40 KST snapshot. Both full H1 cells at `1e-6`
-([C100](mechanistic/analysis/stage2-h1-full-c100/README.md) and
-[C000](mechanistic/analysis/stage2-h1-full-c000/README.md)) and the
-[unfrozen H2 C100 at `3e-6`](mechanistic/analysis/stage2-h2-full-c100-lr3e6/README.md)
-finished eight training batches and have verified local weights-only backups.
-The matched frozen H2 cell was still training. Same-A100 LoRA C100 and full
-C101 were queued behind verified H2 completion and live budget gates, not running.
+12:41 UTC snapshot. Both H1 and H2 training pairs have verified local
+weights-only backups. The [matched higher-rate traces](mechanistic/analysis/stage2-h1-h2-comparison/README.md)
+show a deeper temporary opening dip with the tied matrix frozen, followed by
+recovery in both runs. This is not a rescued sustained collapse.
 
-The RTX 3090 [production dev restart proof](mechanistic/evals/vllm-stage3-graph-r2-dev-r3/proof-completion.json)
-completed all 256 MixSFT requests after a controlled interruption. The first
-scientific dev candidate, full C100 at `1e-6`, was in progress on the separately
-released [dev-only route](mechanistic/host/LOCAL_STAGE3_DEV_EXTENSION.md). The
-six-candidate [selection rule](mechanistic/DEV_SELECTION_RULE.md) and
-[scheduling clarification](mechanistic/DEV_SELECTION_SCHEDULING.md) were fixed
-before the MixSFT proof completed. The sealed test was not accessed.
+MixSFT and the two low-rate students have verified results on the same
+256-question production-development protocol. In the [paired H1 readout](mechanistic/analysis/stage3-h1-development/README.md),
+C100 gains seven strict IF passes and loses six math passes versus C000.
+The paired intervals include zero. These are interim results, not candidate
+selection or a held-out ranking.
 
-The [interim synthesis](mechanistic/analysis/interim-synthesis/README.md)
-separates prefix preservation, content recovery, and accuracy. The
-[tied-matrix audit](mechanistic/analysis/TIED_EMBEDDING_AUDIT.md) documents the
-weight comparison and the independent exact-equality gate for the frozen export.
-See [execution decisions](mechanistic/EXECUTION_DECISIONS.md) for allocation and
-control-training priorities.
+A separately claimed R2 recovery was training same-A100 LoRA while the
+local continuation evaluated unfrozen higher-rate C100. The matched controls
+and independently armed [final coordinator](mechanistic/host/LOCAL_STAGE3_FINAL_RELEASE.md)
+were waiting. The final test was untouched and no final scores were available.
 
-In the local research checkout with offline fixtures and CUDA hidden, the full
-mechanistic `tests/` suite passed 79 tests
-and the separate tied-matrix audit suite passed 7.
-Neither run was a new GPU or sealed-test evaluation.
-
-This source update includes curated readouts, hash inventories, and the restart
-proof receipt. It adds no raw prompts, token streams, checkpoint bytes, runtime
-logs, credentials, or sealed inputs. Previously tracked files are retained.
-The handoff also links to operator-only evidence and paths not held in GitHub.
+This update adds curated readouts, metadata-only hash inventories, the frozen
+matched/final wrapper and its CPU fixture. It retains existing tracked files
+and adds no raw response, raw dataset, checkpoint bytes, runtime inventories
+from the aggregate reports, execution logs, credentials or sealed inputs.
+The [operator source index](mechanistic/operator/OPERATOR_SOURCE_INDEX.md)
+identifies a separate locally retained source-only archive.
 
 ## Start in Colab
 

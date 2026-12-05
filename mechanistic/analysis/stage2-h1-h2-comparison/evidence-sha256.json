@@ -1,0 +1,146 @@
+{
+  "checkpoints/full-C000-lr1e6-seed29/final-eval-download.json": {
+    "bytes": 693,
+    "sha256": "485755d13133043eecccc9aeaac483b4622cf583ee4d9351746ccfbae27bded2"
+  },
+  "checkpoints/full-C100-lr1e6-seed29/final-eval-download.json": {
+    "bytes": 692,
+    "sha256": "26032f5a57c7a4b4d22454ea23eb87c40b8b9acf4e60c0e4837944fc94fa5f02"
+  },
+  "checkpoints/full-C100-lr3e6-seed29/final-eval-download.json": {
+    "bytes": 692,
+    "sha256": "4f64264ed567938dee9c81f3f751d5a1fe12bc445cb1c032b9305880ed9fdc95"
+  },
+  "checkpoints/full-freezeemb-C100-lr3e6-seed29/final-eval-download.json": {
+    "bytes": 712,
+    "sha256": "46ea0afc47e17c92a565a49430fbb66caa9ef8bf566018b4f6a40b1a0b76fd61"
+  },
+  "host-logs/controller/pack-full-c000-lr1e6-seed29/metadata/final-eval-archive.json": {
+    "bytes": 3413,
+    "sha256": "dec8028ebfb62eb0e61c74089f01a255188914ca7e6b3a550aac118111a98cc4"
+  },
+  "host-logs/controller/pack-full-c100-lr1e6-seed29/metadata/final-eval-archive.json": {
+    "bytes": 3413,
+    "sha256": "50003591813f9af467d0b703caf557dda20bda710cecf54490f4c498feeb1890"
+  },
+  "host-logs/controller/pack-full-c100-lr3e6-seed29/metadata/final-eval-archive.json": {
+    "bytes": 3413,
+    "sha256": "1962fbde31c76082bd9fa47446de1c26b30160af7ab85d7911225e9a5977f890"
+  },
+  "host-logs/controller/pack-full-freezeemb-c100-lr3e6-seed29/metadata/final-eval-archive.json": {
+    "bytes": 3423,
+    "sha256": "f4e51ed37f0b819ad7f19b0fe89590bf27270952c6f0eb331e56e54924a7d2be"
+  },
+  "host-logs/controller/train-full-c000-lr1e6-seed29/metadata/fixed_probe_manifest.json": {
+    "bytes": 7568,
+    "sha256": "17e986092a7a48a82f2d4f299d5e0f5a1a9b6c68299037e5c86f9de456bd3c9b"
+  },
+  "host-logs/controller/train-full-c000-lr1e6-seed29/metadata/resolved_config.json": {
+    "bytes": 2373,
+    "sha256": "0c6524f2026704232e45c3c96041096b87333a4b01ebefe54a4f18799ef70709"
+  },
+  "host-logs/controller/train-full-c000-lr1e6-seed29/metadata/rollouts.jsonl": {
+    "bytes": 3961278,
+    "sha256": "fdee272b9d73a6de4c9f0bb1a0a49732bc37aac82d3ae32ca6119c018db33f58"
+  },
+  "host-logs/controller/train-full-c000-lr1e6-seed29/metadata/status.json": {
+    "bytes": 2268,
+    "sha256": "f2f61923ee86d41a3bacd35bd97119a088b558416305241def6cb7e0515e7aef"
+  },
+  "host-logs/controller/train-full-c000-lr1e6-seed29/metadata/supervisor.jsonl": {
+    "bytes": 63829,
+    "sha256": "a07566a55ae1eb6953692f51db6e956e8ab8f7c0728f34b463de03d002f2af48"
+  },
+  "host-logs/controller/train-full-c000-lr1e6-seed29/metadata/training.jsonl": {
+    "bytes": 613276,
+    "sha256": "f465fcfe9f5ef8a1a34899700c23d3f3c607527d76401b305e2946d9e3246fde"
+  },
+  "host-logs/controller/train-full-c100-lr1e6-seed29/metadata/fixed_probe_manifest.json": {
+    "bytes": 7568,
+    "sha256": "17e986092a7a48a82f2d4f299d5e0f5a1a9b6c68299037e5c86f9de456bd3c9b"
+  },
+  "host-logs/controller/train-full-c100-lr1e6-seed29/metadata/resolved_config.json": {
+    "bytes": 2372,
+    "sha256": "b9ecb0534da6c443d4da0fcd489b9ec4e923c02556b14f52eac9fe7fb68b7086"
+  },
+  "host-logs/controller/train-full-c100-lr1e6-seed29/metadata/rollouts.jsonl": {
+    "bytes": 3964553,
+    "sha256": "ef188ab0863cd02ff78908ff5208b01ab6c25062386b7e43d9d230e9ae172dce"
+  },
+  "host-logs/controller/train-full-c100-lr1e6-seed29/metadata/status.json": {
+    "bytes": 2269,
+    "sha256": "16bc3aee171b44e9cb0a01a19c93d2f351346c078a3e6eae415945f60e00b455"
+  },
+  "host-logs/controller/train-full-c100-lr1e6-seed29/metadata/supervisor.jsonl": {
+    "bytes": 62823,
+    "sha256": "b8d2d7c25b9ca11ab073edd472901e4b8e4b48d96d1f29e6b2af4ce4ba30ca07"
+  },
+  "host-logs/controller/train-full-c100-lr1e6-seed29/metadata/training.jsonl": {
+    "bytes": 616740,
+    "sha256": "2a22a68d7400054505a93c70890966598810f155cd836182af2fef58c3994e73"
+  },
+  "host-logs/controller/train-full-c100-lr3e6-seed29/metadata/fixed_probe_manifest.json": {
+    "bytes": 7568,
+    "sha256": "17e986092a7a48a82f2d4f299d5e0f5a1a9b6c68299037e5c86f9de456bd3c9b"
+  },
+  "host-logs/controller/train-full-c100-lr3e6-seed29/metadata/resolved_config.json": {
+    "bytes": 2372,
+    "sha256": "d370904ae578e71047096e1f79950e5984d6ad0b3a49ffb2f15a255bc7729916"
+  },
+  "host-logs/controller/train-full-c100-lr3e6-seed29/metadata/rollouts.jsonl": {
+    "bytes": 3914040,
+    "sha256": "86d70c03a824bc3c3f91b4c4ef4a787f76b6e6b81546507df1305d7b16d8456e"
+  },
+  "host-logs/controller/train-full-c100-lr3e6-seed29/metadata/status.json": {
+    "bytes": 2269,
+    "sha256": "b02aa3932c24529f422e190f92f40441dad0a556445c05a70db8672fa8bcc28f"
+  },
+  "host-logs/controller/train-full-c100-lr3e6-seed29/metadata/supervisor.jsonl": {
+    "bytes": 60798,
+    "sha256": "8ba2e6fdbe7bc6ba3baea1803d975527de82139e350206ba9026b5f40b5067cd"
+  },
+  "host-logs/controller/train-full-c100-lr3e6-seed29/metadata/training.jsonl": {
+    "bytes": 617123,
+    "sha256": "a1a38d9c0284fc5b0a44cabf387aa463dd5ed9043d4690d0ddeb3608820a34ea"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/metadata/fixed_probe_manifest.json": {
+    "bytes": 7568,
+    "sha256": "17e986092a7a48a82f2d4f299d5e0f5a1a9b6c68299037e5c86f9de456bd3c9b"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/metadata/resolved_config.json": {
+    "bytes": 2391,
+    "sha256": "18771ba2e7eeaf496d660139a93fae509a3c95856d1eb7dd2f72a83ddce294e9"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/metadata/rollouts.jsonl": {
+    "bytes": 3934210,
+    "sha256": "4fdf3fb51a8a5ac9e95c490742c10f50487ee101c8c17ddc6d4050c82f0c87c6"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/metadata/status.json": {
+    "bytes": 2283,
+    "sha256": "0bdd293d092c314a157b03994449c0619b16581300df9940abff223ca99c9a72"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/metadata/supervisor.jsonl": {
+    "bytes": 60746,
+    "sha256": "6b236f8902924ddb7ce94e45de114f1c32068e5e74a3563fe144316cc4b12657"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/metadata/training.jsonl": {
+    "bytes": 625996,
+    "sha256": "94c9b707f60b2adec53088099da5b2b52c14e26528c44553ff46d074211da5a2"
+  },
+  "host-logs/stage2-h1-full-c000-end-to-end.json": {
+    "bytes": 2057,
+    "sha256": "e973b5f1994818352e9494e307edd67ab2962dc628a30222529d09cc18da6b7e"
+  },
+  "host-logs/stage2-h1-full-c100-end-to-end.json": {
+    "bytes": 2199,
+    "sha256": "e49bc9f47b07e079bd1156d10d6e9ef9ae01745c30916e70bec0dd563eada0ca"
+  },
+  "host-logs/stage2-h2-full-c100-lr3e6-end-to-end.json": {
+    "bytes": 9147,
+    "sha256": "84e3ec08e06fa599a2be5279c76018e5429350891cfcfd9702b3899e2adfa84b"
+  },
+  "host-logs/stage2-h2-full-freezeemb-c100-lr3e6-end-to-end.json": {
+    "bytes": 9194,
+    "sha256": "b53ebc4dc94f713f11b5cea09a64259ed28928a2be0933d95249fcf4217913f7"
+  }
+}

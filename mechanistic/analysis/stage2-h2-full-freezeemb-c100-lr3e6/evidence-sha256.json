@@ -1,0 +1,82 @@
+{
+  "analysis/stage2-h1-full-c100/build_readout.py": {
+    "bytes": 34545,
+    "sha256": "099b9f36d6d490a1e956d8842b212bd0cc72c8c0203282f128112dcb17deecc8"
+  },
+  "checkpoints/full-freezeemb-C100-lr3e6-seed29/final-eval-download.json": {
+    "bytes": 712,
+    "sha256": "46ea0afc47e17c92a565a49430fbb66caa9ef8bf566018b4f6a40b1a0b76fd61"
+  },
+  "checkpoints/full-freezeemb-C100-lr3e6-seed29/final-eval.delta.gz": {
+    "bytes": 841524882,
+    "sha256": "fdc3ca9402509dc259e3ca235644e817f998a63e04e1dd46ecc12c8bfedac09d"
+  },
+  "configs/model-lock.json": {
+    "bytes": 4378,
+    "sha256": "15e1dd847de8ca920c1186dc8553294c2a3a30bfb7d6334c61195d98054c1301"
+  },
+  "configs/stage2-a10040-cpu/full-freezeemb-C100-lr3e6-seed29.json": {
+    "bytes": 2389,
+    "sha256": "8199785208a8be254488872d1a2d1788ad26bb902c78929fbf4da5d19f2c5f33"
+  },
+  "data/dev.jsonl": {
+    "bytes": 726118,
+    "sha256": "1e50259d4c789cf5f3ae3bb57e6e1a9ef08f62e136808aa929457a366db2eb25"
+  },
+  "data/train.jsonl": {
+    "bytes": 2973421,
+    "sha256": "59159fa3a14fd5b78ef55ccab1691bf55189ac640d0f28d0cde4ac79f4778612"
+  },
+  "host-logs/controller/pack-full-freezeemb-c100-lr3e6-seed29/ledger.json": {
+    "bytes": 804,
+    "sha256": "75ba819c2e66efe517f5f9027e861a31996eb6dd58b1149cce48c83f76b0aac6"
+  },
+  "host-logs/controller/pack-full-freezeemb-c100-lr3e6-seed29/metadata/final-eval-archive.json": {
+    "bytes": 3423,
+    "sha256": "f4e51ed37f0b819ad7f19b0fe89590bf27270952c6f0eb331e56e54924a7d2be"
+  },
+  "host-logs/controller/pack-full-freezeemb-c100-lr3e6-seed29/receipt.json": {
+    "bytes": 591,
+    "sha256": "879a1b53add45608f44d4d2953aa2aef261babfc55016e53ff92ee0ffd13e7b4"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/ledger.json": {
+    "bytes": 897,
+    "sha256": "5ce1bf3d11f26585ab7b2b78ac9dc350ee36a42ddd6f90c4c9caf5270cec41f8"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/metadata/fixed_probe_manifest.json": {
+    "bytes": 7568,
+    "sha256": "17e986092a7a48a82f2d4f299d5e0f5a1a9b6c68299037e5c86f9de456bd3c9b"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/metadata/resolved_config.json": {
+    "bytes": 2391,
+    "sha256": "18771ba2e7eeaf496d660139a93fae509a3c95856d1eb7dd2f72a83ddce294e9"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/metadata/rollouts.jsonl": {
+    "bytes": 3934210,
+    "sha256": "4fdf3fb51a8a5ac9e95c490742c10f50487ee101c8c17ddc6d4050c82f0c87c6"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/metadata/status.json": {
+    "bytes": 2283,
+    "sha256": "0bdd293d092c314a157b03994449c0619b16581300df9940abff223ca99c9a72"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/metadata/supervisor.jsonl": {
+    "bytes": 60746,
+    "sha256": "6b236f8902924ddb7ce94e45de114f1c32068e5e74a3563fe144316cc4b12657"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/metadata/training.jsonl": {
+    "bytes": 625996,
+    "sha256": "94c9b707f60b2adec53088099da5b2b52c14e26528c44553ff46d074211da5a2"
+  },
+  "host-logs/controller/train-full-freezeemb-c100-lr3e6-seed29/receipt.json": {
+    "bytes": 541,
+    "sha256": "0bf2933844f9e32178dca56af631353afa4527de1d2b3865b518c17480014d56"
+  },
+  "host-logs/stage2-h2-full-freezeemb-c100-lr3e6-end-to-end.json": {
+    "bytes": 9194,
+    "sha256": "b53ebc4dc94f713f11b5cea09a64259ed28928a2be0933d95249fcf4217913f7"
+  },
+  "host-logs/stage2-h2-full-freezeemb-c100-lr3e6.queue.json": {
+    "bytes": 1412,
+    "sha256": "3e9df704897a4adaf1ef478e8ce1b9a763bcb356e201c39595ef09a751dc28b9"
+  }
+}

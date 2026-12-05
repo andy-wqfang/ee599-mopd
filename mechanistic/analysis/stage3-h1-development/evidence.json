@@ -1,0 +1,23 @@
+{
+  "reporter_sha256": "eb7954dfcfd6918ef526d0faea3a57d711b3535f33bd16561b9c826935a65540",
+  "report_sha256": "18892703f2ae29f7c7c072e90628b3c81c82a0ca146aee37332d036ad8864d44",
+  "spec_sha256": "0beaa29cdd131996d4b5af7fed096e9fb5982f56952d9707d9a2c7052b3d874b",
+  "verified_result_identities": {
+    "MixSFT": {
+      "manifest_sha256": "290ebfb8bba7a6039ceae687ae823b168bf908e98dedcb507ae7eef8eefce2fb",
+      "responses_sha256": "43bff7f41d7e303d1e93ea6e5c549ced5743b322b95e44946931e82a4f70f37a",
+      "request_plan_sha256": "90364509b04375ca9b71a89211010226760cf5f14dc33d2cc55af1f199836f06"
+    },
+    "full-C000-lr1e6-seed29": {
+      "manifest_sha256": "f79ca6932fc3bb62c321ccf9f2428647efc9fd1baf56b2e3e1fe037d271fd2ab",
+      "responses_sha256": "a3cf37e64c3b1a77233d02890b803f9ccbbb1d312375419cbca8094b8c11f32f",
+      "request_plan_sha256": "90364509b04375ca9b71a89211010226760cf5f14dc33d2cc55af1f199836f06"
+    },
+    "full-C100-lr1e6-seed29": {
+      "manifest_sha256": "dde2378edb50a60d18224fa9df4353af7d2b676ec2fa126aec65de1683b76e77",
+      "responses_sha256": "0e83e807a5f7269f4d6a1bd4e31204702fca240a46f10b2f99b38d3caf3533af",
+      "request_plan_sha256": "90364509b04375ca9b71a89211010226760cf5f14dc33d2cc55af1f199836f06"
+    }
+  },
+  "scope": "Interim development only, no changes to frozen selection or scientific sources."
+}
