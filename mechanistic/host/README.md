@@ -72,3 +72,29 @@ checks compressed bytes and SHA-256, and saves the original pack receipt with it
 pinned base and reconstruction evidence. Check the local `final-eval-download.json`
 for status `verified` before advancing to the next comparison cell. This is a
 weights-only evaluation backup, not a resumable optimizer checkpoint.
+
+## Back up large evaluator responses
+
+After an authorized evaluation finishes, run the receipt writer from the runtime
+checkout. It takes the same output lock as the evaluator and seals the complete,
+scored outputs. It does not run inference or open the evaluation input.
+
+```sh
+python scripts/emit_evaluation_backup_receipt.py --output /content/mopd-mechanistic/evals/RUN_ID
+```
+
+Then transfer the whole result in a host tmux shell, including raw responses that
+exceed the controller's metadata cap.
+
+```sh
+~/.local/share/uv/tools/google-colab-cli/bin/python -u \
+  /home/ubuntu/ee599/mopd-mechanistic/host/download_evaluation.py \
+  --session ee599-gpu --run-dir /content/mopd-mechanistic/evals/RUN_ID \
+  --destination /home/ubuntu/ee599/mopd-mechanistic/host-logs/eval-backups/RUN_ID
+```
+
+The host transfer uses resumable binary streams and verifies the exact sizes
+and SHA-256 hashes of all four files. The new destination appears only once
+the response stream, manifest, summary, runtime metadata, and both receipts are
+present. Use this bundle as input to the separate science reporter. A transport
+receipt does not certify the experimental protocol or selection.

@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "scope": "First two batches in the completed pilot and H1 C100 seed-29 runs only",
+  "inputs": {
+    "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/train-pilot-full-c100-lr1e6/metadata/rollouts.jsonl": {
+      "sha256": "b4b13055df4f4581bf43da90d24fc8400218a81d5cd3570a46c8e44437220981",
+      "bytes": 997277
+    },
+    "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/train-full-c100-lr1e6-seed29/metadata/rollouts.jsonl": {
+      "sha256": "ef188ab0863cd02ff78908ff5208b01ab6c25062386b7e43d9d230e9ae172dce",
+      "bytes": 3964553
+    }
+  },
+  "groups": {
+    "0/if": {
+      "matching_length_and_termination": 16,
+      "matching_token_sequences": 16,
+      "prompts": 16
+    },
+    "0/math": {
+      "matching_length_and_termination": 16,
+      "matching_token_sequences": 16,
+      "prompts": 16
+    },
+    "1/if": {
+      "matching_length_and_termination": 8,
+      "matching_token_sequences": 6,
+      "prompts": 16
+    },
+    "1/math": {
+      "matching_length_and_termination": 13,
+      "matching_token_sequences": 0,
+      "prompts": 16
+    }
+  },
+  "mismatches": [
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 74,
+      "pilot_length": 2048,
+      "h1_length": 1758
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 111,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 127,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 35,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 135,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 105,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 88,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 45,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 313,
+      "pilot_length": 2017,
+      "h1_length": 1476
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 2,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 209,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 25,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 165,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 461,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 25,
+      "pilot_length": 2048,
+      "h1_length": 2048
+    },
+    {
+      "batch": 1,
+      "domain": "math",
+      "first_different_zero_based_token_index": 4,
+      "pilot_length": 1600,
+      "h1_length": 1955
+    },
+    {
+      "batch": 1,
+      "domain": "if",
+      "first_different_zero_based_token_index": 24,
+      "pilot_length": 595,
+      "h1_length": 430
+    },
+    {
+      "batch": 1,
+      "domain": "if",
+      "first_different_zero_based_token_index": 20,
+      "pilot_length": 399,
+      "h1_length": 357
+    },
+    {
+      "batch": 1,
+      "domain": "if",
+      "first_different_zero_based_token_index": 117,
+      "pilot_length": 410,
+      "h1_length": 367
+    },
+    {
+      "batch": 1,
+      "domain": "if",
+      "first_different_zero_based_token_index": 17,
+      "pilot_length": 27,
+      "h1_length": 27
+    },
+    {
+      "batch": 1,
+      "domain": "if",
+      "first_different_zero_based_token_index": 12,
+      "pilot_length": 1024,
+      "h1_length": 1024
+    },
+    {
+      "batch": 1,
+      "domain": "if",
+      "first_different_zero_based_token_index": 57,
+      "pilot_length": 407,
+      "h1_length": 227
+    },
+    {
+      "batch": 1,
+      "domain": "if",
+      "first_different_zero_based_token_index": 28,
+      "pilot_length": 182,
+      "h1_length": 285
+    },
+    {
+      "batch": 1,
+      "domain": "if",
+      "first_different_zero_based_token_index": 33,
+      "pilot_length": 222,
+      "h1_length": 210
+    },
+    {
+      "batch": 1,
+      "domain": "if",
+      "first_different_zero_based_token_index": 58,
+      "pilot_length": 237,
+      "h1_length": 187
+    },
+    {
+      "batch": 1,
+      "domain": "if",
+      "first_different_zero_based_token_index": 28,
+      "pilot_length": 116,
+      "h1_length": 83
+    }
+  ],
+  "publication_note": "Per-prompt identifiers omitted from this publication copy."
+}

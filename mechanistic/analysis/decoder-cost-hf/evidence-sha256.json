@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "path_root": "mopd-mechanistic/",
+  "attempt": "5635bca7f8ea4d56b65677777e88bf4b",
+  "files": {
+    "host-logs/controller/eval-test-decoder-timing-b32-mixsft/metadata/manifest.json": {
+      "bytes": 5930,
+      "sha256": "e9ecd26fe60542b5e11f037a05eafeba6dd57d1cf98d7e30fbd3e0b0ef0b254e"
+    },
+    "host-logs/controller/eval-test-decoder-timing-b32-mixsft/metadata/runtime.json": {
+      "bytes": 841,
+      "sha256": "e7fa12615e823608ef0b37ed9915ebd1403b8f1a7d5e5970d7eeba5b20c036b8"
+    },
+    "host-logs/controller/eval-test-decoder-timing-b32-mixsft/metadata/summary.json": {
+      "bytes": 1599,
+      "sha256": "e2e7c4f092473b2aca12cbc61ecc6ace7c819d6c1eb434b9dd414669ac1a7ee8"
+    },
+    "host-logs/controller/eval-test-decoder-timing-b32-mixsft/metadata/responses.jsonl": {
+      "bytes": 2373889,
+      "sha256": "7ad892c5661b86ef2a68736276eac286483af7e945260a1872a02bf90e55e83c"
+    },
+    "host-logs/controller/eval-test-decoder-timing-b32-mixsft/receipt.json": {
+      "bytes": 434,
+      "sha256": "9e348a0f12d12c4c32effb63e02522c2fbaa08259f41fd3b34a0da7bdc6a9ebb"
+    },
+    "host-logs/controller/eval-test-decoder-timing-b32-mixsft/operator-stop-decision.json": {
+      "bytes": 602,
+      "sha256": "f862cba728f39882c3c47b304fe813acbe048539fa8b8dc8bd38a5c17fc805dd"
+    },
+    "host-logs/decoder-cost-pilot-controller.log": {
+      "bytes": 12760,
+      "sha256": "50119ae830cecad62388a7dff7690d655cbe1974588acbfa8ff6d7587647b968"
+    },
+    "data/dev-decoder-cost-pilot.jsonl": {
+      "bytes": 124824,
+      "sha256": "8732f488c194cae51f60b08d4e5d93ff14152aa262f0955f4d84d03445c8c53b"
+    }
+  }
+}

@@ -1,0 +1,451 @@
+{
+  "mode": "full",
+  "status": "complete",
+  "expected_jobs": 3,
+  "jobs": [
+    {
+      "job_id": "stage1b-full-mixsft",
+      "model": "MixSFT",
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "hip": null,
+        "torch": "2.13.0+cu130",
+        "transformers": "5.19.0"
+      },
+      "sources": {
+        "manifest.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/local-controller/stage1b-full-mixsft/metadata/manifest.json",
+          "sha256": "37c78ed8498f3364a70a38fbf6fb5aee2b5f06c8fbc1baa96bc379b3bd27c847"
+        },
+        "summary.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/local-controller/stage1b-full-mixsft/metadata/summary.json",
+          "sha256": "624a8bda4327e854284aae478b0afdcad78f165c9fb2141cc1a693ab2121d966"
+        },
+        "scored_responses.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/local-controller/stage1b-full-mixsft/metadata/scored_responses.jsonl",
+          "sha256": "b33f74a2f4abea4b390b99e28f96076aab5180aa9ee51e4d4173b9dcaedfab67"
+        },
+        "raw_responses.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/local-controller/stage1b-full-mixsft/metadata/raw_responses.jsonl",
+          "sha256": "5710a89c1fcf33514a00a3ed994e2c9c60e0e56424a65446f54e0f7d1b74c656"
+        }
+      },
+      "prefill": {
+        "content_ok": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 1,
+          "prefilled_only": 2,
+          "both_true": 8,
+          "unprefilled_true_in_scored_pairs": 9,
+          "prefilled_true_in_scored_pairs": 10,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.03125
+        },
+        "exact_prefix_compliance": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 32,
+          "unprefilled_true_in_scored_pairs": 32,
+          "prefilled_true_in_scored_pairs": 32,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "strict_if_pass": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 1,
+          "prefilled_only": 2,
+          "both_true": 8,
+          "unprefilled_true_in_scored_pairs": 9,
+          "prefilled_true_in_scored_pairs": 10,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.03125
+        },
+        "token_cap": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 1,
+          "prefilled_only": 1,
+          "both_true": 3,
+          "unprefilled_true_in_scored_pairs": 4,
+          "prefilled_true_in_scored_pairs": 4,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "repetition_loop": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "unparseable_proxy": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "repetition_or_unparseable_proxy": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "empty_extracted_answer": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "unclosed_think": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "orphan_think_close": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        }
+      },
+      "decoder": {
+        "do_sample": true,
+        "eos_token_id": 128012,
+        "max_new_tokens": 1024,
+        "min_new_tokens": 0,
+        "num_beams": 1,
+        "pad_token_id": 128012,
+        "repetition_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "transformers_version": "5.19.0",
+        "use_cache": true
+      },
+      "screen_pairs": 32
+    },
+    {
+      "job_id": "stage1b-full-lora-c000-seed29",
+      "model": "LoRA C000 (seed 29)",
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "hip": null,
+        "torch": "2.13.0+cu130",
+        "transformers": "5.19.0"
+      },
+      "sources": {
+        "manifest.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/local-controller/stage1b-full-lora-c000-seed29/metadata/manifest.json",
+          "sha256": "dbad8c99e9bdc1a608646b18b14bdce7fb6edf271606886c65308e8b8a134577"
+        },
+        "summary.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/local-controller/stage1b-full-lora-c000-seed29/metadata/summary.json",
+          "sha256": "9c205d88f10f8369eab455906af3a1ef099f2690e0d371a127e3eb422e5f354e"
+        },
+        "scored_responses.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/local-controller/stage1b-full-lora-c000-seed29/metadata/scored_responses.jsonl",
+          "sha256": "f845161dfda6d05cc33e1e679a0ce8abbf7c73b41a923d5a2a9c4b8fcd76c621"
+        },
+        "raw_responses.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/local-controller/stage1b-full-lora-c000-seed29/metadata/raw_responses.jsonl",
+          "sha256": "21e89973c24d436233b1d077bbee42039cfc4ba06662eb05625d4d558361a973"
+        }
+      },
+      "prefill": {
+        "content_ok": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 3,
+          "prefilled_only": 7,
+          "both_true": 4,
+          "unprefilled_true_in_scored_pairs": 7,
+          "prefilled_true_in_scored_pairs": 11,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.125
+        },
+        "exact_prefix_compliance": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 32,
+          "unprefilled_true_in_scored_pairs": 32,
+          "prefilled_true_in_scored_pairs": 32,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "strict_if_pass": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 3,
+          "prefilled_only": 7,
+          "both_true": 4,
+          "unprefilled_true_in_scored_pairs": 7,
+          "prefilled_true_in_scored_pairs": 11,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.125
+        },
+        "token_cap": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 1,
+          "prefilled_only": 1,
+          "both_true": 2,
+          "unprefilled_true_in_scored_pairs": 3,
+          "prefilled_true_in_scored_pairs": 3,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "repetition_loop": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 1,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 1,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": -0.03125
+        },
+        "unparseable_proxy": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "repetition_or_unparseable_proxy": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 1,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 1,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": -0.03125
+        },
+        "empty_extracted_answer": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "unclosed_think": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "orphan_think_close": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        }
+      },
+      "decoder": {
+        "do_sample": true,
+        "eos_token_id": 128012,
+        "max_new_tokens": 1024,
+        "min_new_tokens": 0,
+        "num_beams": 1,
+        "pad_token_id": 128012,
+        "repetition_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "transformers_version": "5.19.0",
+        "use_cache": true
+      },
+      "screen_pairs": 32
+    },
+    {
+      "job_id": "stage1b-full-full-c000-seed29",
+      "model": "Full C000 (seed 29)",
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "hip": null,
+        "torch": "2.13.0+cu130",
+        "transformers": "5.19.0"
+      },
+      "sources": {
+        "manifest.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/local-controller/stage1b-full-full-c000-seed29/metadata/manifest.json",
+          "sha256": "820e45438ccabb1bdfcd1426860a2b38db85a526b2d3e7c2938fab490cb434a2"
+        },
+        "summary.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/local-controller/stage1b-full-full-c000-seed29/metadata/summary.json",
+          "sha256": "1bc22ec2d2b51620bc966e6f7d2b107f45e0b287ffc08ac1a7470621842fc686"
+        },
+        "scored_responses.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/local-controller/stage1b-full-full-c000-seed29/metadata/scored_responses.jsonl",
+          "sha256": "8cc3ab03f039f53bafb13d66c84c0b407a07c8c587968fbf9474245d9d07de66"
+        },
+        "raw_responses.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/local-controller/stage1b-full-full-c000-seed29/metadata/raw_responses.jsonl",
+          "sha256": "22f8c3084bb07baaadba132fcb013ead08de3a4f66637b381251465b7de3ec60"
+        }
+      },
+      "prefill": {
+        "content_ok": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 2,
+          "prefilled_only": 2,
+          "both_true": 4,
+          "unprefilled_true_in_scored_pairs": 6,
+          "prefilled_true_in_scored_pairs": 6,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "exact_prefix_compliance": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 32,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 32,
+          "paired_rate_delta_prefilled_minus_unprefilled": 1.0
+        },
+        "strict_if_pass": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 6,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 6,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.1875
+        },
+        "token_cap": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 6,
+          "prefilled_only": 4,
+          "both_true": 7,
+          "unprefilled_true_in_scored_pairs": 13,
+          "prefilled_true_in_scored_pairs": 11,
+          "paired_rate_delta_prefilled_minus_unprefilled": -0.0625
+        },
+        "repetition_loop": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 3,
+          "prefilled_only": 5,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 3,
+          "prefilled_true_in_scored_pairs": 5,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0625
+        },
+        "unparseable_proxy": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 1,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 1,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": -0.03125
+        },
+        "repetition_or_unparseable_proxy": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 4,
+          "prefilled_only": 5,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 4,
+          "prefilled_true_in_scored_pairs": 5,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.03125
+        },
+        "empty_extracted_answer": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "unclosed_think": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 1,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 1,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": -0.03125
+        },
+        "orphan_think_close": {
+          "paired_denominator": 32,
+          "scored_pairs": 32,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        }
+      },
+      "decoder": {
+        "do_sample": true,
+        "eos_token_id": 128012,
+        "max_new_tokens": 1024,
+        "min_new_tokens": 0,
+        "num_beams": 1,
+        "pad_token_id": 128012,
+        "repetition_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "transformers_version": "5.19.0",
+        "use_cache": true
+      },
+      "screen_pairs": 32
+    }
+  ],
+  "excluded_jobs": {},
+  "queue_paths": [
+    "/home/ubuntu/ee599/mopd-mechanistic/host-logs/stage1b-local-3090-queue.json"
+  ],
+  "screen_sha256": "8bfb68a4aaf9fad0208f6d46ae8a3b15809f336e468d646195bc51317fe0f071",
+  "replay_comparison": null
+}

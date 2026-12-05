@@ -25,21 +25,25 @@ optimizer weights are excluded from Git.
 
 ## Mechanistic follow-up
 
-The separate `mechanistic/` source studies interference at the shared think-token
-transition. On A100, the nine small Stage 1 pilots and the full-screen MixSFT
-position-2 probe completed. See the [Stage 1 pilot readout](mechanistic/stage1/analysis-pilot/PILOT-READOUT.md)
-and [full-screen MixSFT readout](mechanistic/stage1/analysis-full-a-initial/READOUT.md).
-These are diagnostic measurements, not final held-out results or a complete full-screen roster.
 
-The [A100 40 GiB resource pilot](mechanistic/analysis/stage2-pilot/README.md)
-completed two batches, eight optimizer steps, and 64 trajectories. The verified
-weights-only delta and raw trajectories are retained in the operator's local
-workspace and excluded from Git. The full training grid has not run, and the
-final test remains sealed. The source in this snapshot passed 46 local CPU tests.
+The [AGY handoff](mechanistic/AGY_HANDOFF.md) describes the current experiment state.
+All six [Stage 1A full-screen probes](mechanistic/analysis/stage1a-full/FULL-READOUT.md) completed.
+The [replay EOS-rank analysis](mechanistic/analysis/stage1a-full/REPLAY-EOS-RANK.md) separates
+EOS outranking close from EOS being the top token.
+The [Hugging Face decoder timing pilot](mechanistic/analysis/decoder-cost-hf/README.md)
+was censored and is not a throughput estimate or a selection result.
 
-See the [AGY handoff](mechanistic/AGY_HANDOFF.md), the [controller instructions](mechanistic/host/README.md),
-and the [operations notes](mechanistic/host/ops/README.md) for scope, budgets, and recovery.
-Historical and new model weights, live logs, and the sealed test are not published here.
+The [first H1 C100 cell](mechanistic/analysis/stage2-h1-full-c100/README.md) completed eight batches and its local
+weights-only evaluation archive was verified. The remaining scientific grid is
+not reported as complete, and the final held-out test remains sealed.
+
+See the [local full Stage 1B readout](mechanistic/analysis/stage1b-local-full/report.md) for the matched RTX 3090 analysis.
+
+This source snapshot passed 57 local CPU tests.
+
+Source, curated figures, and derived analysis are included. Checkpoint bytes, raw
+trajectories/responses, local PNGs, runtime logs, credentials, and sealed test inputs
+are excluded from this update.
 
 ## Start in Colab
 

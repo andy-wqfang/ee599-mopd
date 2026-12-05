@@ -1,0 +1,140 @@
+{
+  "backend": "local-cuda",
+  "hostname": "cs50707-3",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "preflight": {
+    "bytes": 11535,
+    "sha256": "02d306bf07fc27b4c5962ee065e73032590ec39cc929b336bb01e4d8de89d8d2"
+  },
+  "jobs": {
+    "stage1b-full-mixsft": {
+      "timing_seconds": 765,
+      "ended": 1796463208.9679537,
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "hip": null,
+        "torch": "2.13.0+cu130",
+        "transformers": "5.19.0"
+      },
+      "metadata": {
+        "manifest.json": {
+          "bytes": 6751,
+          "sha256": "37c78ed8498f3364a70a38fbf6fb5aee2b5f06c8fbc1baa96bc379b3bd27c847"
+        },
+        "summary.json": {
+          "bytes": 2215,
+          "sha256": "624a8bda4327e854284aae478b0afdcad78f165c9fb2141cc1a693ab2121d966"
+        },
+        "scored_responses.jsonl": {
+          "bytes": 502907,
+          "sha256": "b33f74a2f4abea4b390b99e28f96076aab5180aa9ee51e4d4173b9dcaedfab67"
+        },
+        "raw_responses.jsonl": {
+          "bytes": 455964,
+          "sha256": "5710a89c1fcf33514a00a3ed994e2c9c60e0e56424a65446f54e0f7d1b74c656"
+        }
+      },
+      "generated_tokens_by_arm": {
+        "prefilled": 10810,
+        "unprefilled": 11607
+      },
+      "receipts": {
+        "ledger.json": {
+          "bytes": 1018,
+          "sha256": "702ed67734e7ea50093df40d2051a4bd217f70efed4871fc6b9f8451c227e6ff"
+        },
+        "receipt.json": {
+          "bytes": 429,
+          "sha256": "ddc23675f8dedc32d9c04820e50340a0535cfa69636cbab9d600d083d825d853"
+        }
+      }
+    },
+    "stage1b-full-lora-c000-seed29": {
+      "timing_seconds": 1321,
+      "ended": 1796464530.2820582,
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "hip": null,
+        "torch": "2.13.0+cu130",
+        "transformers": "5.19.0"
+      },
+      "metadata": {
+        "manifest.json": {
+          "bytes": 7323,
+          "sha256": "dbad8c99e9bdc1a608646b18b14bdce7fb6edf271606886c65308e8b8a134577"
+        },
+        "summary.json": {
+          "bytes": 2235,
+          "sha256": "9c205d88f10f8369eab455906af3a1ef099f2690e0d371a127e3eb422e5f354e"
+        },
+        "scored_responses.jsonl": {
+          "bytes": 431948,
+          "sha256": "f845161dfda6d05cc33e1e679a0ce8abbf7c73b41a923d5a2a9c4b8fcd76c621"
+        },
+        "raw_responses.jsonl": {
+          "bytes": 385010,
+          "sha256": "21e89973c24d436233b1d077bbee42039cfc4ba06662eb05625d4d558361a973"
+        }
+      },
+      "generated_tokens_by_arm": {
+        "prefilled": 9484,
+        "unprefilled": 9824
+      },
+      "receipts": {
+        "ledger.json": {
+          "bytes": 1165,
+          "sha256": "da59b08f63f7ff5bdb4b0807b75c6ec5ffbb2701255dc1286960eb1b0b0c98cb"
+        },
+        "receipt.json": {
+          "bytes": 440,
+          "sha256": "db4b1af535cf207b7e87c0221a2b7ad1720aa5b18e3e3608ec52372a8350b297"
+        }
+      }
+    },
+    "stage1b-full-full-c000-seed29": {
+      "timing_seconds": 1365,
+      "ended": 1796465895.759567,
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "hip": null,
+        "torch": "2.13.0+cu130",
+        "transformers": "5.19.0"
+      },
+      "metadata": {
+        "manifest.json": {
+          "bytes": 6672,
+          "sha256": "820e45438ccabb1bdfcd1426860a2b38db85a526b2d3e7c2938fab490cb434a2"
+        },
+        "summary.json": {
+          "bytes": 2252,
+          "sha256": "1bc22ec2d2b51620bc966e6f7d2b107f45e0b287ffc08ac1a7470621842fc686"
+        },
+        "scored_responses.jsonl": {
+          "bytes": 780740,
+          "sha256": "8cc3ab03f039f53bafb13d66c84c0b407a07c8c587968fbf9474245d9d07de66"
+        },
+        "raw_responses.jsonl": {
+          "bytes": 733440,
+          "sha256": "22f8c3084bb07baaadba132fcb013ead08de3a4f66637b381251465b7de3ec60"
+        }
+      },
+      "generated_tokens_by_arm": {
+        "prefilled": 18149,
+        "unprefilled": 19986
+      },
+      "receipts": {
+        "ledger.json": {
+          "bytes": 1062,
+          "sha256": "64ecf24b709df008217d5818aed7bfe1391041bb6a7c9d07604a518653a467ee"
+        },
+        "receipt.json": {
+          "bytes": 439,
+          "sha256": "2ab48ff71c682f9906cc6080be9d37aaf886172a9b12062a6623029f2a970b52"
+        }
+      }
+    }
+  }
+}

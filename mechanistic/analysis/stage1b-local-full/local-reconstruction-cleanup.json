@@ -1,0 +1,47 @@
+{
+  "analysis_report": {
+    "bytes": 16489,
+    "path": "/home/ubuntu/ee599/mopd-mechanistic/analysis/stage1b-local-full/report.json",
+    "sha256": "357dbb5c45be46f3ea47147a757133466b7e32647983d8be71c60122bb5a15da"
+  },
+  "disk_free_after_bytes": 13615517696,
+  "disk_free_before_bytes": 7448035328,
+  "preserved_original_delta": {
+    "bytes": 1409321288,
+    "path": "/home/ubuntu/ee599/radeon-session-dec04/archives/study1b-C000-seed29-full.delta.gz",
+    "sha256": "9f52d3fef9b62ed9a814fa0ff7d2e26b239b26bf59f2a05eaa8100e4b06b636b"
+  },
+  "removed_directory": "/home/ubuntu/ee599/mopd-mechanistic/models/full-C000-local",
+  "status": "removed_only_verified_local_reconstruction",
+  "utc": "2026-12-05T10:18:55.467197+00:00",
+  "verified_reconstruction": {
+    "chat_template.jinja": {
+      "bytes": 5430,
+      "sha256": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47"
+    },
+    "checkpoint_receipt.json": {
+      "bytes": 240,
+      "sha256": "b555ec75ea9c1c5891c0056df1cea597f944dd393174cf161bd77e5c217cbc07"
+    },
+    "config.json": {
+      "bytes": 2080,
+      "sha256": "d06cc5f1337d0f7484be720d36a0feef3683b6138a18f5870521e9fbca993eed"
+    },
+    "generation_config.json": {
+      "bytes": 117,
+      "sha256": "3fc9ce3b4ade6bc1c1c4b4099575e3bec808ff2b9607a23698c4b44002c14ddf"
+    },
+    "model.safetensors": {
+      "bytes": 6150235096,
+      "sha256": "68b3ab7d03fe9858cd456e102fff1226075bc275583a3b3ee242b3fac74abcd8"
+    },
+    "tokenizer.json": {
+      "bytes": 17208861,
+      "sha256": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5"
+    },
+    "tokenizer_config.json": {
+      "bytes": 354,
+      "sha256": "6d2332a6530b9e45d3da3535b943e8f63b4585b56182f29da3f60dc3f469a74e"
+    }
+  }
+}

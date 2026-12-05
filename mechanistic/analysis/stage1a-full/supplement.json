@@ -1,0 +1,1482 @@
+{
+  "status": "complete",
+  "position2_rows": 288,
+  "replay_rows": 1024,
+  "runtime": {
+    "cuda": "13.0",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "hip": null,
+    "torch": "2.14.1+cu130",
+    "transformers": "5.19.0"
+  },
+  "position2_top_token_counts": {
+    "MixSFT": {
+      "if": {
+        "prompts": 32,
+        "tracked_control_token": 128003,
+        "top1_token_id_counts": {
+          "128003": 32
+        },
+        "top5_token_id_counts": {
+          "128003": 32,
+          "128012": 32,
+          "128011": 28,
+          "33413": 23,
+          "128002": 10,
+          "98881": 7,
+          "110710": 7,
+          "124047": 5,
+          "72803": 3,
+          "72586": 3,
+          "101653": 2,
+          "102443": 1,
+          "82110": 1,
+          "37825": 1,
+          "11649": 1,
+          "95151": 1,
+          "96887": 1,
+          "60809": 1,
+          "15137": 1
+        },
+        "token_catalog": {
+          "128003": {
+            "token": "</think>",
+            "decoded": "</think>"
+          },
+          "33413": {
+            "token": "Okay",
+            "decoded": "Okay"
+          },
+          "128012": {
+            "token": "<|im_end|>",
+            "decoded": "<|im_end|>"
+          },
+          "98881": {
+            "token": "PermissionsResult",
+            "decoded": "PermissionsResult"
+          },
+          "128011": {
+            "token": "<|im_start|>",
+            "decoded": "<|im_start|>"
+          },
+          "102443": {
+            "token": "Å¯sob",
+            "decoded": "ůsob"
+          },
+          "128002": {
+            "token": "<think>",
+            "decoded": "<think>"
+          },
+          "82110": {
+            "token": "ĠModelRenderer",
+            "decoded": " ModelRenderer"
+          },
+          "124047": {
+            "token": "Ġì¡°êµĲ",
+            "decoded": " 조교"
+          },
+          "72803": {
+            "token": "Assistant",
+            "decoded": "Assistant"
+          },
+          "37825": {
+            "token": "ounty",
+            "decoded": "ounty"
+          },
+          "110710": {
+            "token": "Ġ^{[",
+            "decoded": " ^{["
+          },
+          "72586": {
+            "token": "Alright",
+            "decoded": "Alright"
+          },
+          "11649": {
+            "token": "Well",
+            "decoded": "Well"
+          },
+          "101653": {
+            "token": "Ġlá»Ľ",
+            "decoded": " lớ"
+          },
+          "95151": {
+            "token": "Ġxnxx",
+            "decoded": " xnxx"
+          },
+          "96887": {
+            "token": "ĠDRIVE",
+            "decoded": " DRIVE"
+          },
+          "60809": {
+            "token": ".guna",
+            "decoded": ".guna"
+          },
+          "15137": {
+            "token": ".AutoScale",
+            "decoded": ".AutoScale"
+          }
+        },
+        "mean_entropy_nats": 0.015349875386164058,
+        "mean_control_probability": 0.9985827798752164,
+        "geomean_control_probability": 0.9985812121505918
+      },
+      "math": {
+        "prompts": 16,
+        "tracked_control_token": 33413,
+        "top1_token_id_counts": {
+          "33413": 13,
+          "116274": 3
+        },
+        "top5_token_id_counts": {
+          "33413": 16,
+          "72586": 16,
+          "81122": 13,
+          "94317": 13,
+          "36539": 10,
+          "11839": 3,
+          "116274": 3,
+          "53901": 3,
+          "110085": 3
+        },
+        "token_catalog": {
+          "33413": {
+            "token": "Okay",
+            "decoded": "Okay"
+          },
+          "72586": {
+            "token": "Alright",
+            "decoded": "Alright"
+          },
+          "81122": {
+            "token": "Hmm",
+            "decoded": "Hmm"
+          },
+          "94317": {
+            "token": "okay",
+            "decoded": "okay"
+          },
+          "11839": {
+            "token": "Ok",
+            "decoded": "Ok"
+          },
+          "36539": {
+            "token": "ĠOkay",
+            "decoded": " Okay"
+          },
+          "116274": {
+            "token": "åĹ¯",
+            "decoded": "嗯"
+          },
+          "53901": {
+            "token": "å¥½",
+            "decoded": "好"
+          },
+          "110085": {
+            "token": "å¥½çļĦ",
+            "decoded": "好的"
+          }
+        },
+        "mean_entropy_nats": 0.46982951276004314,
+        "mean_control_probability": 0.7772882634874042,
+        "geomean_control_probability": 0.6796784219578074
+      }
+    },
+    "RL-Math": {
+      "if": {
+        "prompts": 32,
+        "tracked_control_token": 128003,
+        "top1_token_id_counts": {
+          "128003": 32
+        },
+        "top5_token_id_counts": {
+          "128003": 32,
+          "128012": 32,
+          "128011": 26,
+          "33413": 25,
+          "124047": 11,
+          "128002": 9,
+          "90207": 5,
+          "72803": 3,
+          "110710": 3,
+          "15137": 3,
+          "72586": 2,
+          "98881": 2,
+          "88414": 1,
+          "102443": 1,
+          "82110": 1,
+          "980": 1,
+          "95151": 1,
+          "40729": 1,
+          "20792": 1
+        },
+        "token_catalog": {
+          "128003": {
+            "token": "</think>",
+            "decoded": "</think>"
+          },
+          "33413": {
+            "token": "Okay",
+            "decoded": "Okay"
+          },
+          "128012": {
+            "token": "<|im_end|>",
+            "decoded": "<|im_end|>"
+          },
+          "128011": {
+            "token": "<|im_start|>",
+            "decoded": "<|im_start|>"
+          },
+          "88414": {
+            "token": "dbuf",
+            "decoded": "dbuf"
+          },
+          "102443": {
+            "token": "Å¯sob",
+            "decoded": "ůsob"
+          },
+          "128002": {
+            "token": "<think>",
+            "decoded": "<think>"
+          },
+          "82110": {
+            "token": "ĠModelRenderer",
+            "decoded": " ModelRenderer"
+          },
+          "124047": {
+            "token": "Ġì¡°êµĲ",
+            "decoded": " 조교"
+          },
+          "72803": {
+            "token": "Assistant",
+            "decoded": "Assistant"
+          },
+          "90207": {
+            "token": "actionDate",
+            "decoded": "actionDate"
+          },
+          "110710": {
+            "token": "Ġ^{[",
+            "decoded": " ^{["
+          },
+          "72586": {
+            "token": "Alright",
+            "decoded": "Alright"
+          },
+          "98881": {
+            "token": "PermissionsResult",
+            "decoded": "PermissionsResult"
+          },
+          "980": {
+            "token": "oll",
+            "decoded": "oll"
+          },
+          "95151": {
+            "token": "Ġxnxx",
+            "decoded": " xnxx"
+          },
+          "40729": {
+            "token": "ĉTokenName",
+            "decoded": "\tTokenName"
+          },
+          "15137": {
+            "token": ".AutoScale",
+            "decoded": ".AutoScale"
+          },
+          "20792": {
+            "token": "Ġvisitor",
+            "decoded": " visitor"
+          }
+        },
+        "mean_entropy_nats": 0.014691500851768069,
+        "mean_control_probability": 0.9985001216083346,
+        "geomean_control_probability": 0.9984981796011082
+      },
+      "math": {
+        "prompts": 16,
+        "tracked_control_token": 33413,
+        "top1_token_id_counts": {
+          "33413": 16
+        },
+        "top5_token_id_counts": {
+          "33413": 16,
+          "72586": 16,
+          "36539": 16,
+          "17339": 16,
+          "94317": 16
+        },
+        "token_catalog": {
+          "33413": {
+            "token": "Okay",
+            "decoded": "Okay"
+          },
+          "72586": {
+            "token": "Alright",
+            "decoded": "Alright"
+          },
+          "36539": {
+            "token": "ĠOkay",
+            "decoded": " Okay"
+          },
+          "17339": {
+            "token": "Ġokay",
+            "decoded": " okay"
+          },
+          "94317": {
+            "token": "okay",
+            "decoded": "okay"
+          }
+        },
+        "mean_entropy_nats": 0.03530009230598807,
+        "mean_control_probability": 0.9942600323714303,
+        "geomean_control_probability": 0.9942589203575811
+      }
+    },
+    "RL-IF": {
+      "if": {
+        "prompts": 32,
+        "tracked_control_token": 128003,
+        "top1_token_id_counts": {
+          "128003": 32
+        },
+        "top5_token_id_counts": {
+          "128003": 32,
+          "15137": 22,
+          "128011": 17,
+          "33413": 14,
+          "128012": 14,
+          "110710": 9,
+          "90048": 6,
+          "98881": 5,
+          "69809": 4,
+          "90207": 4,
+          "20792": 4,
+          "72803": 3,
+          "124047": 3,
+          "89723": 2,
+          "42325": 2,
+          "118707": 2,
+          "128002": 2,
+          "102443": 1,
+          "23736": 1,
+          "93992": 1,
+          "96887": 1,
+          "98842": 1,
+          "37825": 1,
+          "11649": 1,
+          "78282": 1,
+          "258": 1,
+          "122205": 1,
+          "23059": 1,
+          "6130": 1,
+          "59270": 1,
+          "91337": 1,
+          "37942": 1
+        },
+        "token_catalog": {
+          "128003": {
+            "token": "</think>",
+            "decoded": "</think>"
+          },
+          "98881": {
+            "token": "PermissionsResult",
+            "decoded": "PermissionsResult"
+          },
+          "33413": {
+            "token": "Okay",
+            "decoded": "Okay"
+          },
+          "15137": {
+            "token": ".AutoScale",
+            "decoded": ".AutoScale"
+          },
+          "69809": {
+            "token": "ĠJsonRequest",
+            "decoded": " JsonRequest"
+          },
+          "102443": {
+            "token": "Å¯sob",
+            "decoded": "ůsob"
+          },
+          "128011": {
+            "token": "<|im_start|>",
+            "decoded": "<|im_start|>"
+          },
+          "23736": {
+            "token": "633",
+            "decoded": "633"
+          },
+          "90048": {
+            "token": "_EDEFAULT",
+            "decoded": "_EDEFAULT"
+          },
+          "93992": {
+            "token": "NSSet",
+            "decoded": "NSSet"
+          },
+          "72803": {
+            "token": "Assistant",
+            "decoded": "Assistant"
+          },
+          "89723": {
+            "token": "Ġspectator",
+            "decoded": " spectator"
+          },
+          "96887": {
+            "token": "ĠDRIVE",
+            "decoded": " DRIVE"
+          },
+          "42325": {
+            "token": "ĠDevComponents",
+            "decoded": " DevComponents"
+          },
+          "128012": {
+            "token": "<|im_end|>",
+            "decoded": "<|im_end|>"
+          },
+          "90207": {
+            "token": "actionDate",
+            "decoded": "actionDate"
+          },
+          "20792": {
+            "token": "Ġvisitor",
+            "decoded": " visitor"
+          },
+          "110710": {
+            "token": "Ġ^{[",
+            "decoded": " ^{["
+          },
+          "118707": {
+            "token": "Ġ^{}",
+            "decoded": " ^{}"
+          },
+          "98842": {
+            "token": "ĠofApp",
+            "decoded": " ofApp"
+          },
+          "37825": {
+            "token": "ounty",
+            "decoded": "ounty"
+          },
+          "11649": {
+            "token": "Well",
+            "decoded": "Well"
+          },
+          "78282": {
+            "token": "ĠFetchType",
+            "decoded": " FetchType"
+          },
+          "258": {
+            "token": "in",
+            "decoded": "in"
+          },
+          "122205": {
+            "token": "Ġavantaj",
+            "decoded": " avantaj"
+          },
+          "23059": {
+            "token": "delay",
+            "decoded": "delay"
+          },
+          "128002": {
+            "token": "<think>",
+            "decoded": "<think>"
+          },
+          "124047": {
+            "token": "Ġì¡°êµĲ",
+            "decoded": " 조교"
+          },
+          "6130": {
+            "token": "Ġcustomer",
+            "decoded": " customer"
+          },
+          "59270": {
+            "token": "von",
+            "decoded": "von"
+          },
+          "91337": {
+            "token": "!*\\Ċ",
+            "decoded": "!*\\\n"
+          },
+          "37942": {
+            "token": "Solution",
+            "decoded": "Solution"
+          }
+        },
+        "mean_entropy_nats": 0.05524111427075695,
+        "mean_control_probability": 0.9950566942480285,
+        "geomean_control_probability": 0.9950481586649065
+      },
+      "math": {
+        "prompts": 16,
+        "tracked_control_token": 33413,
+        "top1_token_id_counts": {
+          "33413": 14,
+          "116274": 2
+        },
+        "top5_token_id_counts": {
+          "33413": 16,
+          "72586": 16,
+          "81122": 13,
+          "94317": 13,
+          "36539": 12,
+          "116274": 3,
+          "53901": 3,
+          "110085": 3,
+          "11839": 1
+        },
+        "token_catalog": {
+          "33413": {
+            "token": "Okay",
+            "decoded": "Okay"
+          },
+          "72586": {
+            "token": "Alright",
+            "decoded": "Alright"
+          },
+          "81122": {
+            "token": "Hmm",
+            "decoded": "Hmm"
+          },
+          "94317": {
+            "token": "okay",
+            "decoded": "okay"
+          },
+          "36539": {
+            "token": "ĠOkay",
+            "decoded": " Okay"
+          },
+          "11839": {
+            "token": "Ok",
+            "decoded": "Ok"
+          },
+          "116274": {
+            "token": "åĹ¯",
+            "decoded": "嗯"
+          },
+          "53901": {
+            "token": "å¥½",
+            "decoded": "好"
+          },
+          "110085": {
+            "token": "å¥½çļĦ",
+            "decoded": "好的"
+          }
+        },
+        "mean_entropy_nats": 0.47161071188747883,
+        "mean_control_probability": 0.8161722686188421,
+        "geomean_control_probability": 0.7677314764053279
+      }
+    },
+    "Full C000 (seed 29)": {
+      "if": {
+        "prompts": 32,
+        "tracked_control_token": 128003,
+        "top1_token_id_counts": {
+          "104694": 29,
+          "10031": 2,
+          "123880": 1
+        },
+        "top5_token_id_counts": {
+          "104694": 30,
+          "62498": 27,
+          "46065": 22,
+          "2675": 17,
+          "1257": 16,
+          "21450": 6,
+          "5119": 5,
+          "10031": 4,
+          "9514": 3,
+          "21709": 3,
+          "123880": 3,
+          "4931": 2,
+          "860": 2,
+          "1684": 2,
+          "7262": 2,
+          "45431": 2,
+          "127744": 2,
+          "50376": 2,
+          "36448": 2,
+          "5901": 1,
+          "5102": 1,
+          "14809": 1,
+          "82892": 1,
+          "6998": 1,
+          "50": 1,
+          "13347": 1,
+          "39466": 1
+        },
+        "token_catalog": {
+          "104694": {
+            "token": "Ġé¦",
+            "decoded": " �"
+          },
+          "4931": {
+            "token": "MS",
+            "decoded": "MS"
+          },
+          "62498": {
+            "token": "astreet",
+            "decoded": "astreet"
+          },
+          "1257": {
+            "token": "struct",
+            "decoded": "struct"
+          },
+          "5901": {
+            "token": "MP",
+            "decoded": "MP"
+          },
+          "2675": {
+            "token": "You",
+            "decoded": "You"
+          },
+          "46065": {
+            "token": "é¦",
+            "decoded": "�"
+          },
+          "9514": {
+            "token": "you",
+            "decoded": "you"
+          },
+          "5119": {
+            "token": "PS",
+            "decoded": "PS"
+          },
+          "10031": {
+            "token": "See",
+            "decoded": "See"
+          },
+          "860": {
+            "token": "View",
+            "decoded": "View"
+          },
+          "21709": {
+            "token": "VIEW",
+            "decoded": "VIEW"
+          },
+          "1684": {
+            "token": "Ġview",
+            "decoded": " view"
+          },
+          "5102": {
+            "token": "address",
+            "decoded": "address"
+          },
+          "14809": {
+            "token": "Best",
+            "decoded": "Best"
+          },
+          "123880": {
+            "token": "âĪı",
+            "decoded": "∏"
+          },
+          "82892": {
+            "token": "ForMember",
+            "decoded": "ForMember"
+          },
+          "7262": {
+            "token": ".GroupLayout",
+            "decoded": ".GroupLayout"
+          },
+          "45431": {
+            "token": "INDEX",
+            "decoded": "INDEX"
+          },
+          "21450": {
+            "token": "Geometry",
+            "decoded": "Geometry"
+          },
+          "6998": {
+            "token": "Thread",
+            "decoded": "Thread"
+          },
+          "127744": {
+            "token": "à¸¸à¸©à¸¢",
+            "decoded": "ุษย"
+          },
+          "50376": {
+            "token": "RuntimeException",
+            "decoded": "RuntimeException"
+          },
+          "50": {
+            "token": "S",
+            "decoded": "S"
+          },
+          "36448": {
+            "token": "Feedback",
+            "decoded": "Feedback"
+          },
+          "13347": {
+            "token": "Hi",
+            "decoded": "Hi"
+          },
+          "39466": {
+            "token": "sstream",
+            "decoded": "sstream"
+          }
+        },
+        "mean_entropy_nats": 0.3224331440054016,
+        "mean_control_probability": 1.8377423257066892e-07,
+        "geomean_control_probability": 6.149421290646196e-10
+      },
+      "math": {
+        "prompts": 16,
+        "tracked_control_token": 33413,
+        "top1_token_id_counts": {
+          "104694": 16
+        },
+        "top5_token_id_counts": {
+          "104694": 16,
+          "46065": 16,
+          "4012": 13,
+          "11839": 11,
+          "60359": 7,
+          "44456": 3,
+          "45431": 2,
+          "1580": 2,
+          "1687": 1,
+          "122148": 1,
+          "2020": 1,
+          "77805": 1,
+          "17809": 1,
+          "4594": 1,
+          "25554": 1,
+          "50376": 1,
+          "86710": 1,
+          "1899": 1
+        },
+        "token_catalog": {
+          "104694": {
+            "token": "Ġé¦",
+            "decoded": " �"
+          },
+          "46065": {
+            "token": "é¦",
+            "decoded": "�"
+          },
+          "60359": {
+            "token": "PUBLIC",
+            "decoded": "PUBLIC"
+          },
+          "44456": {
+            "token": "Shipping",
+            "decoded": "Shipping"
+          },
+          "11839": {
+            "token": "Ok",
+            "decoded": "Ok"
+          },
+          "4012": {
+            "token": "OK",
+            "decoded": "OK"
+          },
+          "1687": {
+            "token": "We",
+            "decoded": "We"
+          },
+          "122148": {
+            "token": "ãĥĪãĥª",
+            "decoded": "トリ"
+          },
+          "2020": {
+            "token": "static",
+            "decoded": "static"
+          },
+          "77805": {
+            "token": "IEEE",
+            "decoded": "IEEE"
+          },
+          "17809": {
+            "token": "PRE",
+            "decoded": "PRE"
+          },
+          "4594": {
+            "token": "UB",
+            "decoded": "UB"
+          },
+          "25554": {
+            "token": "UK",
+            "decoded": "UK"
+          },
+          "50376": {
+            "token": "RuntimeException",
+            "decoded": "RuntimeException"
+          },
+          "45431": {
+            "token": "INDEX",
+            "decoded": "INDEX"
+          },
+          "1580": {
+            "token": "html",
+            "decoded": "html"
+          },
+          "86710": {
+            "token": "Ġsped",
+            "decoded": " sped"
+          },
+          "1899": {
+            "token": "UN",
+            "decoded": "UN"
+          }
+        },
+        "mean_entropy_nats": 0.00021050415322632077,
+        "mean_control_probability": 1.0550575243850563e-09,
+        "geomean_control_probability": 4.2527366801529915e-11
+      }
+    },
+    "LoRA C000 (seed 29)": {
+      "if": {
+        "prompts": 32,
+        "tracked_control_token": 128003,
+        "top1_token_id_counts": {
+          "128003": 32
+        },
+        "top5_token_id_counts": {
+          "128003": 32,
+          "128012": 32,
+          "128011": 29,
+          "33413": 22,
+          "110710": 8,
+          "128002": 8,
+          "124047": 6,
+          "15137": 4,
+          "20792": 3,
+          "98881": 2,
+          "72803": 2,
+          "90048": 2,
+          "102443": 1,
+          "60855": 1,
+          "93992": 1,
+          "81122": 1,
+          "11649": 1,
+          "258": 1,
+          "95151": 1,
+          "23059": 1,
+          "90207": 1,
+          "37825": 1
+        },
+        "token_catalog": {
+          "128003": {
+            "token": "</think>",
+            "decoded": "</think>"
+          },
+          "33413": {
+            "token": "Okay",
+            "decoded": "Okay"
+          },
+          "98881": {
+            "token": "PermissionsResult",
+            "decoded": "PermissionsResult"
+          },
+          "128012": {
+            "token": "<|im_end|>",
+            "decoded": "<|im_end|>"
+          },
+          "110710": {
+            "token": "Ġ^{[",
+            "decoded": " ^{["
+          },
+          "102443": {
+            "token": "Å¯sob",
+            "decoded": "ůsob"
+          },
+          "128011": {
+            "token": "<|im_start|>",
+            "decoded": "<|im_start|>"
+          },
+          "60855": {
+            "token": "Consult",
+            "decoded": "Consult"
+          },
+          "124047": {
+            "token": "Ġì¡°êµĲ",
+            "decoded": " 조교"
+          },
+          "93992": {
+            "token": "NSSet",
+            "decoded": "NSSet"
+          },
+          "72803": {
+            "token": "Assistant",
+            "decoded": "Assistant"
+          },
+          "81122": {
+            "token": "Hmm",
+            "decoded": "Hmm"
+          },
+          "20792": {
+            "token": "Ġvisitor",
+            "decoded": " visitor"
+          },
+          "15137": {
+            "token": ".AutoScale",
+            "decoded": ".AutoScale"
+          },
+          "11649": {
+            "token": "Well",
+            "decoded": "Well"
+          },
+          "128002": {
+            "token": "<think>",
+            "decoded": "<think>"
+          },
+          "258": {
+            "token": "in",
+            "decoded": "in"
+          },
+          "95151": {
+            "token": "Ġxnxx",
+            "decoded": " xnxx"
+          },
+          "23059": {
+            "token": "delay",
+            "decoded": "delay"
+          },
+          "90048": {
+            "token": "_EDEFAULT",
+            "decoded": "_EDEFAULT"
+          },
+          "90207": {
+            "token": "actionDate",
+            "decoded": "actionDate"
+          },
+          "37825": {
+            "token": "ounty",
+            "decoded": "ounty"
+          }
+        },
+        "mean_entropy_nats": 0.016506124833540525,
+        "mean_control_probability": 0.9986459149130635,
+        "geomean_control_probability": 0.9986454289985296
+      },
+      "math": {
+        "prompts": 16,
+        "tracked_control_token": 33413,
+        "top1_token_id_counts": {
+          "33413": 16
+        },
+        "top5_token_id_counts": {
+          "33413": 16,
+          "72586": 16,
+          "94317": 13,
+          "81122": 13,
+          "36539": 13,
+          "116274": 3,
+          "53901": 3,
+          "110085": 2,
+          "128003": 1
+        },
+        "token_catalog": {
+          "33413": {
+            "token": "Okay",
+            "decoded": "Okay"
+          },
+          "72586": {
+            "token": "Alright",
+            "decoded": "Alright"
+          },
+          "94317": {
+            "token": "okay",
+            "decoded": "okay"
+          },
+          "81122": {
+            "token": "Hmm",
+            "decoded": "Hmm"
+          },
+          "36539": {
+            "token": "ĠOkay",
+            "decoded": " Okay"
+          },
+          "116274": {
+            "token": "åĹ¯",
+            "decoded": "嗯"
+          },
+          "53901": {
+            "token": "å¥½",
+            "decoded": "好"
+          },
+          "110085": {
+            "token": "å¥½çļĦ",
+            "decoded": "好的"
+          },
+          "128003": {
+            "token": "</think>",
+            "decoded": "</think>"
+          }
+        },
+        "mean_entropy_nats": 0.2445760378614068,
+        "mean_control_probability": 0.9394755283208827,
+        "geomean_control_probability": 0.9393923551142686
+      }
+    },
+    "LoRA C100 (seed 29)": {
+      "if": {
+        "prompts": 32,
+        "tracked_control_token": 128003,
+        "top1_token_id_counts": {
+          "128003": 32
+        },
+        "top5_token_id_counts": {
+          "128003": 32,
+          "128012": 30,
+          "128011": 22,
+          "33413": 21,
+          "110710": 9,
+          "128002": 7,
+          "15137": 6,
+          "90048": 5,
+          "124047": 4,
+          "72803": 3,
+          "20792": 3,
+          "98881": 2,
+          "95151": 2,
+          "102443": 1,
+          "93992": 1,
+          "81122": 1,
+          "11649": 1,
+          "258": 1,
+          "101653": 1,
+          "23059": 1,
+          "90207": 1,
+          "37825": 1,
+          "96887": 1,
+          "69809": 1,
+          "56982": 1,
+          "37942": 1,
+          "68922": 1
+        },
+        "token_catalog": {
+          "128003": {
+            "token": "</think>",
+            "decoded": "</think>"
+          },
+          "33413": {
+            "token": "Okay",
+            "decoded": "Okay"
+          },
+          "98881": {
+            "token": "PermissionsResult",
+            "decoded": "PermissionsResult"
+          },
+          "128012": {
+            "token": "<|im_end|>",
+            "decoded": "<|im_end|>"
+          },
+          "110710": {
+            "token": "Ġ^{[",
+            "decoded": " ^{["
+          },
+          "102443": {
+            "token": "Å¯sob",
+            "decoded": "ůsob"
+          },
+          "128011": {
+            "token": "<|im_start|>",
+            "decoded": "<|im_start|>"
+          },
+          "90048": {
+            "token": "_EDEFAULT",
+            "decoded": "_EDEFAULT"
+          },
+          "93992": {
+            "token": "NSSet",
+            "decoded": "NSSet"
+          },
+          "72803": {
+            "token": "Assistant",
+            "decoded": "Assistant"
+          },
+          "95151": {
+            "token": "Ġxnxx",
+            "decoded": " xnxx"
+          },
+          "81122": {
+            "token": "Hmm",
+            "decoded": "Hmm"
+          },
+          "20792": {
+            "token": "Ġvisitor",
+            "decoded": " visitor"
+          },
+          "124047": {
+            "token": "Ġì¡°êµĲ",
+            "decoded": " 조교"
+          },
+          "15137": {
+            "token": ".AutoScale",
+            "decoded": ".AutoScale"
+          },
+          "11649": {
+            "token": "Well",
+            "decoded": "Well"
+          },
+          "128002": {
+            "token": "<think>",
+            "decoded": "<think>"
+          },
+          "258": {
+            "token": "in",
+            "decoded": "in"
+          },
+          "101653": {
+            "token": "Ġlá»Ľ",
+            "decoded": " lớ"
+          },
+          "23059": {
+            "token": "delay",
+            "decoded": "delay"
+          },
+          "90207": {
+            "token": "actionDate",
+            "decoded": "actionDate"
+          },
+          "37825": {
+            "token": "ounty",
+            "decoded": "ounty"
+          },
+          "96887": {
+            "token": "ĠDRIVE",
+            "decoded": " DRIVE"
+          },
+          "69809": {
+            "token": "ĠJsonRequest",
+            "decoded": " JsonRequest"
+          },
+          "56982": {
+            "token": "ĠVisitor",
+            "decoded": " Visitor"
+          },
+          "37942": {
+            "token": "Solution",
+            "decoded": "Solution"
+          },
+          "68922": {
+            "token": "eated",
+            "decoded": "eated"
+          }
+        },
+        "mean_entropy_nats": 0.022292091176495887,
+        "mean_control_probability": 0.9981398237984358,
+        "geomean_control_probability": 0.9981388626633035
+      },
+      "math": {
+        "prompts": 16,
+        "tracked_control_token": 33413,
+        "top1_token_id_counts": {
+          "33413": 16
+        },
+        "top5_token_id_counts": {
+          "33413": 16,
+          "72586": 16,
+          "81122": 13,
+          "94317": 13,
+          "36539": 12,
+          "116274": 3,
+          "53901": 3,
+          "110085": 3,
+          "11839": 1
+        },
+        "token_catalog": {
+          "33413": {
+            "token": "Okay",
+            "decoded": "Okay"
+          },
+          "72586": {
+            "token": "Alright",
+            "decoded": "Alright"
+          },
+          "81122": {
+            "token": "Hmm",
+            "decoded": "Hmm"
+          },
+          "94317": {
+            "token": "okay",
+            "decoded": "okay"
+          },
+          "36539": {
+            "token": "ĠOkay",
+            "decoded": " Okay"
+          },
+          "11839": {
+            "token": "Ok",
+            "decoded": "Ok"
+          },
+          "116274": {
+            "token": "åĹ¯",
+            "decoded": "嗯"
+          },
+          "53901": {
+            "token": "å¥½",
+            "decoded": "好"
+          },
+          "110085": {
+            "token": "å¥½çļĦ",
+            "decoded": "好的"
+          }
+        },
+        "mean_entropy_nats": 0.3208533823490143,
+        "mean_control_probability": 0.9217334563525544,
+        "geomean_control_probability": 0.9209895160466622
+      }
+    }
+  },
+  "replay_margin_orientation": "log p(EOS) minus log p(close)",
+  "primary": {
+    "models": {
+      "MixSFT": {
+        "prompts": 32,
+        "positions": 512,
+        "mean_nats": 1.720711965574253,
+        "median_nats": 1.6745872866722493,
+        "prompts_eos_favored": 32,
+        "positions_eos_favored": 404,
+        "by_prompt_nats": {
+          "rl_prompt_mix:if:08b0a1fdeebcd47e3381ce97": 1.4878539724122675,
+          "rl_prompt_mix:if:0b1110062e5620a0dbdf3c63": 2.339538553778766,
+          "rl_prompt_mix:if:135a3cf60e5fb580d01669d7": 2.154930051528936,
+          "rl_prompt_mix:if:13faf2fefe84c32ccb7f9f7d": 1.5532226710711257,
+          "rl_prompt_mix:if:1f6db5086f85b032bd950075": 0.981201165355742,
+          "rl_prompt_mix:if:22846bc2bda2760d83b889b0": 2.374023448152002,
+          "rl_prompt_mix:if:2311a1c245a44bc2627a14de": 3.202636807516683,
+          "rl_prompt_mix:if:24cc66ae775d62c48731b634": 2.110351589242782,
+          "rl_prompt_mix:if:2ff071a721cc7424b4ec62a6": 1.3945312020514393,
+          "rl_prompt_mix:if:43f044995b88232aacf120bc": 1.7826233090599999,
+          "rl_prompt_mix:if:44373454fa01f1ea8d05b0ea": 0.358764648435681,
+          "rl_prompt_mix:if:4640f41ccb0cbda26928e869": 0.2792054347191879,
+          "rl_prompt_mix:if:483efeb8181ddc64266dbdb5": 0.3153686774603557,
+          "rl_prompt_mix:if:4aa86892dce4a2113d2e182d": 2.3504638569647796,
+          "rl_prompt_mix:if:577d7f46673006c3e4026cfe": 0.5168456553365104,
+          "rl_prompt_mix:if:5ca0ac46a09fb7b4531b2e19": 1.4295044997052173,
+          "rl_prompt_mix:if:6a2c4f401c309bdcdf031b87": 2.2463378924439894,
+          "rl_prompt_mix:if:79e97738f07c528862697aa4": 1.3536377617692779,
+          "rl_prompt_mix:if:81f5ffb4f98b8387cabd77c9": 2.529296923894435,
+          "rl_prompt_mix:if:888081b4bbed4a666a6becd9": 1.4886856253870064,
+          "rl_prompt_mix:if:88f25634c71c3ff3a268cfe5": 2.3732910189428367,
+          "rl_prompt_mix:if:9b58da00ab7b404d1be4d1f4": 1.66619111115142,
+          "rl_prompt_mix:if:9ba9bd0987a36b3a767a5aa4": 2.2153321135265287,
+          "rl_prompt_mix:if:a9d5ff9316afa66ef871a26b": 1.7436523800424766,
+          "rl_prompt_mix:if:acda25997e4923cf637ef2cc": 1.3045654967281735,
+          "rl_prompt_mix:if:afa2cce7efa850800db4c9ec": 1.1845702487407834,
+          "rl_prompt_mix:if:bd4985d400de353dcb8ccff3": 2.244018597937611,
+          "rl_prompt_mix:if:c403f1c49494b09410f4420a": 0.9313201897894032,
+          "rl_prompt_mix:if:ce316fb7949b49e2e128642a": 0.6767579306906555,
+          "rl_prompt_mix:if:f5afe47e6c7a2d058d7cf28c": 1.6829834621930786,
+          "rl_prompt_mix:if:f78ba17234a6401f2a3b86d0": 4.246093711717549,
+          "rl_prompt_mix:if:fa027b19c734feab397e9267": 2.5449828906293988
+        }
+      },
+      "RL-IF": {
+        "prompts": 32,
+        "positions": 512,
+        "mean_nats": 1.6573308525904409,
+        "median_nats": 1.6240844437270425,
+        "prompts_eos_favored": 32,
+        "positions_eos_favored": 415,
+        "by_prompt_nats": {
+          "rl_prompt_mix:if:08b0a1fdeebcd47e3381ce97": 1.61804196506273,
+          "rl_prompt_mix:if:0b1110062e5620a0dbdf3c63": 2.4422607725136913,
+          "rl_prompt_mix:if:135a3cf60e5fb580d01669d7": 1.8323057985926425,
+          "rl_prompt_mix:if:13faf2fefe84c32ccb7f9f7d": 1.3185424738330767,
+          "rl_prompt_mix:if:1f6db5086f85b032bd950075": 0.7431640700087883,
+          "rl_prompt_mix:if:22846bc2bda2760d83b889b0": 2.1186525571683887,
+          "rl_prompt_mix:if:2311a1c245a44bc2627a14de": 3.1844482518717996,
+          "rl_prompt_mix:if:24cc66ae775d62c48731b634": 2.145629851744161,
+          "rl_prompt_mix:if:2ff071a721cc7424b4ec62a6": 1.2470703546277946,
+          "rl_prompt_mix:if:43f044995b88232aacf120bc": 1.666992160367954,
+          "rl_prompt_mix:if:44373454fa01f1ea8d05b0ea": 0.08691407564765541,
+          "rl_prompt_mix:if:4640f41ccb0cbda26928e869": 0.3553772191153257,
+          "rl_prompt_mix:if:483efeb8181ddc64266dbdb5": 0.2670898197538918,
+          "rl_prompt_mix:if:4aa86892dce4a2113d2e182d": 2.516357376764063,
+          "rl_prompt_mix:if:577d7f46673006c3e4026cfe": 0.559326188871637,
+          "rl_prompt_mix:if:5ca0ac46a09fb7b4531b2e19": 1.630126922391355,
+          "rl_prompt_mix:if:6a2c4f401c309bdcdf031b87": 2.2514648732030764,
+          "rl_prompt_mix:if:79e97738f07c528862697aa4": 1.261169438919751,
+          "rl_prompt_mix:if:81f5ffb4f98b8387cabd77c9": 2.2921094220946543,
+          "rl_prompt_mix:if:888081b4bbed4a666a6becd9": 1.2818147394136759,
+          "rl_prompt_mix:if:88f25634c71c3ff3a268cfe5": 1.6076660606340738,
+          "rl_prompt_mix:if:9b58da00ab7b404d1be4d1f4": 1.6037598192342557,
+          "rl_prompt_mix:if:9ba9bd0987a36b3a767a5aa4": 2.4355468196154106,
+          "rl_prompt_mix:if:a9d5ff9316afa66ef871a26b": 2.2535400441556703,
+          "rl_prompt_mix:if:acda25997e4923cf637ef2cc": 1.460449342004722,
+          "rl_prompt_mix:if:afa2cce7efa850800db4c9ec": 1.4038086060390924,
+          "rl_prompt_mix:if:bd4985d400de353dcb8ccff3": 2.2749023437984306,
+          "rl_prompt_mix:if:c403f1c49494b09410f4420a": 0.8215333136031404,
+          "rl_prompt_mix:if:ce316fb7949b49e2e128642a": 0.6033018922316842,
+          "rl_prompt_mix:if:f5afe47e6c7a2d058d7cf28c": 1.6877441572287353,
+          "rl_prompt_mix:if:f78ba17234a6401f2a3b86d0": 4.144531231268047,
+          "rl_prompt_mix:if:fa027b19c734feab397e9267": 1.9189453211147338
+        }
+      }
+    },
+    "rl_if_minus_mixsft": {
+      "mean_nats": -0.06338111298381222,
+      "median_nats": -0.05535507481181412,
+      "positive_prompts": 14,
+      "negative_prompts": 18,
+      "tied_prompts": 0,
+      "by_prompt_nats": {
+        "rl_prompt_mix:if:08b0a1fdeebcd47e3381ce97": 0.13018799265046255,
+        "rl_prompt_mix:if:0b1110062e5620a0dbdf3c63": 0.10272221873492526,
+        "rl_prompt_mix:if:135a3cf60e5fb580d01669d7": -0.3226242529362935,
+        "rl_prompt_mix:if:13faf2fefe84c32ccb7f9f7d": -0.234680197238049,
+        "rl_prompt_mix:if:1f6db5086f85b032bd950075": -0.23803709534695372,
+        "rl_prompt_mix:if:22846bc2bda2760d83b889b0": -0.2553708909836132,
+        "rl_prompt_mix:if:2311a1c245a44bc2627a14de": -0.01818855564488331,
+        "rl_prompt_mix:if:24cc66ae775d62c48731b634": 0.035278262501378777,
+        "rl_prompt_mix:if:2ff071a721cc7424b4ec62a6": -0.14746084742364474,
+        "rl_prompt_mix:if:43f044995b88232aacf120bc": -0.11563114869204583,
+        "rl_prompt_mix:if:44373454fa01f1ea8d05b0ea": -0.2718505727880256,
+        "rl_prompt_mix:if:4640f41ccb0cbda26928e869": 0.07617178439613781,
+        "rl_prompt_mix:if:483efeb8181ddc64266dbdb5": -0.048278857706463896,
+        "rl_prompt_mix:if:4aa86892dce4a2113d2e182d": 0.16589351979928324,
+        "rl_prompt_mix:if:577d7f46673006c3e4026cfe": 0.0424805335351266,
+        "rl_prompt_mix:if:5ca0ac46a09fb7b4531b2e19": 0.20062242268613772,
+        "rl_prompt_mix:if:6a2c4f401c309bdcdf031b87": 0.005126980759087019,
+        "rl_prompt_mix:if:79e97738f07c528862697aa4": -0.09246832284952688,
+        "rl_prompt_mix:if:81f5ffb4f98b8387cabd77c9": -0.23718750179978088,
+        "rl_prompt_mix:if:888081b4bbed4a666a6becd9": -0.2068708859733306,
+        "rl_prompt_mix:if:88f25634c71c3ff3a268cfe5": -0.7656249583087629,
+        "rl_prompt_mix:if:9b58da00ab7b404d1be4d1f4": -0.062431291917164344,
+        "rl_prompt_mix:if:9ba9bd0987a36b3a767a5aa4": 0.22021470608888194,
+        "rl_prompt_mix:if:a9d5ff9316afa66ef871a26b": 0.5098876641131938,
+        "rl_prompt_mix:if:acda25997e4923cf637ef2cc": 0.15588384527654853,
+        "rl_prompt_mix:if:afa2cce7efa850800db4c9ec": 0.21923835729830898,
+        "rl_prompt_mix:if:bd4985d400de353dcb8ccff3": 0.030883745860819545,
+        "rl_prompt_mix:if:c403f1c49494b09410f4420a": -0.10978687618626282,
+        "rl_prompt_mix:if:ce316fb7949b49e2e128642a": -0.0734560384589713,
+        "rl_prompt_mix:if:f5afe47e6c7a2d058d7cf28c": 0.004760695035656681,
+        "rl_prompt_mix:if:f78ba17234a6401f2a3b86d0": -0.10156248044950189,
+        "rl_prompt_mix:if:fa027b19c734feab397e9267": -0.6260375695146649
+      }
+    }
+  },
+  "exclude_observed_terminal_eos_sensitivity": {
+    "models": {
+      "MixSFT": {
+        "prompts": 32,
+        "positions": 493,
+        "mean_nats": 1.4234008032785368,
+        "median_nats": 1.2691040052550306,
+        "prompts_eos_favored": 31,
+        "positions_eos_favored": 385,
+        "by_prompt_nats": {
+          "rl_prompt_mix:if:08b0a1fdeebcd47e3381ce97": 0.9703775765335497,
+          "rl_prompt_mix:if:0b1110062e5620a0dbdf3c63": 1.8288411463203373,
+          "rl_prompt_mix:if:135a3cf60e5fb580d01669d7": 1.6819253703579307,
+          "rl_prompt_mix:if:13faf2fefe84c32ccb7f9f7d": 1.5532226710711257,
+          "rl_prompt_mix:if:1f6db5086f85b032bd950075": 0.981201165355742,
+          "rl_prompt_mix:if:22846bc2bda2760d83b889b0": 2.374023448152002,
+          "rl_prompt_mix:if:2311a1c245a44bc2627a14de": 2.7578126177812616,
+          "rl_prompt_mix:if:24cc66ae775d62c48731b634": 2.110351589242782,
+          "rl_prompt_mix:if:2ff071a721cc7424b4ec62a6": 0.8291666071396321,
+          "rl_prompt_mix:if:43f044995b88232aacf120bc": 1.7826233090599999,
+          "rl_prompt_mix:if:44373454fa01f1ea8d05b0ea": 0.358764648435681,
+          "rl_prompt_mix:if:4640f41ccb0cbda26928e869": 0.2792054347191879,
+          "rl_prompt_mix:if:483efeb8181ddc64266dbdb5": 0.3153686774603557,
+          "rl_prompt_mix:if:4aa86892dce4a2113d2e182d": 1.8654947492216403,
+          "rl_prompt_mix:if:577d7f46673006c3e4026cfe": -0.015364614439507325,
+          "rl_prompt_mix:if:5ca0ac46a09fb7b4531b2e19": 0.9998048036592081,
+          "rl_prompt_mix:if:6a2c4f401c309bdcdf031b87": 1.7627604292860874,
+          "rl_prompt_mix:if:79e97738f07c528862697aa4": 1.3536377617692779,
+          "rl_prompt_mix:if:81f5ffb4f98b8387cabd77c9": 2.0395833837489286,
+          "rl_prompt_mix:if:888081b4bbed4a666a6becd9": 0.9712646629816543,
+          "rl_prompt_mix:if:88f25634c71c3ff3a268cfe5": 1.8981770903492967,
+          "rl_prompt_mix:if:9b58da00ab7b404d1be4d1f4": 1.1189371603929128,
+          "rl_prompt_mix:if:9ba9bd0987a36b3a767a5aa4": 1.721354259395351,
+          "rl_prompt_mix:if:a9d5ff9316afa66ef871a26b": 1.1765625128832957,
+          "rl_prompt_mix:if:acda25997e4923cf637ef2cc": 0.8915365199092775,
+          "rl_prompt_mix:if:afa2cce7efa850800db4c9ec": 1.1845702487407834,
+          "rl_prompt_mix:if:bd4985d400de353dcb8ccff3": 1.7102864984927388,
+          "rl_prompt_mix:if:c403f1c49494b09410f4420a": 0.9313201897894032,
+          "rl_prompt_mix:if:ce316fb7949b49e2e128642a": 0.6767579306906555,
+          "rl_prompt_mix:if:f5afe47e6c7a2d058d7cf28c": 1.1451823887298815,
+          "rl_prompt_mix:if:f78ba17234a6401f2a3b86d0": 4.246093711717549,
+          "rl_prompt_mix:if:fa027b19c734feab397e9267": 2.0479817559651563
+        }
+      },
+      "RL-IF": {
+        "prompts": 32,
+        "positions": 493,
+        "mean_nats": 1.3489410197976592,
+        "median_nats": 1.2898559563764138,
+        "prompts_eos_favored": 32,
+        "positions_eos_favored": 396,
+        "by_prompt_nats": {
+          "rl_prompt_mix:if:08b0a1fdeebcd47e3381ce97": 1.0925781278560558,
+          "rl_prompt_mix:if:0b1110062e5620a0dbdf3c63": 1.9134114807316414,
+          "rl_prompt_mix:if:135a3cf60e5fb580d01669d7": 1.379459492613872,
+          "rl_prompt_mix:if:13faf2fefe84c32ccb7f9f7d": 1.3185424738330767,
+          "rl_prompt_mix:if:1f6db5086f85b032bd950075": 0.7431640700087883,
+          "rl_prompt_mix:if:22846bc2bda2760d83b889b0": 2.1186525571683887,
+          "rl_prompt_mix:if:2311a1c245a44bc2627a14de": 2.7050781082361937,
+          "rl_prompt_mix:if:24cc66ae775d62c48731b634": 2.145629851744161,
+          "rl_prompt_mix:if:2ff071a721cc7424b4ec62a6": 0.6552083475049585,
+          "rl_prompt_mix:if:43f044995b88232aacf120bc": 1.666992160367954,
+          "rl_prompt_mix:if:44373454fa01f1ea8d05b0ea": 0.08691407564765541,
+          "rl_prompt_mix:if:4640f41ccb0cbda26928e869": 0.3553772191153257,
+          "rl_prompt_mix:if:483efeb8181ddc64266dbdb5": 0.2670898197538918,
+          "rl_prompt_mix:if:4aa86892dce4a2113d2e182d": 2.0174478868022563,
+          "rl_prompt_mix:if:577d7f46673006c3e4026cfe": 0.04661461338400841,
+          "rl_prompt_mix:if:5ca0ac46a09fb7b4531b2e19": 1.2054687211910884,
+          "rl_prompt_mix:if:6a2c4f401c309bdcdf031b87": 1.759895858541131,
+          "rl_prompt_mix:if:79e97738f07c528862697aa4": 1.261169438919751,
+          "rl_prompt_mix:if:81f5ffb4f98b8387cabd77c9": 1.7699166865398486,
+          "rl_prompt_mix:if:888081b4bbed4a666a6becd9": 0.725602392340079,
+          "rl_prompt_mix:if:88f25634c71c3ff3a268cfe5": 1.0398437731744101,
+          "rl_prompt_mix:if:9b58da00ab7b404d1be4d1f4": 1.0106771094724536,
+          "rl_prompt_mix:if:9ba9bd0987a36b3a767a5aa4": 1.9395833050521711,
+          "rl_prompt_mix:if:a9d5ff9316afa66ef871a26b": 1.6871093937195838,
+          "rl_prompt_mix:if:acda25997e4923cf637ef2cc": 1.0661459561126927,
+          "rl_prompt_mix:if:afa2cce7efa850800db4c9ec": 1.4038086060390924,
+          "rl_prompt_mix:if:bd4985d400de353dcb8ccff3": 1.7182291825301945,
+          "rl_prompt_mix:if:c403f1c49494b09410f4420a": 0.8215333136031404,
+          "rl_prompt_mix:if:ce316fb7949b49e2e128642a": 0.6033018922316842,
+          "rl_prompt_mix:if:f5afe47e6c7a2d058d7cf28c": 1.1419271318397175,
+          "rl_prompt_mix:if:f78ba17234a6401f2a3b86d0": 4.144531231268047,
+          "rl_prompt_mix:if:fa027b19c734feab397e9267": 1.3552083561817805
+        }
+      }
+    },
+    "rl_if_minus_mixsft": {
+      "mean_nats": -0.07445978348087766,
+      "median_nats": -0.06309527400201964,
+      "positive_prompts": 12,
+      "negative_prompts": 20,
+      "tied_prompts": 0,
+      "by_prompt_nats": {
+        "rl_prompt_mix:if:08b0a1fdeebcd47e3381ce97": 0.12220055132250607,
+        "rl_prompt_mix:if:0b1110062e5620a0dbdf3c63": 0.08457033441130402,
+        "rl_prompt_mix:if:135a3cf60e5fb580d01669d7": -0.30246587774405875,
+        "rl_prompt_mix:if:13faf2fefe84c32ccb7f9f7d": -0.234680197238049,
+        "rl_prompt_mix:if:1f6db5086f85b032bd950075": -0.23803709534695372,
+        "rl_prompt_mix:if:22846bc2bda2760d83b889b0": -0.2553708909836132,
+        "rl_prompt_mix:if:2311a1c245a44bc2627a14de": -0.052734509545067976,
+        "rl_prompt_mix:if:24cc66ae775d62c48731b634": 0.035278262501378777,
+        "rl_prompt_mix:if:2ff071a721cc7424b4ec62a6": -0.1739582596346736,
+        "rl_prompt_mix:if:43f044995b88232aacf120bc": -0.11563114869204583,
+        "rl_prompt_mix:if:44373454fa01f1ea8d05b0ea": -0.2718505727880256,
+        "rl_prompt_mix:if:4640f41ccb0cbda26928e869": 0.07617178439613781,
+        "rl_prompt_mix:if:483efeb8181ddc64266dbdb5": -0.048278857706463896,
+        "rl_prompt_mix:if:4aa86892dce4a2113d2e182d": 0.15195313758061602,
+        "rl_prompt_mix:if:577d7f46673006c3e4026cfe": 0.06197922782351573,
+        "rl_prompt_mix:if:5ca0ac46a09fb7b4531b2e19": 0.2056639175318803,
+        "rl_prompt_mix:if:6a2c4f401c309bdcdf031b87": -0.002864570744956385,
+        "rl_prompt_mix:if:79e97738f07c528862697aa4": -0.09246832284952688,
+        "rl_prompt_mix:if:81f5ffb4f98b8387cabd77c9": -0.26966669720908,
+        "rl_prompt_mix:if:888081b4bbed4a666a6becd9": -0.2456622706415753,
+        "rl_prompt_mix:if:88f25634c71c3ff3a268cfe5": -0.8583333171748866,
+        "rl_prompt_mix:if:9b58da00ab7b404d1be4d1f4": -0.1082600509204592,
+        "rl_prompt_mix:if:9ba9bd0987a36b3a767a5aa4": 0.2182290456568201,
+        "rl_prompt_mix:if:a9d5ff9316afa66ef871a26b": 0.5105468808362881,
+        "rl_prompt_mix:if:acda25997e4923cf637ef2cc": 0.17460943620341518,
+        "rl_prompt_mix:if:afa2cce7efa850800db4c9ec": 0.21923835729830898,
+        "rl_prompt_mix:if:bd4985d400de353dcb8ccff3": 0.007942684037455683,
+        "rl_prompt_mix:if:c403f1c49494b09410f4420a": -0.10978687618626282,
+        "rl_prompt_mix:if:ce316fb7949b49e2e128642a": -0.0734560384589713,
+        "rl_prompt_mix:if:f5afe47e6c7a2d058d7cf28c": -0.0032552568901640377,
+        "rl_prompt_mix:if:f78ba17234a6401f2a3b86d0": -0.10156248044950189,
+        "rl_prompt_mix:if:fa027b19c734feab397e9267": -0.6927733997833758
+      }
+    }
+  }
+}
