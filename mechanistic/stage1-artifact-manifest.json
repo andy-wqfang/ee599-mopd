@@ -1,0 +1,30 @@
+{
+  "artifacts/lora-C000-seed29/adapter_config.json": {
+    "bytes": 1199,
+    "sha256": "427e4445256bf9ff0a09ae2b7f3791e8b0bc7be00a9d075aac7bd1fe20f0cb06"
+  },
+  "artifacts/lora-C000-seed29/adapter_model.safetensors": {
+    "bytes": 120981200,
+    "sha256": "a7a67260f6b1630cb4ab231d480ffb9efcbbccd16393190436fcc140d743557c"
+  },
+  "artifacts/lora-C000-seed29/checkpoint_receipt.json": {
+    "bytes": 240,
+    "sha256": "acba748f948c40502605756879aa877e8a769cf5c7bcd2f9eae4187b84a023f8"
+  },
+  "artifacts/lora-C100-seed29/adapter_config.json": {
+    "bytes": 1199,
+    "sha256": "98c0c9435209b28238e60c633480ef2df3e510fa28033cf3f3264b2315084bf7"
+  },
+  "artifacts/lora-C100-seed29/adapter_model.safetensors": {
+    "bytes": 120981200,
+    "sha256": "e87a555a65f666e17453c41d8cb52fe61be86d48ddbf4394e342099e60554db0"
+  },
+  "artifacts/lora-C100-seed29/checkpoint_receipt.json": {
+    "bytes": 240,
+    "sha256": "7addfdadbfe427b64dbbdb38a9e468a636e12f7e8b85bade8fae8696381bff15"
+  },
+  "artifacts/full-C100-dev-responses.jsonl": {
+    "bytes": 2109472,
+    "sha256": "1ab9c14dd653c19ec82339546d4e4275a88808cd87aa4543f2845accb5be3e3a"
+  }
+}

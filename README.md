@@ -23,6 +23,15 @@ access persistent backups after a runtime ends. Keep the source archive in
 `MyDrive/ee599-mopd/ee599-mopd-source.tar.gz` too. GitHub holds source; model and
 optimizer weights are excluded from Git.
 
+## Mechanistic follow-up
+
+The separate `mechanistic/` source studies interference at the shared think-token
+transition. The portable CPU/Drive setup is verified, but no new mechanistic GPU
+results are available yet. See the [AGY handoff](mechanistic/AGY_HANDOFF.md),
+[execution decisions](mechanistic/EXECUTION_DECISIONS.md), and
+[Stage 1 queue and staging instructions](mechanistic/host/queues/README.md).
+Historical weights, execution logs, and the sealed test are not published here.
+
 ## Start in Colab
 
 Open or upload [notebooks/colab.ipynb](notebooks/colab.ipynb). Start with a CPU

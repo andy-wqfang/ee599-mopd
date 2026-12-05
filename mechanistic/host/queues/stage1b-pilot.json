@@ -1,0 +1,100 @@
+[
+  {
+    "job_id": "stage1b-pilot-mixsft",
+    "argv": [
+      "env",
+      "NLTK_DATA=/content/mopd-mechanistic/.cache/nltk_data",
+      "python",
+      "-u",
+      "scripts/evaluate_prefix_prefill.py",
+      "--tokenizer",
+      "models/student",
+      "--data",
+      "data/stage1-pilot.jsonl",
+      "--model",
+      "models/student",
+      "--upstream-root",
+      "vendor/open-mopd",
+      "--seed",
+      "1701",
+      "--max-new-tokens",
+      "1024",
+      "--output",
+      "/content/mopd-mechanistic/stage1/pilot/prefill/mixsft"
+    ],
+    "cwd": "/content/mopd-mechanistic",
+    "run_dir": "/content/mopd-mechanistic/stage1/pilot/prefill/mixsft",
+    "metadata": [
+      "manifest.json",
+      "summary.json",
+      "scored_responses.jsonl",
+      "raw_responses.jsonl"
+    ]
+  },
+  {
+    "job_id": "stage1b-pilot-lora-c000-seed29",
+    "argv": [
+      "env",
+      "NLTK_DATA=/content/mopd-mechanistic/.cache/nltk_data",
+      "python",
+      "-u",
+      "scripts/evaluate_prefix_prefill.py",
+      "--tokenizer",
+      "models/student",
+      "--data",
+      "data/stage1-pilot.jsonl",
+      "--model",
+      "models/student",
+      "--upstream-root",
+      "vendor/open-mopd",
+      "--seed",
+      "1701",
+      "--max-new-tokens",
+      "1024",
+      "--adapter",
+      "artifacts/lora-C000-seed29",
+      "--output",
+      "/content/mopd-mechanistic/stage1/pilot/prefill/lora-c000-seed29"
+    ],
+    "cwd": "/content/mopd-mechanistic",
+    "run_dir": "/content/mopd-mechanistic/stage1/pilot/prefill/lora-c000-seed29",
+    "metadata": [
+      "manifest.json",
+      "summary.json",
+      "scored_responses.jsonl",
+      "raw_responses.jsonl"
+    ]
+  },
+  {
+    "job_id": "stage1b-pilot-full-c000-seed29",
+    "argv": [
+      "env",
+      "NLTK_DATA=/content/mopd-mechanistic/.cache/nltk_data",
+      "python",
+      "-u",
+      "scripts/evaluate_prefix_prefill.py",
+      "--tokenizer",
+      "models/student",
+      "--data",
+      "data/stage1-pilot.jsonl",
+      "--model",
+      "models/full-C000",
+      "--upstream-root",
+      "vendor/open-mopd",
+      "--seed",
+      "1701",
+      "--max-new-tokens",
+      "1024",
+      "--output",
+      "/content/mopd-mechanistic/stage1/pilot/prefill/full-c000-seed29"
+    ],
+    "cwd": "/content/mopd-mechanistic",
+    "run_dir": "/content/mopd-mechanistic/stage1/pilot/prefill/full-c000-seed29",
+    "metadata": [
+      "manifest.json",
+      "summary.json",
+      "scored_responses.jsonl",
+      "raw_responses.jsonl"
+    ]
+  }
+]

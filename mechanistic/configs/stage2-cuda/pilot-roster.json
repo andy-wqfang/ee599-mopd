@@ -1,0 +1,11 @@
+{
+  "runs": [
+    {
+      "priority": 1,
+      "run_id": "pilot-full-C100-lr1e6-seed29-b2",
+      "config": "pilot-full-C100-lr1e6-seed29-b2.json",
+      "sha256": "356b216b14b4334c626a86fddad022f7398b84d810dd5c7c2ade98811ad1e76b",
+      "purpose": "Two-batch hardware, memory, timing, and artifact pilot"
+    }
+  ]
+}

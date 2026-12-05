@@ -1,0 +1,126 @@
+{
+  "student": {
+    "repo_id": "BytedTsinghua-SIA/Open-MOPD-SmolLM3-3B-MixSFT",
+    "revision": "c9e7bad031667828656ead188d7e8ea162c048a4",
+    "weights": {
+      "model.safetensors": {
+        "bytes": 6675571824,
+        "sha256": "b5d4c1d8ae80f5b9086ef460ff1b63746e729beea7571b769f438ebd1d29f1c3"
+      }
+    },
+    "metadata": {
+      "chat_template.jinja": {
+        "bytes": 5430,
+        "sha256": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47"
+      },
+      "config.json": {
+        "bytes": 2078,
+        "sha256": "487d07a23a948bc2ebfcc44444ed56d59be7ba4dd0a8a16d548f0ac1ab94c92f"
+      },
+      "generation_config.json": {
+        "bytes": 116,
+        "sha256": "81864abfa53c437fd5433e4bd3f5be198ea866b34ae937913f0ef454c473952d"
+      },
+      "special_tokens_map.json": {
+        "bytes": 289,
+        "sha256": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515"
+      },
+      "tokenizer.json": {
+        "bytes": 17208861,
+        "sha256": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5"
+      },
+      "tokenizer_config.json": {
+        "bytes": 50476,
+        "sha256": "509a0fd132a5b270e5f2661693fec2467c5c35da12aa856359dc2f8630c2fb5e"
+      }
+    }
+  },
+  "math_teacher": {
+    "repo_id": "BytedTsinghua-SIA/Open-MOPD-SmolLM3-3B-RL-Math",
+    "revision": "5e901bb626b69d711074d2832c41ce1aa4232da8",
+    "weights": {
+      "model-00001-of-00002.safetensors": {
+        "bytes": 4976845048,
+        "sha256": "58a59f697a741fd6116a2a54113ff92296dd6664fd2ab9d9e5a320d6a7e962e6"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 1698726680,
+        "sha256": "3591afca018294909ede299f6f4b1b4ff10e9a5305e81b082b71fd2d5bc72b88"
+      }
+    },
+    "metadata": {
+      "chat_template.jinja": {
+        "bytes": 5430,
+        "sha256": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47"
+      },
+      "config.json": {
+        "bytes": 2099,
+        "sha256": "79e45731ee406a59d20a8dbd5fd92e9e4504c85db5b72783d619c6f91eaee1ee"
+      },
+      "generation_config.json": {
+        "bytes": 117,
+        "sha256": "a9071d7378c5d7e5a8f07e73e17c586a3e019821b41bc95ffcd1dda225a52060"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 26957,
+        "sha256": "ce90dc3a39b1ccfaa44bdc8fa0190650378bb0b938d50d6780362aae5e9da29a"
+      },
+      "special_tokens_map.json": {
+        "bytes": 289,
+        "sha256": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515"
+      },
+      "tokenizer.json": {
+        "bytes": 17208861,
+        "sha256": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5"
+      },
+      "tokenizer_config.json": {
+        "bytes": 50476,
+        "sha256": "509a0fd132a5b270e5f2661693fec2467c5c35da12aa856359dc2f8630c2fb5e"
+      }
+    }
+  },
+  "if_teacher": {
+    "repo_id": "BytedTsinghua-SIA/Open-MOPD-SmolLM3-3B-RL-IF",
+    "revision": "8948051a805883e2db988cae4522de3c29d1d112",
+    "weights": {
+      "model-00001-of-00002.safetensors": {
+        "bytes": 4501789360,
+        "sha256": "419342e9e4833496a02546266d6f309d9a27ecaa325dc232bf0ed1b320f73aa0"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 2173782392,
+        "sha256": "c1ed4f250043e0eb92801e01562ecc948106753f47340fa1c6ccdce5bf6e7a45"
+      }
+    },
+    "metadata": {
+      "chat_template.jinja": {
+        "bytes": 5430,
+        "sha256": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47"
+      },
+      "config.json": {
+        "bytes": 2099,
+        "sha256": "79e45731ee406a59d20a8dbd5fd92e9e4504c85db5b72783d619c6f91eaee1ee"
+      },
+      "generation_config.json": {
+        "bytes": 117,
+        "sha256": "a9071d7378c5d7e5a8f07e73e17c586a3e019821b41bc95ffcd1dda225a52060"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 26957,
+        "sha256": "bffc1cc97d8d5067c1a3acd30f7af4019751b08b753af3ae0305f43715810b09"
+      },
+      "special_tokens_map.json": {
+        "bytes": 289,
+        "sha256": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515"
+      },
+      "tokenizer.json": {
+        "bytes": 17208861,
+        "sha256": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5"
+      },
+      "tokenizer_config.json": {
+        "bytes": 50476,
+        "sha256": "509a0fd132a5b270e5f2661693fec2467c5c35da12aa856359dc2f8630c2fb5e"
+      }
+    }
+  }
+}

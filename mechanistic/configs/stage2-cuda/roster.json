@@ -1,0 +1,74 @@
+{
+  "runs": [
+    {
+      "priority": 1,
+      "run_id": "full-C000-lr1e6-seed29",
+      "config": "full-C000-lr1e6-seed29.json",
+      "sha256": "f23b876fddbfa1980d522f92b89371ad3bf87a70b6670295e37b626faed03f52",
+      "purpose": "H1 unweighted trust-region baseline"
+    },
+    {
+      "priority": 2,
+      "run_id": "full-C100-lr1e6-seed29",
+      "config": "full-C100-lr1e6-seed29.json",
+      "sha256": "a7f05d0bdffb5b4b2afd80a31b8f7729aaeb139dba2998d461655f7ef78b7780",
+      "purpose": "H1 balanced trust-region baseline"
+    },
+    {
+      "priority": 3,
+      "run_id": "full-C100-lr3e6-seed29",
+      "config": "full-C100-lr3e6-seed29.json",
+      "sha256": "8d5f8fa3e743a9169f5addf80f25dae6c750a251fe73a6eed938b5fa20b25ab7",
+      "purpose": "H1/H2 stability threshold control"
+    },
+    {
+      "priority": 4,
+      "run_id": "full-freezeemb-C100-lr3e6-seed29",
+      "config": "full-freezeemb-C100-lr3e6-seed29.json",
+      "sha256": "ce445abadaf6ddf05bcbb5fbbaff31653fb1b3dd820800b26c33808dcbc4cd97",
+      "purpose": "H2 tied-head insulation pair at 3e-6"
+    },
+    {
+      "priority": 5,
+      "run_id": "full-freezeemb-C100-lr1e5-seed29",
+      "config": "full-freezeemb-C100-lr1e5-seed29.json",
+      "sha256": "7d9a104ed4f83b37ccac7702de15a799bb0cb15003bfe13159d569830b3143a7",
+      "purpose": "H2 tied-head insulation pair at 1e-5"
+    },
+    {
+      "priority": 6,
+      "run_id": "full-C100-lr1e5-seed29",
+      "config": "full-C100-lr1e5-seed29.json",
+      "sha256": "b594956967f7b24ab99537beafc28368b2ab6e2445acedc26a7f327bec61f5d6",
+      "purpose": "H2 added same-backend high-LR causal control"
+    },
+    {
+      "priority": 7,
+      "run_id": "full-C101-lr1e6-seed29",
+      "config": "full-C101-lr1e6-seed29.json",
+      "sha256": "bf6c4915682baef29efb72b7b0feee0b71da4336d540dbdc422f0992d41a9364",
+      "purpose": "H3 full-model reward refresh"
+    },
+    {
+      "priority": 8,
+      "run_id": "lora-C000-lr1e5-seed29",
+      "config": "lora-C000-lr1e5-seed29.json",
+      "sha256": "f3fc9735c2b7d47a1e64d4c2cec1ea022262b494ff234206266a37c0a21c51a2",
+      "purpose": "Same-backend LoRA unweighted control"
+    },
+    {
+      "priority": 9,
+      "run_id": "lora-C100-lr1e5-seed29",
+      "config": "lora-C100-lr1e5-seed29.json",
+      "sha256": "4e2c870317929007b16107dee41f2a694d98bf1e4af2888734b726373b1dda5c",
+      "purpose": "Same-backend LoRA balanced control"
+    },
+    {
+      "priority": 10,
+      "run_id": "lora-C100-lr5e5-seed29",
+      "config": "lora-C100-lr5e5-seed29.json",
+      "sha256": "8f2b553964794d87cc961885947266a844c11d3002082660ce8abf40b7022699",
+      "purpose": "Higher-LR LoRA for empirical step-KL comparison"
+    }
+  ]
+}
