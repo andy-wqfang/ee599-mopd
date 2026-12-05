@@ -73,6 +73,37 @@ class Usage:
     assignments: int
 
 
+class AccountBudget:
+    """Persist a conservative balance independently of delayed provider billing."""
+    def __init__(self, path):
+        self.path = path
+        self.record = read_json(path)
+        if path.exists():
+            required = ("estimated_balance", "observed_rate", "observed_at")
+            if (not isinstance(self.record, dict) or any(
+                    type(self.record.get(key)) not in (int, float)
+                    or not math.isfinite(self.record[key]) for key in required)
+                    or self.record["observed_rate"] < 0):
+                raise ValueError(f"Invalid CU budget ledger: {path}")
+
+    def estimate(self, now=None):
+        if self.record is None:
+            return None
+        now = time.time() if now is None else now
+        elapsed = max(0, now - self.record["observed_at"])
+        return self.record["estimated_balance"] - self.record["observed_rate"] * elapsed / 3600
+
+    def observe(self, usage, now=None):
+        now = time.time() if now is None else now
+        projected = self.estimate(now)
+        balance = usage.balance if projected is None else min(usage.balance, projected)
+        self.record = {"estimated_balance": balance, "reported_balance": usage.balance,
+                       "observed_rate": usage.rate,
+                       "observed_at": max(now, self.record["observed_at"] if self.record else now)}
+        atomic_json(self.path, self.record)
+        return Usage(balance, usage.rate, usage.assignments)
+
+
 def parse_usage(output):
     patterns = (r"^Current balance: (\d+(?:\.\d+)?) compute units\s*$",
                 r"^Usage rate: (\d+(?:\.\d+)?)/hr\s*$",
@@ -158,12 +189,13 @@ def note(message):
 
 
 class Active:
-    def __init__(self, cli, job, local, args, usage):
+    def __init__(self, cli, job, local, args, usage, budget=None):
         self.cli, self.job, self.local, self.args = cli, job, local, args
         self.remote = f'{job["run_dir"].rstrip("/")}/control/{job["job_id"]}'
         self.last_usage = usage
         self.last_usage_time = time.monotonic() if usage else None
         self.stop_sent = False
+        self.budget = budget
 
     def control_file(self, name):
         local = self.local / name
@@ -181,11 +213,14 @@ class Active:
         if usage:
             self.last_usage, self.last_usage_time = usage, now
             atomic_json(self.local / "usage.json", vars(usage) | {"observed_at": time.time()})
-            note(f"Account {usage.balance:.2f} CU, {usage.rate:.2f} CU/hr, {usage.assignments} assignments")
+            estimate = self.budget.observe(usage).balance if self.budget else usage.balance
+            note(f"Account {usage.balance:.2f} CU reported, {estimate:.2f} CU estimated, "
+                 f"{usage.rate:.2f} CU/hr, {usage.assignments} assignments")
         if self.last_usage is None:
             reason = "CU telemetry missing"
         else:
-            projected = self.last_usage.balance - self.last_usage.rate * (now - self.last_usage_time) / 3600
+            projected = (self.budget.estimate() if self.budget else
+                         self.last_usage.balance - self.last_usage.rate * (now - self.last_usage_time) / 3600)
             floor = stop_floor(self.last_usage, self.args.reserve_cu,
                                self.args.poll_seconds, self.args.grace_seconds)
             if projected <= floor:
@@ -230,19 +265,46 @@ class Active:
     def export_metadata(self, receipt):
         remaining = MAX_METADATA_BYTES
         allowed = set(self.job["metadata"])
-        for item in receipt.get("metadata", []):
+        metadata = receipt.get("metadata", [])
+        if not isinstance(metadata, list):
+            note(f'{self.job["job_id"]}: invalid metadata list in receipt')
+            return
+        for item in metadata:
             if not isinstance(item, dict) or not isinstance(item.get("path"), str) or item["path"] not in allowed:
                 continue
             name, size = item["path"], item.get("bytes")
             allowed.remove(name)
             if type(size) is not int or not 0 <= size <= remaining:
+                note(f'{self.job["job_id"]}: metadata skipped (invalid size or aggregate cap): {name}')
                 continue
+            remaining -= size
             folder = self.local / "metadata"
             folder.mkdir(exist_ok=True)
-            if self.cli.download(f'{self.job["run_dir"].rstrip("/")}/{name}', folder / name, size):
-                remaining -= (folder / name).stat().st_size
+            destination = folder / name
+            if exact_file_size(destination, size):
+                continue
+            partial = folder / f".{name}.partial"
+            remote = f'{self.job["run_dir"].rstrip("/")}/{name}'
+            for attempt in range(1, 4):
+                with suppress(FileNotFoundError):
+                    partial.unlink()
+                if self.cli.download(remote, partial, size) and exact_file_size(partial, size):
+                    partial.replace(destination)
+                    break
+                with suppress(FileNotFoundError):
+                    partial.unlink()
+                if attempt < 3:
+                    time.sleep(1)
             else:
-                note(f"Metadata not retrieved: {name}")
+                note(f'{self.job["job_id"]}: metadata not retrieved at expected size '
+                     f'after 3 attempts: {name} ({size} bytes)')
+
+
+def exact_file_size(path, size):
+    try:
+        return not path.is_symlink() and path.is_file() and path.stat().st_size == size
+    except OSError:
+        return False
 
 
 def launch(active, wrapper):
@@ -280,6 +342,11 @@ def run_queue(cli, jobs, state_dir, args):
         except BlockingIOError:
             note("Another controller is already using this state directory")
             return 2
+        try:
+            budget = AccountBudget(state_dir / "account-budget.json")
+        except ValueError as exc:
+            note(str(exc))
+            return 2
         for job in jobs:
             local = state_dir / job["job_id"]
             ledger = local / "ledger.json"
@@ -295,11 +362,15 @@ def run_queue(cli, jobs, state_dir, args):
                 existing = read_json(local / "receipt.json")
                 if classify_receipt(existing, job["job_id"], attempt) == "success":
                     note(f"{job['job_id']}: already completed")
+                    Active(cli, job | {"attempt": attempt}, local, args, None, budget).export_metadata(existing)
                     continue
-                active = Active(cli, job | {"attempt": attempt}, local, args, cli.usage())
+                current = cli.usage()
+                active = Active(cli, job | {"attempt": attempt}, local, args,
+                                budget.observe(current) if current else None, budget)
                 note(f"{job['job_id']}: reconciling without a new launch")
             else:
-                usage = cli.usage()
+                current = cli.usage()
+                usage = budget.observe(current) if current else None
                 if usage is None or not can_start(usage, job["expected_cost_cu"], args.reserve_cu,
                                                    args.poll_seconds, args.grace_seconds):
                     note(f"{job['job_id']}: blocked by account CU gate ({usage})")
@@ -307,7 +378,7 @@ def run_queue(cli, jobs, state_dir, args):
                 local.mkdir(exist_ok=True)
                 attempt = uuid.uuid4().hex
                 record = {"job": job, "session": cli.session, "attempt": attempt, "state": "launch_attempted"}
-                active = Active(cli, job | {"attempt": attempt}, local, args, usage)
+                active = Active(cli, job | {"attempt": attempt}, local, args, usage, budget)
                 with tempfile.TemporaryDirectory(prefix="ee599-colab-job-") as temp:
                     source = Path(temp) / "job.py"
                     payload = active.job | {"grace_seconds": args.grace_seconds}

@@ -8,6 +8,7 @@ from pathlib import Path
 import random
 
 import torch
+from torch.nn.attention import SDPBackend, sdpa_kernel
 
 from .checkpoint import capture_rng, restore_rng
 
@@ -72,6 +73,17 @@ def eval_only(model):
     finally:
         for module, mode in modes:
             module.training = mode
+
+
+def fixed_probe_attention_context():
+    # Training scoring uses unpadded single sequences and intentionally
+    # allows only Flash on CUDA. This read-only probe pads several distinct
+    # prompts and needs a backend that accepts an explicit padding mask.
+    backends = [SDPBackend.FLASH_ATTENTION, SDPBackend.EFFICIENT_ATTENTION]
+    if hasattr(SDPBackend, "CUDNN_ATTENTION"):
+        backends.append(SDPBackend.CUDNN_ATTENTION)
+    backends.append(SDPBackend.MATH)
+    return sdpa_kernel(backends, set_priority=True)
 
 
 def log_buckets(log_probs, ids):
@@ -148,8 +160,9 @@ class FixedPosition2Probe:
             input_ids = torch.nn.utils.rnn.pad_sequence(
                 [self.inputs[i] for i in chunk], batch_first=True, padding_value=self.pad_id).to(device)
             attention_mask = torch.arange(input_ids.shape[1], device=device)[None, :] < lens[:, None]
-            hidden = backbone(model)(input_ids=input_ids, attention_mask=attention_mask,
-                                     use_cache=False, return_dict=True).last_hidden_state
+            with fixed_probe_attention_context():
+                hidden = backbone(model)(input_ids=input_ids, attention_mask=attention_mask,
+                                         use_cache=False, return_dict=True).last_hidden_state
             # Only one output-vocabulary projection per row, not an entire prompt.
             last = hidden[torch.arange(len(chunk), device=device), lens - 1]
             log_probs = head(model)(last).float().log_softmax(-1)

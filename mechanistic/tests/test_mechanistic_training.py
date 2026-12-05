@@ -13,7 +13,8 @@ import torch
 from safetensors.torch import save_file
 
 from scripts import delta
-from src.fixed_probe import CONTROLS, FixedPosition2Probe, kl_from_logps, log_buckets, preserve_rng, select_rows
+from src.fixed_probe import (CONTROLS, FixedPosition2Probe, fixed_probe_attention_context,
+                             kl_from_logps, log_buckets, preserve_rng, select_rows)
 from src.full_optimizer import MasterAdamW
 from src.trainer import configure_full_parameter_scope, tied_embedding_weight
 
@@ -96,6 +97,19 @@ class MechanisticTrainingTests(unittest.TestCase):
         self.assertTrue(model.model.training)
         self.assertFalse(model.head.training)
         self.assertTrue(all(p.grad is None for p in model.parameters()))
+
+    def test_probe_attention_fallback_is_scoped(self):
+        from torch.nn.attention import SDPBackend, sdpa_kernel
+
+        with sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+            self.assertFalse(torch.backends.cuda.math_sdp_enabled())
+            self.assertFalse(torch.backends.cuda.mem_efficient_sdp_enabled())
+            with fixed_probe_attention_context():
+                self.assertTrue(torch.backends.cuda.flash_sdp_enabled())
+                self.assertTrue(torch.backends.cuda.mem_efficient_sdp_enabled())
+                self.assertTrue(torch.backends.cuda.math_sdp_enabled())
+            self.assertFalse(torch.backends.cuda.math_sdp_enabled())
+            self.assertFalse(torch.backends.cuda.mem_efficient_sdp_enabled())
 
     def test_top16_conditioning_vs_tail_mass(self):
         teacher = torch.tensor([[0.75 / 16] * 16 + [0.25]]).log()

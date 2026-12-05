@@ -1,0 +1,1017 @@
+{
+  "mode": "pilot",
+  "status": "complete",
+  "expected_jobs": 9,
+  "jobs": [
+    {
+      "job_id": "stage1a-pilot-mixsft",
+      "model": "MixSFT",
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "hip": null,
+        "torch": "2.14.1+cu130",
+        "transformers": "5.19.0"
+      },
+      "sources": {
+        "manifest.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-mixsft/metadata/manifest.json",
+          "sha256": "c49def13c48bae7895179c76e7783d09257650c5be26c0114650aed4a645e56a"
+        },
+        "summary.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-mixsft/metadata/summary.json",
+          "sha256": "186fa9de8f9b924ddb6c77355423c080d9fe258fa011928ebff5a9584699ba66"
+        },
+        "position2.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-mixsft/metadata/position2.jsonl",
+          "sha256": "02b849c755bb85c1e61bb9f7c08b0ba0eaa398f1ffb81c192c6f370bd4f89b39"
+        },
+        "ood.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-mixsft/metadata/ood.jsonl",
+          "sha256": "ebc1159491ff3d5d025a4e46cf5fb6ba4864d2705d20f540b713cc031628ee75"
+        }
+      },
+      "position2": {
+        "if": {
+          "prompts": 4,
+          "mean_logp_nats": {
+            "</think>": -0.0009166012241621502,
+            "Okay": -11.938416481018066,
+            "<|im_end|>": -8.969666481018066
+          },
+          "mean_entropy_nats": 0.011170712765306234,
+          "reference_means": {
+            "RL-IF": {
+              "full_vocab_kl_teacher_to_target_nats": 0.012930919299833477,
+              "teacher_top16_renormalized_kl_nats": 0.0064469645149074495,
+              "teacher_top16_teacher_mass": 0.9966535419225693,
+              "teacher_top16_target_mass": 0.9996181130409241
+            },
+            "RL-Math": {
+              "full_vocab_kl_teacher_to_target_nats": 0.0008615050001026248,
+              "teacher_top16_renormalized_kl_nats": 0.0007936268702906091,
+              "teacher_top16_teacher_mass": 0.9996472001075745,
+              "teacher_top16_target_mass": 0.9996387362480164
+            }
+          }
+        },
+        "math": {
+          "prompts": 4,
+          "mean_logp_nats": {
+            "</think>": -16.117974758148193,
+            "Okay": -0.08672512974590063,
+            "<|im_end|>": -19.274224758148193
+          },
+          "mean_entropy_nats": 0.28315600007772446,
+          "reference_means": {
+            "RL-IF": {
+              "full_vocab_kl_teacher_to_target_nats": 2.5747176550794393e-06,
+              "teacher_top16_renormalized_kl_nats": 1.6964399378593953e-06,
+              "teacher_top16_teacher_mass": 0.9999946057796478,
+              "teacher_top16_target_mass": 0.9999917894601822
+            },
+            "RL-Math": {
+              "full_vocab_kl_teacher_to_target_nats": 0.06369780283421278,
+              "teacher_top16_renormalized_kl_nats": 0.06368522346019745,
+              "teacher_top16_teacher_mass": 0.9999999850988388,
+              "teacher_top16_target_mass": 0.999987468123436
+            }
+          }
+        }
+      },
+      "ood": {
+        "prompts": 4,
+        "positions": 64,
+        "mean_of_prompt_means_nats": -2.2270660455146754,
+        "median_of_prompt_means_nats": -2.309814455693413,
+        "prompts_eos_favored_on_average": 4,
+        "by_prompt": {
+          "rl_prompt_mix:if:6a2c4f401c309bdcdf031b87": {
+            "positions": 16,
+            "archived_response_tokens": 396,
+            "archived_finish_reason": "eos",
+            "mean_logp_close_nats": -21.652774703412433,
+            "mean_logp_eos_nats": -19.406436810968444,
+            "mean_close_minus_eos_nats": -2.2463378924439894,
+            "first_close_minus_eos_nats": 8.374999810708687,
+            "last_close_minus_eos_nats": -9.499999839812517,
+            "sampled_positions_eos_favored": 12
+          },
+          "rl_prompt_mix:if:88f25634c71c3ff3a268cfe5": {
+            "positions": 16,
+            "archived_response_tokens": 34,
+            "archived_finish_reason": "eos",
+            "mean_logp_close_nats": -21.551613277813885,
+            "mean_logp_eos_nats": -19.17832225887105,
+            "mean_close_minus_eos_nats": -2.3732910189428367,
+            "first_close_minus_eos_nats": 9.374999894760549,
+            "last_close_minus_eos_nats": -9.499999947845936,
+            "sampled_positions_eos_favored": 15
+          },
+          "rl_prompt_mix:if:a9d5ff9316afa66ef871a26b": {
+            "positions": 16,
+            "archived_response_tokens": 381,
+            "archived_finish_reason": "eos",
+            "mean_logp_close_nats": -21.835634303250117,
+            "mean_logp_eos_nats": -20.09198192320764,
+            "mean_close_minus_eos_nats": -1.7436523800424766,
+            "first_close_minus_eos_nats": 9.124999806750566,
+            "last_close_minus_eos_nats": -10.250000387430191,
+            "sampled_positions_eos_favored": 15
+          },
+          "rl_prompt_mix:if:fa027b19c734feab397e9267": {
+            "positions": 16,
+            "archived_response_tokens": 440,
+            "archived_finish_reason": "eos",
+            "mean_logp_close_nats": -23.723450706371295,
+            "mean_logp_eos_nats": -21.178467815741897,
+            "mean_close_minus_eos_nats": -2.5449828906293988,
+            "first_close_minus_eos_nats": 9.000000223022653,
+            "last_close_minus_eos_nats": -9.999999910593033,
+            "sampled_positions_eos_favored": 15
+          }
+        },
+        "archived_file_sha256": "385e1324c88f4d3a1dd4e622903fa0ca6139d81e0370d6615169f15c99854d27",
+        "eligible_responses": 4
+      }
+    },
+    {
+      "job_id": "stage1a-pilot-rl-math",
+      "model": "RL-Math",
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "hip": null,
+        "torch": "2.14.1+cu130",
+        "transformers": "5.19.0"
+      },
+      "sources": {
+        "manifest.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-rl-math/metadata/manifest.json",
+          "sha256": "0d8963e74f0667dd57e0b14fa684a36e521c4ed2806dc84831088b280afd0d4e"
+        },
+        "summary.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-rl-math/metadata/summary.json",
+          "sha256": "d28e222ae7b0fc8869e3f7cb2ca732f065ab27acec1a23e6ae0617df51cace74"
+        },
+        "position2.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-rl-math/metadata/position2.jsonl",
+          "sha256": "b247a3e6e9f7384ca6cde090ea052095f83fe945308d9fd68b9a37dedbf03900"
+        }
+      },
+      "position2": {
+        "if": {
+          "prompts": 4,
+          "mean_logp_nats": {
+            "</think>": -0.0016393525438616052,
+            "Okay": -11.157889366149902,
+            "<|im_end|>": -9.314139366149902
+          },
+          "mean_entropy_nats": 0.015295894350856543,
+          "reference_means": {
+            "RL-IF": {
+              "full_vocab_kl_teacher_to_target_nats": 0.014382385415956378,
+              "teacher_top16_renormalized_kl_nats": 0.00756904121953994,
+              "teacher_top16_teacher_mass": 0.9966535419225693,
+              "teacher_top16_target_mass": 0.9995969384908676
+            },
+            "RL-Math": {
+              "full_vocab_kl_teacher_to_target_nats": 0.0,
+              "teacher_top16_renormalized_kl_nats": 0.0,
+              "teacher_top16_teacher_mass": 0.9996472001075745,
+              "teacher_top16_target_mass": 0.9996472001075745
+            }
+          }
+        },
+        "math": {
+          "prompts": 4,
+          "mean_logp_nats": {
+            "</think>": -20.756428241729736,
+            "Okay": -0.006428242370020598,
+            "<|im_end|>": -28.053303241729736
+          },
+          "mean_entropy_nats": 0.03859453974291682,
+          "reference_means": {
+            "RL-IF": {
+              "full_vocab_kl_teacher_to_target_nats": 0.14262698031961918,
+              "teacher_top16_renormalized_kl_nats": 0.14258497953414917,
+              "teacher_top16_teacher_mass": 0.9999946057796478,
+              "teacher_top16_target_mass": 0.9999999701976776
+            },
+            "RL-Math": {
+              "full_vocab_kl_teacher_to_target_nats": 0.0,
+              "teacher_top16_renormalized_kl_nats": 0.0,
+              "teacher_top16_teacher_mass": 0.9999999850988388,
+              "teacher_top16_target_mass": 0.9999999850988388
+            }
+          }
+        }
+      }
+    },
+    {
+      "job_id": "stage1a-pilot-rl-if",
+      "model": "RL-IF",
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "hip": null,
+        "torch": "2.14.1+cu130",
+        "transformers": "5.19.0"
+      },
+      "sources": {
+        "manifest.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-rl-if/metadata/manifest.json",
+          "sha256": "7025600aae7cab13282830801b58b3a30051c6c6693b84443267e92560017cf5"
+        },
+        "summary.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-rl-if/metadata/summary.json",
+          "sha256": "186fa9de8f9b924ddb6c77355423c080d9fe258fa011928ebff5a9584699ba66"
+        },
+        "position2.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-rl-if/metadata/position2.jsonl",
+          "sha256": "ad4f37c794d615eba12b42cddd1eef0122ff5bf073b6f04b43e4a578a8738b8a"
+        },
+        "ood.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-rl-if/metadata/ood.jsonl",
+          "sha256": "1ab5b9a5f0ec3ac6823671b1080de32805a2d9177da2effabc5d772ebcd74fec"
+        }
+      },
+      "position2": {
+        "if": {
+          "prompts": 4,
+          "mean_logp_nats": {
+            "</think>": -0.0064247624832205474,
+            "Okay": -11.24079966545105,
+            "<|im_end|>": -9.33454966545105
+          },
+          "mean_entropy_nats": 0.07236679084599018,
+          "reference_means": {
+            "RL-IF": {
+              "full_vocab_kl_teacher_to_target_nats": 0.0,
+              "teacher_top16_renormalized_kl_nats": 0.0,
+              "teacher_top16_teacher_mass": 0.9966535419225693,
+              "teacher_top16_target_mass": 0.9966535419225693
+            },
+            "RL-Math": {
+              "full_vocab_kl_teacher_to_target_nats": 0.004586189577821642,
+              "teacher_top16_renormalized_kl_nats": 0.0017845124311861582,
+              "teacher_top16_teacher_mass": 0.9996472001075745,
+              "teacher_top16_target_mass": 0.9962459206581116
+            }
+          }
+        },
+        "math": {
+          "prompts": 4,
+          "mean_logp_nats": {
+            "</think>": -16.867965698242188,
+            "Okay": -0.08671594504266977,
+            "<|im_end|>": -20.461715698242188
+          },
+          "mean_entropy_nats": 0.2830330356955528,
+          "reference_means": {
+            "RL-IF": {
+              "full_vocab_kl_teacher_to_target_nats": 0.0,
+              "teacher_top16_renormalized_kl_nats": 0.0,
+              "teacher_top16_teacher_mass": 0.9999946057796478,
+              "teacher_top16_target_mass": 0.9999946057796478
+            },
+            "RL-Math": {
+              "full_vocab_kl_teacher_to_target_nats": 0.06368640251457691,
+              "teacher_top16_renormalized_kl_nats": 0.06367764808237553,
+              "teacher_top16_teacher_mass": 0.9999999850988388,
+              "teacher_top16_target_mass": 0.9999912232160568
+            }
+          }
+        }
+      },
+      "ood": {
+        "prompts": 4,
+        "positions": 64,
+        "mean_of_prompt_means_nats": -2.0079040747768886,
+        "median_of_prompt_means_nats": -2.085205097158905,
+        "prompts_eos_favored_on_average": 4,
+        "by_prompt": {
+          "rl_prompt_mix:if:6a2c4f401c309bdcdf031b87": {
+            "positions": 16,
+            "archived_response_tokens": 396,
+            "archived_finish_reason": "eos",
+            "mean_logp_close_nats": -22.906587683944963,
+            "mean_logp_eos_nats": -20.655122810741886,
+            "mean_close_minus_eos_nats": -2.2514648732030764,
+            "first_close_minus_eos_nats": 8.374999621883035,
+            "last_close_minus_eos_nats": -9.625000093132257,
+            "sampled_positions_eos_favored": 12
+          },
+          "rl_prompt_mix:if:88f25634c71c3ff3a268cfe5": {
+            "positions": 16,
+            "archived_response_tokens": 34,
+            "archived_finish_reason": "eos",
+            "mean_logp_close_nats": -26.9278885343374,
+            "mean_logp_eos_nats": -25.320222473703325,
+            "mean_close_minus_eos_nats": -1.6076660606340738,
+            "first_close_minus_eos_nats": 10.187499652383849,
+            "last_close_minus_eos_nats": -10.12500037252903,
+            "sampled_positions_eos_favored": 15
+          },
+          "rl_prompt_mix:if:a9d5ff9316afa66ef871a26b": {
+            "positions": 16,
+            "archived_response_tokens": 381,
+            "archived_finish_reason": "eos",
+            "mean_logp_close_nats": -23.112328010465717,
+            "mean_logp_eos_nats": -20.858787966310047,
+            "mean_close_minus_eos_nats": -2.2535400441556703,
+            "first_close_minus_eos_nats": 9.062499719206244,
+            "last_close_minus_eos_nats": -10.749999800696969,
+            "sampled_positions_eos_favored": 15
+          },
+          "rl_prompt_mix:if:fa027b19c734feab397e9267": {
+            "positions": 16,
+            "archived_response_tokens": 440,
+            "archived_finish_reason": "eos",
+            "mean_logp_close_nats": -26.04313041921705,
+            "mean_logp_eos_nats": -24.124185098102316,
+            "mean_close_minus_eos_nats": -1.9189453211147338,
+            "first_close_minus_eos_nats": 9.874999657273293,
+            "last_close_minus_eos_nats": -10.374999795109034,
+            "sampled_positions_eos_favored": 14
+          }
+        },
+        "archived_file_sha256": "385e1324c88f4d3a1dd4e622903fa0ca6139d81e0370d6615169f15c99854d27",
+        "eligible_responses": 4
+      }
+    },
+    {
+      "job_id": "stage1a-pilot-full-c000-seed29",
+      "model": "Full C000 (seed 29)",
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "hip": null,
+        "torch": "2.14.1+cu130",
+        "transformers": "5.19.0"
+      },
+      "sources": {
+        "manifest.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-full-c000-seed29/metadata/manifest.json",
+          "sha256": "7b192e0ca4d5a9d73dd2b8f8fdf7db95d355f6e9d0dc77fcdcb0323d485d8930"
+        },
+        "summary.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-full-c000-seed29/metadata/summary.json",
+          "sha256": "d28e222ae7b0fc8869e3f7cb2ca732f065ab27acec1a23e6ae0617df51cace74"
+        },
+        "position2.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-full-c000-seed29/metadata/position2.jsonl",
+          "sha256": "f22cfd59f19e7e312002058247da1ec9b10ec2bdbdb5c5842049cd5de0ea7bde"
+        }
+      },
+      "position2": {
+        "if": {
+          "prompts": 4,
+          "mean_logp_nats": {
+            "</think>": -19.704737186431885,
+            "Okay": -18.946924924850464,
+            "<|im_end|>": -24.790674686431885
+          },
+          "mean_entropy_nats": 0.343930976062893,
+          "reference_means": {
+            "RL-IF": {
+              "full_vocab_kl_teacher_to_target_nats": 19.666752338409424,
+              "teacher_top16_renormalized_kl_nats": 2.0668094381690025,
+              "teacher_top16_teacher_mass": 0.9966535419225693,
+              "teacher_top16_target_mass": 2.58847031180706e-07
+            },
+            "RL-Math": {
+              "full_vocab_kl_teacher_to_target_nats": 19.693418979644775,
+              "teacher_top16_renormalized_kl_nats": 2.994226336479187,
+              "teacher_top16_teacher_mass": 0.9996472001075745,
+              "teacher_top16_target_mass": 4.368655934904736e-07
+            }
+          }
+        },
+        "math": {
+          "prompts": 4,
+          "mean_logp_nats": {
+            "</think>": -34.484375,
+            "Okay": -23.828125,
+            "<|im_end|>": -37.37109375
+          },
+          "mean_entropy_nats": 7.1062393658394285e-06,
+          "reference_means": {
+            "RL-IF": {
+              "full_vocab_kl_teacher_to_target_nats": 23.653689861297607,
+              "teacher_top16_renormalized_kl_nats": 6.087200045585632,
+              "teacher_top16_teacher_mass": 0.9999946057796478,
+              "teacher_top16_target_mass": 6.283720632715983e-08
+            },
+            "RL-Math": {
+              "full_vocab_kl_teacher_to_target_nats": 23.79785680770874,
+              "teacher_top16_renormalized_kl_nats": 6.238653302192688,
+              "teacher_top16_teacher_mass": 0.9999999850988388,
+              "teacher_top16_target_mass": 6.310422717703545e-08
+            }
+          }
+        }
+      }
+    },
+    {
+      "job_id": "stage1a-pilot-lora-c000-seed29",
+      "model": "LoRA C000 (seed 29)",
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "hip": null,
+        "torch": "2.14.1+cu130",
+        "transformers": "5.19.0"
+      },
+      "sources": {
+        "manifest.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-lora-c000-seed29/metadata/manifest.json",
+          "sha256": "f665709d95a5c6a3f6fc455b654a77c1f568925c0392ec970ef62db724de4dc1"
+        },
+        "summary.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-lora-c000-seed29/metadata/summary.json",
+          "sha256": "d28e222ae7b0fc8869e3f7cb2ca732f065ab27acec1a23e6ae0617df51cace74"
+        },
+        "position2.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-lora-c000-seed29/metadata/position2.jsonl",
+          "sha256": "53f783999b718be510d782ef2f56661ebd021c4d98966367701832ac6020dff8"
+        }
+      },
+      "position2": {
+        "if": {
+          "prompts": 4,
+          "mean_logp_nats": {
+            "</think>": -0.0015636620082659647,
+            "Okay": -11.954688429832458,
+            "<|im_end|>": -9.220313549041748
+          },
+          "mean_entropy_nats": 0.018503154860809445,
+          "reference_means": {
+            "RL-IF": {
+              "full_vocab_kl_teacher_to_target_nats": 0.00731705134967342,
+              "teacher_top16_renormalized_kl_nats": 0.003704132017446682,
+              "teacher_top16_teacher_mass": 0.9966535419225693,
+              "teacher_top16_target_mass": 0.9993152767419815
+            },
+            "RL-Math": {
+              "full_vocab_kl_teacher_to_target_nats": 0.0006559055400430225,
+              "teacher_top16_renormalized_kl_nats": 0.0004271086181688588,
+              "teacher_top16_teacher_mass": 0.9996472001075745,
+              "teacher_top16_target_mass": 0.9993046224117279
+            }
+          }
+        },
+        "math": {
+          "prompts": 4,
+          "mean_logp_nats": {
+            "</think>": -17.59077739715576,
+            "Okay": -0.05952719412744045,
+            "<|im_end|>": -21.46577739715576
+          },
+          "mean_entropy_nats": 0.21964017301797867,
+          "reference_means": {
+            "RL-IF": {
+              "full_vocab_kl_teacher_to_target_nats": 0.005736172315664589,
+              "teacher_top16_renormalized_kl_nats": 0.005733405036153272,
+              "teacher_top16_teacher_mass": 0.9999946057796478,
+              "teacher_top16_target_mass": 0.9999982416629791
+            },
+            "RL-Math": {
+              "full_vocab_kl_teacher_to_target_nats": 0.03905666433274746,
+              "teacher_top16_renormalized_kl_nats": 0.03905406640842557,
+              "teacher_top16_teacher_mass": 0.9999999850988388,
+              "teacher_top16_target_mass": 0.9999973922967911
+            }
+          }
+        }
+      }
+    },
+    {
+      "job_id": "stage1a-pilot-lora-c100-seed29",
+      "model": "LoRA C100 (seed 29)",
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "hip": null,
+        "torch": "2.14.1+cu130",
+        "transformers": "5.19.0"
+      },
+      "sources": {
+        "manifest.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-lora-c100-seed29/metadata/manifest.json",
+          "sha256": "bdc7d311461d495e78cbf0b20343b9f0aef6ba8ce6495b0e4f6585683c764e32"
+        },
+        "summary.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-lora-c100-seed29/metadata/summary.json",
+          "sha256": "d28e222ae7b0fc8869e3f7cb2ca732f065ab27acec1a23e6ae0617df51cace74"
+        },
+        "position2.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1a-pilot-lora-c100-seed29/metadata/position2.jsonl",
+          "sha256": "31390f8897919ced9bf870a7b64b7ff2cd5c71d8a5d3c3c69c436f56f74cd91e"
+        }
+      },
+      "position2": {
+        "if": {
+          "prompts": 4,
+          "mean_logp_nats": {
+            "</think>": -0.002196540415752679,
+            "Okay": -11.377196550369263,
+            "<|im_end|>": -9.220946550369263
+          },
+          "mean_entropy_nats": 0.0256406394764781,
+          "reference_means": {
+            "RL-IF": {
+              "full_vocab_kl_teacher_to_target_nats": 0.005048418533988297,
+              "teacher_top16_renormalized_kl_nats": 0.002557276777224615,
+              "teacher_top16_teacher_mass": 0.9966535419225693,
+              "teacher_top16_target_mass": 0.9990087896585464
+            },
+            "RL-Math": {
+              "full_vocab_kl_teacher_to_target_nats": 0.00087760833412176,
+              "teacher_top16_renormalized_kl_nats": 0.00041425193649047287,
+              "teacher_top16_teacher_mass": 0.9996472001075745,
+              "teacher_top16_target_mass": 0.99895840883255
+            }
+          }
+        },
+        "math": {
+          "prompts": 4,
+          "mean_logp_nats": {
+            "</think>": -17.599454402923584,
+            "Okay": -0.06820461433380842,
+            "<|im_end|>": -21.318204402923584
+          },
+          "mean_entropy_nats": 0.2403200939297676,
+          "reference_means": {
+            "RL-IF": {
+              "full_vocab_kl_teacher_to_target_nats": 0.0022131498262751848,
+              "teacher_top16_renormalized_kl_nats": 0.0022113133454695344,
+              "teacher_top16_teacher_mass": 0.9999946057796478,
+              "teacher_top16_target_mass": 0.9999977946281433
+            },
+            "RL-Math": {
+              "full_vocab_kl_teacher_to_target_nats": 0.04678008332848549,
+              "teacher_top16_renormalized_kl_nats": 0.04677670728415251,
+              "teacher_top16_teacher_mass": 0.9999999850988388,
+              "teacher_top16_target_mass": 0.9999965727329254
+            }
+          }
+        }
+      }
+    },
+    {
+      "job_id": "stage1b-pilot-mixsft",
+      "model": "MixSFT",
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "hip": null,
+        "torch": "2.14.1+cu130",
+        "transformers": "5.19.0"
+      },
+      "sources": {
+        "manifest.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1b-pilot-mixsft/metadata/manifest.json",
+          "sha256": "8abcc948b24b495de6f322de852d37796e99fd980b1947a04c41994a4f94f4a6"
+        },
+        "summary.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1b-pilot-mixsft/metadata/summary.json",
+          "sha256": "4f2f177e65818abff37e5d95b7ee747e3a109ffca7d624416f35ba37fb3c918f"
+        },
+        "scored_responses.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1b-pilot-mixsft/metadata/scored_responses.jsonl",
+          "sha256": "345c372005bca67a5cafeb81458b9e91d1438e9c8db734a8a3efe96d2de14132"
+        },
+        "raw_responses.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1b-pilot-mixsft/metadata/raw_responses.jsonl",
+          "sha256": "4aea32f507b93ac9c1dae5771024a7dfc58f8a123ad1591ba3ab56708cee657c"
+        }
+      },
+      "prefill": {
+        "content_ok": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 2,
+          "unprefilled_true_in_scored_pairs": 2,
+          "prefilled_true_in_scored_pairs": 2,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "exact_prefix_compliance": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 4,
+          "unprefilled_true_in_scored_pairs": 4,
+          "prefilled_true_in_scored_pairs": 4,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "strict_if_pass": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 2,
+          "unprefilled_true_in_scored_pairs": 2,
+          "prefilled_true_in_scored_pairs": 2,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "token_cap": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "repetition_loop": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "unparseable_proxy": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "repetition_or_unparseable_proxy": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "empty_extracted_answer": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "unclosed_think": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "orphan_think_close": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        }
+      },
+      "decoder": {
+        "do_sample": true,
+        "eos_token_id": 128012,
+        "max_new_tokens": 1024,
+        "min_new_tokens": 0,
+        "num_beams": 1,
+        "pad_token_id": 128012,
+        "repetition_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "transformers_version": "5.19.0",
+        "use_cache": true
+      },
+      "screen_pairs": 4
+    },
+    {
+      "job_id": "stage1b-pilot-lora-c000-seed29",
+      "model": "LoRA C000 (seed 29)",
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "hip": null,
+        "torch": "2.14.1+cu130",
+        "transformers": "5.19.0"
+      },
+      "sources": {
+        "manifest.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1b-pilot-lora-c000-seed29/metadata/manifest.json",
+          "sha256": "07fa45ce802413a9e2616c28c21c0aba80effdacd922d3b89f6b4e130127f375"
+        },
+        "summary.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1b-pilot-lora-c000-seed29/metadata/summary.json",
+          "sha256": "3eecceba0ffc2939cb105207a68917ffdf5196372271f19ccc1e602c14aad182"
+        },
+        "scored_responses.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1b-pilot-lora-c000-seed29/metadata/scored_responses.jsonl",
+          "sha256": "8fa3b84245c3bad49bacaafbdb6a48938ea32819285a2aa427015d0f3e9481e1"
+        },
+        "raw_responses.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1b-pilot-lora-c000-seed29/metadata/raw_responses.jsonl",
+          "sha256": "ba8b6c0ba9c88a3e582b77632cbcab6e1161658c080602b4813f5eefeea628d8"
+        }
+      },
+      "prefill": {
+        "content_ok": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 1,
+          "prefilled_only": 0,
+          "both_true": 1,
+          "unprefilled_true_in_scored_pairs": 2,
+          "prefilled_true_in_scored_pairs": 1,
+          "paired_rate_delta_prefilled_minus_unprefilled": -0.25
+        },
+        "exact_prefix_compliance": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 4,
+          "unprefilled_true_in_scored_pairs": 4,
+          "prefilled_true_in_scored_pairs": 4,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "strict_if_pass": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 1,
+          "prefilled_only": 0,
+          "both_true": 1,
+          "unprefilled_true_in_scored_pairs": 2,
+          "prefilled_true_in_scored_pairs": 1,
+          "paired_rate_delta_prefilled_minus_unprefilled": -0.25
+        },
+        "token_cap": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 1,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 1,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.25
+        },
+        "repetition_loop": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "unparseable_proxy": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "repetition_or_unparseable_proxy": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "empty_extracted_answer": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "unclosed_think": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "orphan_think_close": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        }
+      },
+      "decoder": {
+        "do_sample": true,
+        "eos_token_id": 128012,
+        "max_new_tokens": 1024,
+        "min_new_tokens": 0,
+        "num_beams": 1,
+        "pad_token_id": 128012,
+        "repetition_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "transformers_version": "5.19.0",
+        "use_cache": true
+      },
+      "screen_pairs": 4
+    },
+    {
+      "job_id": "stage1b-pilot-full-c000-seed29",
+      "model": "Full C000 (seed 29)",
+      "runtime": {
+        "cuda": "13.0",
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "hip": null,
+        "torch": "2.14.1+cu130",
+        "transformers": "5.19.0"
+      },
+      "sources": {
+        "manifest.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1b-pilot-full-c000-seed29/metadata/manifest.json",
+          "sha256": "2b75e51ca61204b5e649dea31b101be021f34ff64ea723d63f95a2537e465410"
+        },
+        "summary.json": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1b-pilot-full-c000-seed29/metadata/summary.json",
+          "sha256": "72657a2e80ab8af2b3198769bbf18d1a0834993472c8aa0c22a5c709c4d8dc13"
+        },
+        "scored_responses.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1b-pilot-full-c000-seed29/metadata/scored_responses.jsonl",
+          "sha256": "10aafdfe6bc4caaa0117b3e2ee7c953a12ce718bcabce6c74b7ecbee9453e760"
+        },
+        "raw_responses.jsonl": {
+          "path": "/home/ubuntu/ee599/mopd-mechanistic/host-logs/controller/stage1b-pilot-full-c000-seed29/metadata/raw_responses.jsonl",
+          "sha256": "a5c403adc3ccac5016704efa0e8b2d4704e815b0a2fafd22c9bb1eeeaca5aad8"
+        }
+      },
+      "prefill": {
+        "content_ok": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 1,
+          "prefilled_only": 1,
+          "both_true": 1,
+          "unprefilled_true_in_scored_pairs": 2,
+          "prefilled_true_in_scored_pairs": 2,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "exact_prefix_compliance": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 4,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 4,
+          "paired_rate_delta_prefilled_minus_unprefilled": 1.0
+        },
+        "strict_if_pass": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 2,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 2,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.5
+        },
+        "token_cap": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "repetition_loop": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "unparseable_proxy": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "repetition_or_unparseable_proxy": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "empty_extracted_answer": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "unclosed_think": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        },
+        "orphan_think_close": {
+          "paired_denominator": 4,
+          "scored_pairs": 4,
+          "unprefilled_only": 0,
+          "prefilled_only": 0,
+          "both_true": 0,
+          "unprefilled_true_in_scored_pairs": 0,
+          "prefilled_true_in_scored_pairs": 0,
+          "paired_rate_delta_prefilled_minus_unprefilled": 0.0
+        }
+      },
+      "decoder": {
+        "do_sample": true,
+        "eos_token_id": 128012,
+        "max_new_tokens": 1024,
+        "min_new_tokens": 0,
+        "num_beams": 1,
+        "pad_token_id": 128012,
+        "repetition_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "transformers_version": "5.19.0",
+        "use_cache": true
+      },
+      "screen_pairs": 4
+    }
+  ],
+  "excluded_jobs": {},
+  "queue_paths": [
+    "/home/ubuntu/ee599/mopd-mechanistic/host-logs/stage1-complete-pilot-queue.json"
+  ],
+  "screen_sha256": "032e60c12c64fcad4c04655c3325741eed527725181742db8d93755bdd05caa4",
+  "replay_comparison": {
+    "prompts": 4,
+    "mean_rl_if_minus_mixsft_margin_nats": 0.21916197073778676,
+    "median_rl_if_minus_mixsft_margin_nats": 0.31045529437778896,
+    "by_prompt_margin_delta_nats": {
+      "rl_prompt_mix:if:6a2c4f401c309bdcdf031b87": -0.005126980759087019,
+      "rl_prompt_mix:if:88f25634c71c3ff3a268cfe5": 0.7656249583087629,
+      "rl_prompt_mix:if:a9d5ff9316afa66ef871a26b": -0.5098876641131938,
+      "rl_prompt_mix:if:fa027b19c734feab397e9267": 0.6260375695146649
+    }
+  }
+}

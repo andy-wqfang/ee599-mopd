@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "mopd-mechanistic"
 SOURCE_DIRS = {"configs": {".json"}, "scripts": {".py"}, "src": {".py"},
                "tests": {".py"}, "host": {".py", ".md", ".txt"}}
-DATA_FILES = {"dev.jsonl", "manifest.json", "screen.jsonl", "screen_if.jsonl",
+DATA_FILES = {"dev.jsonl", "dev-decoder-cost-pilot.jsonl", "dev-decoder-cost-pilot-manifest.json",
+              "manifest.json", "screen.jsonl", "screen_if.jsonl",
               "screen_math.jsonl", "stage1-pilot.jsonl", "train.jsonl"}
 QUEUE_FILES = {"stage1a-full.json", "stage1a-pilot.json", "stage1b-full.json", "stage1b-pilot.json",
                "full-C100-pilot-dev-responses.jsonl"}

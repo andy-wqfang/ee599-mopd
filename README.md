@@ -26,11 +26,20 @@ optimizer weights are excluded from Git.
 ## Mechanistic follow-up
 
 The separate `mechanistic/` source studies interference at the shared think-token
-transition. The portable CPU/Drive setup is verified, but no new mechanistic GPU
-results are available yet. See the [AGY handoff](mechanistic/AGY_HANDOFF.md),
-[execution decisions](mechanistic/EXECUTION_DECISIONS.md), and
-[Stage 1 queue and staging instructions](mechanistic/host/queues/README.md).
-Historical weights, execution logs, and the sealed test are not published here.
+transition. On A100, the nine small Stage 1 pilots and the full-screen MixSFT
+position-2 probe completed. See the [Stage 1 pilot readout](mechanistic/stage1/analysis-pilot/PILOT-READOUT.md)
+and [full-screen MixSFT readout](mechanistic/stage1/analysis-full-a-initial/READOUT.md).
+These are diagnostic measurements, not final held-out results or a complete full-screen roster.
+
+The [A100 40 GiB resource pilot](mechanistic/analysis/stage2-pilot/README.md)
+completed two batches, eight optimizer steps, and 64 trajectories. The verified
+weights-only delta and raw trajectories are retained in the operator's local
+workspace and excluded from Git. The full training grid has not run, and the
+final test remains sealed. The source in this snapshot passed 46 local CPU tests.
+
+See the [AGY handoff](mechanistic/AGY_HANDOFF.md), the [controller instructions](mechanistic/host/README.md),
+and the [operations notes](mechanistic/host/ops/README.md) for scope, budgets, and recovery.
+Historical and new model weights, live logs, and the sealed test are not published here.
 
 ## Start in Colab
 

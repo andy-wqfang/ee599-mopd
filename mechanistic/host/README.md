@@ -39,8 +39,36 @@ a terminal receipt and capped below 10 MB total per job. Checkpoint transfer is 
 
 Account-level CU monitoring includes all active allocations. The default account reserve
 is 20 CU. The controller budgets at least 1 CU of extra shutdown headroom and more if
-the measured burn rate warrants it. When it hits that threshold, it uploads only that
+the measured burn rate warrants it. `STATE_DIR/account-budget.json` carries a
+conservative balance across controller invocations. Each observation keeps the lower
+of the currently reported balance and the prior estimate minus elapsed usage at the
+previous rate, since a provider balance can stay unchanged while units are consumed.
+If tracking starts after allocating a GPU, seed that ledger with a known earlier
+`estimated_balance`, `observed_rate` in CU/hr, and `observed_at` as a UTC Unix timestamp.
+When it hits the stop threshold, the controller uploads only that
 job's `STOP` file. The wrapper sends the trainer SIGTERM so it can finish a safe
 boundary, then allows up to 180 seconds before escalation. This is a telemetry-based
 guardrail, not a provider spending cap. The controller never releases the runtime,
 so verify and sync your outputs and stop the allocation explicitly when authorized.
+
+## Back up a final evaluation archive
+
+Wait for the remote pack job to publish `final-eval-archive.json`. Then run the
+binary-only transfer in a separate host tmux session. Use a dedicated destination
+directory for each run.
+
+```sh
+~/.local/share/uv/tools/google-colab-cli/bin/python -u \
+  /home/ubuntu/ee599/mopd-mechanistic/host/download_final_eval.py \
+  --session ee599-gpu \
+  --run-dir /content/mopd-mechanistic/runs/RUN_ID \
+  --destination /home/ubuntu/ee599/mopd-mechanistic/host-logs/backups/RUN_ID
+```
+
+This uses the runtime's binary file route, so it can run while the kernel is busy
+without loading a base64 copy in memory. Interrupted streams retry with HTTP Range
+within the same invocation. The downloader preserves the 4 GiB host disk reserve,
+checks compressed bytes and SHA-256, and saves the original pack receipt with its
+pinned base and reconstruction evidence. Check the local `final-eval-download.json`
+for status `verified` before advancing to the next comparison cell. This is a
+weights-only evaluation backup, not a resumable optimizer checkpoint.

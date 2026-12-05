@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import fcntl
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import signal
 import subprocess
 import sys
@@ -13,6 +13,68 @@ import time
 from backup import MARKER, backup, candidates, exact, receipt
 from monitor import snapshot
 from train import resolve_config
+
+
+def _read(path):
+    try:
+        return path.read_text().strip()
+    except OSError:
+        return None
+
+
+def _counters(text):
+    result = {}
+    for line in (text or "").splitlines():
+        fields = line.split()
+        if len(fields) == 2 and fields[1].isdigit():
+            result[fields[0]] = int(fields[1])
+    return result
+
+
+def memory_cgroup_paths(proc=Path("/proc/self")):
+    """Find visible cgroup v2 layers, including a namespaced root mount."""
+    groups = (_read(proc / "cgroup") or "").splitlines()
+    own = next((line.split(":", 2)[2] for line in groups if line.startswith("0::")), None)
+    if own is None:
+        return ()
+    group = PurePosixPath(own)
+    paths = set()
+    for line in (_read(proc / "mountinfo") or "").splitlines():
+        fields, _, kind = line.partition(" - ")
+        fields = fields.split()
+        if not kind.startswith("cgroup2 ") or len(fields) < 5:
+            continue
+        mount_root, mountpoint = PurePosixPath(fields[3]), Path(fields[4])
+        if group.is_relative_to(mount_root):
+            current = mountpoint / group.relative_to(mount_root)
+        elif group == PurePosixPath("/"):
+            current = mountpoint
+        else:
+            continue
+        while current.is_relative_to(mountpoint):
+            if (current / "memory.current").is_file():
+                paths.add(current.resolve())
+            if current == mountpoint:
+                break
+            current = current.parent
+    return tuple(sorted(paths))
+
+
+def memory_cgroup_snapshot(paths):
+    receipts = {}
+    for path in paths:
+        stat = _counters(_read(path / "memory.stat"))
+        events = _counters(_read(path / "memory.events"))
+        fields = {}
+        for key in ("current", "peak", "max"):
+            value = _read(path / f"memory.{key}")
+            fields[key + "_bytes"] = int(value) if value is not None and value.isdigit() else value
+        fields["anon_bytes"] = stat.get("anon")
+        fields["file_bytes"] = stat.get("file")
+        fields["events"] = events
+        fields["cpu_max"] = _read(path / "cpu.max")
+        receipts[str(path)] = fields
+    return receipts
 
 
 def supervise(args):
@@ -66,6 +128,7 @@ def launch(args, config_path, config, run, target, stop_file, lock):
     started = time.monotonic()
     deadline = started + config["max_wall_seconds"]
     next_beat = 0
+    cgroup_paths = memory_cgroup_paths()
     stopping = None
     verified = {}
     future = None
@@ -77,17 +140,23 @@ def launch(args, config_path, config, run, target, stop_file, lock):
         except Exception as error:
             print(f"Backup pass failed: {error}", file=sys.stderr, flush=True)
 
+    def record_sample(now, *, final=False):
+        beat = snapshot(run) | {"trainer_pid": child.pid,
+                                "elapsed_seconds": round(now - started),
+                                "cgroup_memory": memory_cgroup_snapshot(cgroup_paths)}
+        if final:
+            beat["trainer_returncode"] = child.returncode
+        line = json.dumps(beat)
+        print(line, flush=True)
+        with (run / "supervisor.jsonl").open("a") as stream:
+            stream.write(line + "\n")
+
     with ThreadPoolExecutor(max_workers=1) as executor:
         try:
             while child.poll() is None:
                 now = time.monotonic()
                 if now >= next_beat:
-                    beat = snapshot(run) | {"trainer_pid": child.pid,
-                                            "elapsed_seconds": round(now - started)}
-                    line = json.dumps(beat)
-                    print(line, flush=True)
-                    with (run / "supervisor.jsonl").open("a") as stream:
-                        stream.write(line + "\n")
+                    record_sample(now)
                     if future is not None and future.done():
                         finish_backup(future)
                         future = None
@@ -117,6 +186,9 @@ def launch(args, config_path, config, run, target, stop_file, lock):
                 finish_backup(future)
             if target is not None:
                 finish_backup(executor.submit(backup, run, target, args.keep, verified))
+    # Read cumulative cgroup peak once more after export even if the final
+    # checkpoint finished between periodic heartbeats.
+    record_sample(time.monotonic(), final=True)
     print(f"Trainer exit code {child.returncode}. Local outputs are in {run}.", flush=True)
     if target is not None:
         local = candidates(run / "checkpoints")

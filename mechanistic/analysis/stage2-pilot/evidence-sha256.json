@@ -1,0 +1,78 @@
+{
+  "files": {
+    "checkpoints/pilot-full-C100-lr1e6-seed29-b2/final-eval-archive.json": {
+      "bytes": 3421,
+      "sha256": "ba644064834e5a4df3f0b881326d1988ed1fd1eec574bcec71f8f9ed4c7e0919"
+    },
+    "checkpoints/pilot-full-C100-lr1e6-seed29-b2/final-eval-download.json": {
+      "bytes": 711,
+      "sha256": "462066f7604d6551df76e438a4d83d4d9a12f8726e12719e60be5e5890de70b3"
+    },
+    "checkpoints/pilot-full-C100-lr1e6-seed29-b2/final-eval.delta.gz": {
+      "bytes": 265874269,
+      "sha256": "5ca4ed267709d0bc57314d161c26e4fb6e4455cd3372921418ed555e380d274c"
+    },
+    "host-logs/controller/pack-pilot-full-c100-lr1e6/metadata/final-eval-archive.json": {
+      "bytes": 3421,
+      "sha256": "ba644064834e5a4df3f0b881326d1988ed1fd1eec574bcec71f8f9ed4c7e0919"
+    },
+    "host-logs/controller/pack-pilot-full-c100-lr1e6/metadata/fixed_probe_manifest.json": {
+      "bytes": 7568,
+      "sha256": "17e986092a7a48a82f2d4f299d5e0f5a1a9b6c68299037e5c86f9de456bd3c9b"
+    },
+    "host-logs/controller/pack-pilot-full-c100-lr1e6/metadata/resolved_config.json": {
+      "bytes": 2390,
+      "sha256": "36b80b9c443b07557c941857d9a74a40f71b9a6be014c2e3b84e36f671031be3"
+    },
+    "host-logs/controller/pack-pilot-full-c100-lr1e6/metadata/rollouts.jsonl": {
+      "bytes": 997277,
+      "sha256": "b4b13055df4f4581bf43da90d24fc8400218a81d5cd3570a46c8e44437220981"
+    },
+    "host-logs/controller/pack-pilot-full-c100-lr1e6/metadata/status.json": {
+      "bytes": 2282,
+      "sha256": "e0e4892ddf7f738894862adb2b7e6c96e45af710a18a916f4e6c05c7d659ed74"
+    },
+    "host-logs/controller/pack-pilot-full-c100-lr1e6/metadata/supervisor.jsonl": {
+      "bytes": 18534,
+      "sha256": "7df1b33fd2d71f8eddfb91ebce9407e88eaabc9e1ddda173562e74b35a5749af"
+    },
+    "host-logs/controller/pack-pilot-full-c100-lr1e6/metadata/training.jsonl": {
+      "bytes": 168902,
+      "sha256": "5cc9b75cda6c65919273214457caec137f97d6f67af590e44c7b3fc3c9592707"
+    },
+    "host-logs/controller/pack-pilot-full-c100-lr1e6/receipt.json": {
+      "bytes": 579,
+      "sha256": "26ae0882b76148e4fc3c23986baffca94b3d9054aecb488e0a1312b08905556f"
+    },
+    "host-logs/controller/train-pilot-full-c100-lr1e6/metadata/fixed_probe_manifest.json": {
+      "bytes": 7568,
+      "sha256": "17e986092a7a48a82f2d4f299d5e0f5a1a9b6c68299037e5c86f9de456bd3c9b"
+    },
+    "host-logs/controller/train-pilot-full-c100-lr1e6/metadata/resolved_config.json": {
+      "bytes": 2390,
+      "sha256": "36b80b9c443b07557c941857d9a74a40f71b9a6be014c2e3b84e36f671031be3"
+    },
+    "host-logs/controller/train-pilot-full-c100-lr1e6/metadata/rollouts.jsonl": {
+      "bytes": 997277,
+      "sha256": "b4b13055df4f4581bf43da90d24fc8400218a81d5cd3570a46c8e44437220981"
+    },
+    "host-logs/controller/train-pilot-full-c100-lr1e6/metadata/status.json": {
+      "bytes": 2282,
+      "sha256": "e0e4892ddf7f738894862adb2b7e6c96e45af710a18a916f4e6c05c7d659ed74"
+    },
+    "host-logs/controller/train-pilot-full-c100-lr1e6/metadata/supervisor.jsonl": {
+      "bytes": 18534,
+      "sha256": "7df1b33fd2d71f8eddfb91ebce9407e88eaabc9e1ddda173562e74b35a5749af"
+    },
+    "host-logs/controller/train-pilot-full-c100-lr1e6/metadata/training.jsonl": {
+      "bytes": 168902,
+      "sha256": "5cc9b75cda6c65919273214457caec137f97d6f67af590e44c7b3fc3c9592707"
+    },
+    "host-logs/controller/train-pilot-full-c100-lr1e6/receipt.json": {
+      "bytes": 528,
+      "sha256": "0af40af91ef3b832bed142007ca3cd531009a79ab8432acbc916af3a934ec93f"
+    }
+  },
+  "run_id": "pilot-full-C100-lr1e6-seed29-b2",
+  "verification": "Independently hashed local copies. Train and pack metadata agree byte-for-byte; runtime pack receipt hashes for config and status match the local copies; downloaded archive and independently registered receipt hashes match."
+}
