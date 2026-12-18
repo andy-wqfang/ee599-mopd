@@ -1,0 +1,39 @@
+model_id,lr,gpu,optimizer,steps,prompts,dev_probe_ids,tokens,math_at_2048,if_at_1024,torch_peak_allocated_gib,torch_peak_reserved_gib,elapsed_s,metadata_dir
+full-A100-lr3e6-seed29,3e-06,NVIDIA A100-SXM4-40GB,cpu,32,256,32,308179,124,18,12.89,13.94,1807.1,mopd-mechanistic/host-logs/controller/train-full-a100-lr3e6-seed29/metadata
+full-B100-lr3e6-seed29,3e-06,NVIDIA A100-SXM4-40GB,cpu,32,256,32,294298,123,7,12.89,13.94,1809.4,mopd-mechanistic/host-logs/controller/train-full-b100-lr3e6-seed29/metadata
+full-C100-lr1e5-seed29,1e-05,NVIDIA A100-SXM4-80GB,cpu,32,256,32,313798,126,26,12.69,13.16,1357.4,mopd-tml-study/results/runs/full-C100-lr1e5-seed29
+full-C100-lr1e6-seed29,1e-06,NVIDIA A100-SXM4-40GB,cpu,32,256,32,298128,121,8,12.94,13.94,1885.7,mopd-mechanistic/host-logs/controller/train-full-c100-lr1e6-seed29/metadata
+full-C100-lr3e6-seed29,3e-06,NVIDIA A100-SXM4-40GB,cpu,32,256,32,296904,126,6,12.89,13.94,1803.2,mopd-mechanistic/host-logs/controller/train-full-c100-lr3e6-seed29/metadata
+full-C100-lr3e7-seed29,3e-07,NVIDIA A100-SXM4-80GB,cpu,32,256,32,308091,126,15,12.69,13.17,1430.4,mopd-tml-study/results/runs/full-C100-lr3e7-seed29
+full-C100-lr6e6-seed29,6e-06,NVIDIA A100-SXM4-80GB,cpu,32,256,32,295092,125,5,12.69,13.16,1369.9,mopd-tml-study/results/runs/full-C100-lr6e6-seed29
+lora-B100-r4-lr5e5-seed29,5e-05,NVIDIA GeForce RTX 3090,gpu,32,256,32,297035,122,7,9.22,9.64,2578.9,mopd-mechanistic/runs-lora-study/lora-B100-r4-lr5e5-seed29
+lora-C100-lr1e5-seed29,1e-05,NVIDIA A100-SXM4-40GB,gpu,32,256,32,304591,123,15,12.24,12.73,2698.3,mopd-mechanistic/host-logs/controller/train-lora-c100-lr1e5-seed29/metadata
+lora-C100-lr5e5-seed29,5e-05,NVIDIA GeForce RTX 3090,gpu,32,256,32,297689,124,11,9.47,10.0,2738.6,mopd-mechanistic/runs-lora-study/lora-C100-lr5e5-seed29
+lora-C100-r4-lr15e5-seed29,0.00015,NVIDIA GeForce RTX 3090,gpu,32,256,32,300395,126,10,9.22,9.74,2828.4,mopd-mechanistic/runs-lora-study/lora-C100-r4-lr15e5-seed29
+lora-C100-r4-lr5e5-seed29,5e-05,NVIDIA GeForce RTX 3090,gpu,32,256,32,299035,123,10,9.22,9.74,2748.8,mopd-mechanistic/runs-lora-study/lora-C100-r4-lr5e5-seed29
+lora-all-r1-a32-lr1e4-seed29,0.0001,NVIDIA A100-SXM4-80GB,gpu,32,256,32,297926,127,5,9.16,9.68,2076.9,mopd-tml-study/results/runs/lora-all-r1-a32-lr1e4-seed29
+lora-all-r1-a32-lr1e5-seed29,1e-05,NVIDIA A100-SXM4-80GB,gpu,32,256,32,302901,122,11,9.16,9.68,2055.7,mopd-tml-study/results/runs/lora-all-r1-a32-lr1e5-seed29
+lora-all-r1-a32-lr2e4-seed29,0.0002,NVIDIA A100-SXM4-80GB,gpu,32,256,32,296595,127,4,9.16,9.68,2085.5,mopd-tml-study/results/runs/lora-all-r1-a32-lr2e4-seed29
+lora-all-r1-a32-lr5e4-seed29,0.0005,NVIDIA A100-SXM4-80GB,gpu,32,256,32,309892,125,22,9.16,9.68,1921.4,mopd-tml-study/results/runs/lora-all-r1-a32-lr5e4-seed29
+lora-all-r1-a32-lr5e5-seed29,5e-05,NVIDIA A100-SXM4-80GB,gpu,32,256,32,293215,125,3,9.16,9.68,1795.0,mopd-tml-study/results/runs/lora-all-r1-a32-lr5e5-seed29
+lora-all-r16-a32-lr1e4-seed29,0.0001,NVIDIA A100-SXM4-80GB,gpu,32,256,32,295941,127,6,9.47,10.0,2080.9,mopd-tml-study/results/runs/lora-all-r16-a32-lr1e4-seed29
+lora-all-r16-a32-lr2e4-seed29,0.0002,NVIDIA A100-SXM4-80GB,gpu,32,256,32,291224,120,8,9.47,10.0,2057.7,mopd-tml-study/results/runs/lora-all-r16-a32-lr2e4-seed29
+lora-all-r16-a32-lr5e4-seed29,0.0005,NVIDIA A100-SXM4-80GB,gpu,32,256,32,272759,98,25,9.47,10.0,2115.8,mopd-tml-study/results/runs/lora-all-r16-a32-lr5e4-seed29
+lora-all-r4-a32-lr1e4-seed29,0.0001,NVIDIA A100-SXM4-80GB,gpu,32,256,32,296283,126,6,9.22,9.74,2084.4,mopd-tml-study/results/runs/lora-all-r4-a32-lr1e4-seed29
+lora-all-r4-a32-lr1e5-seed29,1e-05,NVIDIA A100-SXM4-80GB,gpu,32,256,32,302004,123,11,9.22,9.74,2026.7,mopd-tml-study/results/runs/lora-all-r4-a32-lr1e5-seed29
+lora-all-r4-a32-lr2e4-seed29,0.0002,NVIDIA A100-SXM4-80GB,gpu,32,256,32,296919,127,7,9.22,9.74,2028.3,mopd-tml-study/results/runs/lora-all-r4-a32-lr2e4-seed29
+lora-all-r4-a32-lr5e4-seed29,0.0005,NVIDIA A100-SXM4-80GB,gpu,32,256,32,295668,115,23,9.22,9.74,2029.3,mopd-tml-study/results/runs/lora-all-r4-a32-lr5e4-seed29
+lora-all-r4-a32-lr5e5-seed29,5e-05,NVIDIA A100-SXM4-80GB,gpu,32,256,32,297444,124,9,9.22,9.74,2162.1,mopd-tml-study/results/runs/lora-all-r4-a32-lr5e5-seed29
+lora-armA-r1-a32-lr5e5-seed29,5e-05,NVIDIA A100-SXM4-80GB,gpu,32,256,32,307892,123,18,9.16,9.58,1932.9,mopd-tml-study/results/runs/lora-armA-r1-a32-lr5e5-seed29
+lora-armB-r1-a32-lr1e4-seed29,0.0001,NVIDIA GeForce RTX 3090,gpu,32,256,32,295815,118,10,9.16,9.58,2622.5,mopd-tml-study/results/runs/lora-armB-r1-a32-lr1e4-seed29
+lora-armB-r1-a32-lr5e5-seed29,5e-05,NVIDIA GeForce RTX 3090,gpu,32,256,32,296937,121,8,9.16,9.58,2680.6,mopd-tml-study/results/runs/lora-armB-r1-a32-lr5e5-seed29
+lora-attn-r16-a32-lr1e4-seed29,0.0001,NVIDIA A100-SXM4-80GB,gpu,32,256,32,295263,125,5,9.17,9.71,1725.7,mopd-tml-study/results/runs/lora-attn-r16-a32-lr1e4-seed29
+lora-attn-r16-a32-lr1e5-seed29,1e-05,NVIDIA A100-SXM4-80GB,gpu,32,256,32,306727,126,14,9.17,9.7,1718.2,mopd-tml-study/results/runs/lora-attn-r16-a32-lr1e5-seed29
+lora-attn-r16-a32-lr2e4-seed29,0.0002,NVIDIA GeForce RTX 3090,gpu,32,256,32,296738,122,11,9.17,9.71,2285.6,mopd-tml-study/results/runs/lora-attn-r16-a32-lr2e4-seed29
+lora-attn-r16-a32-lr5e4-seed29,0.0005,NVIDIA A100-SXM4-80GB,gpu,32,256,32,300801,127,8,9.17,9.71,1755.5,mopd-tml-study/results/runs/lora-attn-r16-a32-lr5e4-seed29
+lora-attn-r16-a32-lr5e5-seed29,5e-05,NVIDIA A100-SXM4-80GB,gpu,32,256,32,299465,126,5,9.17,9.71,1760.5,mopd-tml-study/results/runs/lora-attn-r16-a32-lr5e5-seed29
+lora-mlp-r5-a32-lr1e4-seed29,0.0001,NVIDIA GeForce RTX 3090,gpu,32,256,32,299076,126,11,9.21,9.6,2149.7,mopd-tml-study/results/runs/lora-mlp-r5-a32-lr1e4-seed29
+lora-mlp-r5-a32-lr1e5-seed29,1e-05,NVIDIA A100-SXM4-80GB,gpu,32,256,32,305373,126,12,9.21,9.6,1621.0,mopd-tml-study/results/runs/lora-mlp-r5-a32-lr1e5-seed29
+lora-mlp-r5-a32-lr2e4-seed29,0.0002,NVIDIA GeForce RTX 3090,gpu,32,256,32,296383,127,9,9.21,9.6,2164.2,mopd-tml-study/results/runs/lora-mlp-r5-a32-lr2e4-seed29
+lora-mlp-r5-a32-lr5e4-seed29,0.0005,NVIDIA A100-SXM4-80GB,gpu,32,256,32,239897,77,11,9.21,9.6,1484.6,mopd-tml-study/results/runs/lora-mlp-r5-a32-lr5e4-seed29
+lora-mlp-r5-a32-lr5e5-seed29,5e-05,NVIDIA A100-SXM4-80GB,gpu,32,256,32,298509,127,8,9.21,9.6,1595.2,mopd-tml-study/results/runs/lora-mlp-r5-a32-lr5e5-seed29

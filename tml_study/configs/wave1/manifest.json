@@ -1,0 +1,23 @@
+[
+  "full-C100-lr1e5-seed29",
+  "lora-all-r16-a32-lr1e4-seed29",
+  "lora-all-r4-a32-lr5e5-seed29",
+  "lora-all-r1-a32-lr1e4-seed29",
+  "lora-attn-r16-a32-lr1e4-seed29",
+  "lora-mlp-r5-a32-lr1e4-seed29",
+  "lora-all-r4-a32-lr2e4-seed29",
+  "lora-all-r1-a32-lr2e4-seed29",
+  "lora-all-r16-a32-lr5e4-seed29",
+  "lora-all-r4-a32-lr5e4-seed29",
+  "lora-all-r1-a32-lr5e4-seed29",
+  "lora-attn-r16-a32-lr2e4-seed29",
+  "lora-all-r4-a32-lr1e4-seed29",
+  "lora-all-r1-a32-lr5e5-seed29",
+  "lora-mlp-r5-a32-lr5e5-seed29",
+  "lora-attn-r16-a32-lr5e4-seed29",
+  "full-C100-lr6e6-seed29",
+  "lora-all-r16-a32-lr2e4-seed29",
+  "lora-attn-r16-a32-lr5e5-seed29",
+  "lora-all-r4-a32-lr1e5-seed29",
+  "lora-all-r1-a32-lr1e5-seed29"
+]

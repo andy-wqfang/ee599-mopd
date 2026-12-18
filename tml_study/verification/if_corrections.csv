@@ -1,0 +1,27 @@
+model_id,prompt_id,original_status,reason,rescored_status,format_ok,content_ok,constraints_pass,constraints_total
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:00d0e0e2ec0815193f5efdb8,error,Missing NLTK punkt_tab,pass,1,1,2,2
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:08b0a1fdeebcd47e3381ce97,error,Missing NLTK punkt_tab,pass,1,1,3,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:1f6db5086f85b032bd950075,error,Missing NLTK punkt_tab,pass,1,1,3,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:22846bc2bda2760d83b889b0,error,Missing NLTK punkt_tab,fail,1,0,1,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:2bfbd2157183e7636fbc338e,error,Missing NLTK punkt_tab,fail,1,0,2,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:2f8472cf38f3e62dbf54a356,error,Missing NLTK punkt_tab,pass,1,1,3,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:309c7e92bf97d97a039f3ec0,error,Missing NLTK punkt_tab,fail,1,0,1,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:447e689f69a2d111fe5f8c5a,error,Missing NLTK punkt_tab,pass,1,1,2,2
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:4db36236d5771426fb7e1b94,error,Missing NLTK punkt_tab,pass,1,1,3,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:577d7f46673006c3e4026cfe,error,Missing NLTK punkt_tab,fail,1,0,2,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:617c35a51b2ce443df0a9e81,error,Missing NLTK punkt_tab,pass,1,1,3,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:633e53c5175f9200578e9025,error,Missing NLTK punkt_tab,fail,1,0,1,2
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:69fbc5a01b5595572feda3fc,error,Missing NLTK punkt_tab,fail,1,0,2,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:7499d4157f846cc4bddf61f5,error,Missing NLTK punkt_tab,fail,1,0,1,2
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:7aed5a7dc13d9d89774b302f,error,Missing NLTK punkt_tab,pass,1,1,2,2
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:85bf86e921eda04ed3877a9b,error,Missing NLTK punkt_tab,fail,1,0,1,2
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:9610e0fa25fde3553cff4288,error,Missing NLTK punkt_tab,pass,1,1,3,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:9cf3ce22ece938cc3c70aa30,error,Missing NLTK punkt_tab,fail,1,0,2,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:a7c82ecd316aa4b8eb50563d,error,Missing NLTK punkt_tab,fail,1,0,2,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:b45f4f78c574e083b634eaeb,error,Missing NLTK punkt_tab,pass,1,1,2,2
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:c16e0d330cfdb54285a6dd19,error,Missing NLTK punkt_tab,pass,1,1,2,2
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:cd401de93f24421ffc6d1218,error,Missing NLTK punkt_tab,fail,1,0,2,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:df2a781258239cc29e58bce1,error,Missing NLTK punkt_tab,pass,1,1,2,2
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:eb591f4a602a6f6a4436790e,error,Missing NLTK punkt_tab,pass,1,1,3,3
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:fa027b19c734feab397e9267,error,Missing NLTK punkt_tab,pass,1,1,2,2
+lora-attn-r16-a32-lr2e4-seed29,rl_prompt_mix:if:fb56e22af58392df8983f364,error,Missing NLTK punkt_tab,fail,1,0,0,2

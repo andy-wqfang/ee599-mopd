@@ -1,0 +1,285 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[letterpaper,top=0.78in,bottom=0.80in,left=0.72in,right=0.72in,columnsep=0.26in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{caption}
+
+% Comfortable spacing for a 6-7 page expanded report + references
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 1pt}{3.5pt plus 1pt minus 0.5pt}
+\titlespacing*{\subsection}{0pt}{6.5pt plus 1.5pt minus 1pt}{2.5pt plus 0.5pt minus 0.5pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.45em}{}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+
+\setlength{\textfloatsep}{9pt plus 2pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{9pt plus 2pt minus 1.5pt}
+\setlength{\intextsep}{8pt plus 2pt minus 1.5pt}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\textfraction}{0.10}
+\makeatletter
+\setlength{\@fpsep}{14pt plus 2pt minus 2pt}
+\setlength{\@dblfpsep}{14pt plus 2pt minus 2pt}
+\makeatother
+\setlength{\abovedisplayskip}{5.5pt}
+\setlength{\belowdisplayskip}{5.5pt}
+
+\title{\vspace{-1.2em}\Large\bfseries Low-Rank Adaptation in Two-Teacher On-Policy Distillation:\\ Learning-Rate Scaling, Rank-1 Routing, and Placement on SmolLM3-3B\vspace{-0.4em}}
+
+\author{
+Wenqu Fang (20220827) \quad Jieon Ahn (20220389) \quad Inhyeok Choi (20255422)\\
+\small EE599 Term Project, Team 16
+}
+\date{\vspace{-1.1em}}
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+Reinforcement learning (RL) post-training excels within narrow domains—producing, for example, a math specialist that writes extended derivations and an instruction-following (IF) specialist that replies concisely under structural rules. Merging distinct specializations into a single unified model via multi-teacher on-policy distillation (MOPD) is widely adopted in modern large language models (such as DeepSeek-V4 and MiniMax-M4), yet full-weight updates at the 3B scale require nearly 50\,GB of mixed-precision parameter and optimizer state before loading teachers. We evaluate how Low-Rank Adaptation (LoRA) transfers to two-teacher MOPD on \texttt{SmolLM3-3B} across 34 trained students spanning full fine-tuning, all-linear ranks $r\in\{1,4,16\}$ ($\alpha=32$), parameter-matched module placements ($\sim$7.5\,M weights), and single-teacher controls, evaluated with a 30,000-token math horizon and strict Nemotron IF verification. First, every LoRA family peaks at learning rates one to two orders of magnitude above full fine-tuning ($5\times 10^{-5}$--$2\times 10^{-4}$ vs.\ $3\times 10^{-6}$), lifting domain-averaged accuracy by $7$--$15$ percentage points (pp) over a shared $10^{-5}$ rate. Second, even at rank $r=1$ ($0.06\%$ of base weights), routing prompts to their domain specialists improves both skills simultaneously, outperforming single-teacher controls by $8$--$11$\,pp and matching full-weight MOPD ($54.3\%$ vs.\ $53.9\%$). Third, at a matched $\sim$7.5\,M budget, MLP-only, all-linear, and attention-only placements reach comparable peak accuracy ($56.6\%$--$57.8\%$), differing primarily in how sharply strict IF degrades at an extreme $5\times 10^{-4}$ learning rate.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Post-training with RL often yields domain experts tuned from a shared base model: a reasoning specialist spends thousands of tokens verifying derivations, whereas an IF specialist obeys structural rules concisely. Merging these separate specializations into a single unified model is highly desirable, and training domain experts first before consolidating them via multi-teacher on-policy distillation (MOPD) has become a standard paradigm in frontier large language models—including DeepSeek-V4, MiniMax-M4, and Qwen3 \citep{deepseek2026v4,minimax2026m4,yang2025qwen3,ma2026mopd,gao2026openmopd}. In MOPD, a single student generates on-policy rollouts across mixed prompts and receives token-level guidance from whichever frozen teacher specializes in that prompt's domain.
+
+Updating all 3.08B parameters of \texttt{SmolLM3-3B} \citep{bakouch2025smollm3} with mixed-precision AdamW demands 49.2\,GB of training state (BF16 weights and gradients, FP32 master weights, and 24.6\,GB for first and second Adam moments), even before storing activations or frozen teacher checkpoints. LoRA \citep{hu2022lora} shrinks trainable weights by orders of magnitude ($<0.5$\,GB optimizer and adapter state), making compact adaptation far more accessible.
+
+How low-rank constraints behave under simultaneous, multi-teacher distillation remains open. In single-task adaptation, \citet{schulman2025lora} (\emph{LoRA Without Regret}) reported three findings: (1) optimal LoRA learning rates lie roughly $10\times$ above full fine-tuning overall ($\sim$15$\times$ on short runs), with fixed-$\alpha$ scaling aligning curves across ranks; (2) rank $r=1$ matches full fine-tuning in RL because sparse episode-level binary rewards convey only limited information per episode; and (3) MLP adapters outperform attention-only adapters at matched parameter budgets, primarily in supervised fine-tuning (SFT). Meanwhile, \citet{gao2026openmopd} trained full-weight MOPD, \citet{liu2026vista} included $r=16$ LoRA alongside full-parameter MOPD, and \citet{zhu2026sharedlr} showed in selective OPD that evaluating methods at a single shared learning rate can skew apparent rankings.
+
+Two-teacher MOPD stresses low-rank adapters along two dimensions absent from single-task outcome-reward RL. First, instead of waiting for one scalar reward per rollout, on-policy distillation supplies dense token-level teacher probability targets at every generated position \citep{lu2025opd}, substantially increasing supervision bandwidth per rollout. Second, routing mixed prompts across two specialists requires a single low-rank adapter to simultaneously learn two contrasting generation behaviors conditioned on the prompt's domain: extended multi-step derivations on math problems (\texttt{RL-Math} averages 16.6k tokens across our 128 math problems, and 12.5k on its 70 passing solutions) versus concise, rule-constrained replies on IF prompts (\texttt{RL-IF} averages 231 tokens across 128 IF prompts). Therefore, testing whether LoRA—especially down to rank $r=1$ ($0.061\%$ of base weights)—can absorb dense, two-domain token feedback without capacity interference or severe learning-rate sensitivity is an informative test of how single-task LoRA scaling principles transfer to MOPD. Over a shared 32-update schedule on 256 training prompts and a disjoint 256-prompt evaluation set, we test three hypotheses:
+\begin{itemize}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\topsep}{3pt}
+\item \textbf{H1 (Learning-rate scaling):} Best tested LoRA learning rates shift substantially above full tuning under two-teacher OPD, while fixed $\alpha=32$ aligns curves across $r\in\{1,4,16\}$.
+\item \textbf{H2 (Rank-1 routing and parity):} At its best tested rate, $r=1$ ($0.061\%$ of weights) gains over single-teacher controls via domain routing and matches full fine-tuning.
+\item \textbf{H3 (Parameter-matched placement):} At $\sim$7.5\,M trainable weights, MLP-containing adapters outperform attention-only adapters, matching where teacher updates concentrate.
+\end{itemize}
+
+\section{Background and Objective}
+\label{sec:bg}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures_expanded/fig1_mopd_overview.pdf}
+\caption{Overview of two-teacher domain-routed MOPD with LoRA on \texttt{SmolLM3-3B}. Each mixed batch samples on-policy student rollouts across 16 DAPO Math and 16 Nemotron IF prompts, routes each prefix to its frozen domain teacher for top-$K=16$ log-ratio scoring, weights domains inversely by realized token count, and updates the shared LoRA parameters via clipped PPO.}
+\label{fig:overview}
+\end{figure*}
+
+\paragraph{Top-$k$ on-policy distillation.}
+Offline SFT trains on fixed teacher demonstrations, creating exposure bias when student generations drift during decoding. On-policy distillation \citep{agarwal2024gkd,lu2025opd} instead samples responses $y \sim \pi_\theta(\cdot \mid x)$ from the current student and penalizes token-level divergence against the teacher along those student-generated prefixes.
+
+Figure~\ref{fig:overview} summarizes our two-teacher trainer adapted from \citet{gao2026openmopd}. Each prompt $x$ in domain $d\in\{\text{math},\text{if}\}$ routes statically to its frozen specialist teacher $T_d$. At each response position $t$, the student chooses its top-$K$ ($K=16$) next-token candidates $\mathcal{C}_t$ under rollout policy $\pi_{\theta_{\text{old}}}$, and $T_d$ scores those exact 16 token IDs. For each candidate $v \in \mathcal{C}_t$, detached token-level feedback $r_{t,v}$ is computed as:
+\begin{equation}
+\begin{aligned}
+r_{t,v} &= \tilde{p}_{\theta_{\text{old}}}(v \mid x, y_{<t})\,\Delta_{t,v}, \\
+\Delta_{t,v} &= \log \pi_{T_d}(v \mid x, y_{<t}) - \log \pi_{\theta_{\text{old}}}(v \mid x, y_{<t}), \\
+\tilde{p}_{\theta_{\text{old}}}(v \mid x, y_{<t}) &= \frac{\pi_{\theta_{\text{old}}}(v \mid x, y_{<t})}{\sum_{u \in \mathcal{C}_t} \pi_{\theta_{\text{old}}}(u \mid x, y_{<t})}.
+\end{aligned}
+\label{eq:reward}
+\end{equation}
+In Equation~\eqref{eq:reward}, the third line renormalizes the student's rollout probabilities over the $K=16$ selected candidates $\mathcal{C}_t$ so the weights sum to one across that support. The second line defines $\Delta_{t,v}$, the token-level log-probability gap between teacher $T_d$ and the student rollout policy on token $v$ (positive when the teacher favors $v$ more strongly than the student, and negative when the student over-predicts $v$). The first line multiplies each candidate gap by its normalized student probability $\tilde{p}_{\theta_{\text{old}}}$, so summing $r_{t,v}$ over $v\in\mathcal{C}_t$ forms a local reverse-KL-style gradient signal encouraging the student to match $T_d$ on its likely next tokens. Log-probabilities use temperatures $\tau_s=0.6$ (student) and $\tau_T=1.0$ (teacher). Following \citet{gao2026openmopd}, because math rollouts are far longer than IF rollouts, each domain is weighted inversely by its realized batch token count ($w_d \propto 1/N_{\text{tokens},d}$), equalizing nominal batch loss weights across the two domains. Training uses clipped PPO updates \citep{schulman2017ppo} ($\epsilon=0.2$, dual-clip $3.0$ for negative advantages) with $A_{t,v}=r_{t,v}$ and fixed training seed 29.
+
+\paragraph{LoRA parameterization, learning rates, and fixed-$\alpha$ scaling.}
+For any frozen weight matrix $W_0 \in \mathbb{R}^{d_{\text{out}}\times d_{\text{in}}}$, LoRA parameterizes
+\begin{equation}
+W = W_0 + \frac{\alpha}{r} B A, \qquad A \in \mathbb{R}^{r \times d_{\text{in}}},\; B \in \mathbb{R}^{d_{\text{out}} \times r},
+\label{eq:lora}
+\end{equation}
+fixing $\alpha = 32$ across sweeps rather than scaling $\alpha \propto \sqrt{r}$ \citep{kalajdzievski2023rslora}. Two properties of Equation~\eqref{eq:lora} explain why LoRA learning rates differ systematically from full fine-tuning \citep{schulman2025lora}. First, in full fine-tuning, AdamW perturbs every weight matrix directly at scale $O(\eta)$, whereas in LoRA $B$ starts at zero and $A$ starts at small random scale $O(1/\sqrt{d_{\text{in}}})$, so early parameter steps pass through near-zero low-rank factors and induce much smaller changes in layer outputs unless $\eta$ is raised by roughly an order of magnitude. Second, rewriting the adapter perturbation as an explicit sum of rank-1 channels, $\Delta W = (\alpha/r)\sum_{i=1}^r b_i a_i^\top$, shows that dividing by $r$ turns the sum into an \emph{average} over $r$ exchangeable terms at initialization. Under AdamW, this fixed-$\alpha$ factor keeps expected initial functional step sizes approximately independent of $r\in\{1,4,16\}$ instead of letting higher ranks take larger steps at a fixed learning rate; whether optimal rates remain aligned across 32 multi-teacher updates is tested empirically in \textbf{H1}.
+
+\section{Experimental Setup and Evaluation}
+\label{sec:setup}
+
+\subsection{Models, Training Schedule, and Ablation Grid}
+All trained students start from the same \texttt{SmolLM3-3B} \texttt{MixSFT} checkpoint and distill from the released frozen \texttt{RL-Math} and \texttt{RL-IF} specialist teachers \citep{gao2026openmopd}. \texttt{SmolLM3-3B} \citep{bakouch2025smollm3} has 36 transformer blocks (hidden width $2048$, SwiGLU intermediate size $11008$) with Grouped-Query Attention (16 query and 4 key-value heads). Across its 252 linear block projections (7 per block), 86.58\% of block parameters reside in MLP layers (\texttt{gate,up,down}) and 13.42\% in attention layers (\texttt{q,k,v,o}); LoRA freezes the tied embeddings/LM head.
+
+Every trained student processes the \emph{same 256 training prompts in identical order}: 8 batches of 32 prompts (16 math, 16 IF), sampled with $T=0.6$ and $\text{top-}p=0.95$, followed by one PPO epoch of 4 mini-batches per batch, giving \textbf{32 AdamW updates} ($\text{grad\_clip}=1.0$). During training rollouts, IF generations are capped at 1,024 tokens and math generations at 2,048 tokens (yielding 239,897--313,798 generated training tokens per run). Following Open-MOPD's training configuration \citep{gao2026openmopd}, capping math training rollouts at 2,048 tokens works because token-level distillation supervises every generated prefix token directly against teacher logits without waiting for a final boxed answer, keeping backpropagation activation memory bounded (whereas final accuracy evaluation in Section~\ref{sec:eval} lifts the math horizon to 30,000 tokens so complete derivations can terminate). Table~\ref{tab:matrix} summarizes the \textbf{34 trained student models} across Groups~A--C alongside the three untrained baseline/teacher checkpoints.
+
+\begin{table}[t]
+\centering
+\caption{Overview of the 34 trained student models (Groups~A--C, all LoRA $\alpha=32$) and the 3 untrained baseline/teacher checkpoints.}
+\label{tab:matrix}
+\footnotesize
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Group & Modules ($N_{\text{runs}}$) & Params & \% Base & Tested LRs \\
+\midrule
+Baselines & Base + 2 Teachers (3) & 3,075M & 100.0 & --- \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Group A: Rank $\times$ LR Sweep (All 252 Block Projections)}} \\
+FullFT & All 7 proj.\ + head (5) & 3,075M & 100.0 & $3\text{e-}7$--$1\text{e-}5$ \\
+LoRA $r=16$ & All 7 linear (5) & 30.23M & 0.983 & $1\text{e-}5$--$5\text{e-}4$ \\
+LoRA $r=4$ & All 7 linear (5) & 7.56M & 0.246 & $1\text{e-}5$--$5\text{e-}4$ \\
+LoRA $r=1$ & All 7 linear (5) & 1.89M & 0.061 & $1\text{e-}5$--$5\text{e-}4$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Group B: Parameter-Matched Placement $\times$ LR ($\sim$7.5\,M)}} \\
+MLP-Only $r=5$ & \texttt{gate,up,down} (5) & 7.05M & 0.229 & $1\text{e-}5$--$5\text{e-}4$ \\
+Attn-Only $r=16$ & \texttt{q,k,v,o} (5) & 7.67M & 0.249 & $1\text{e-}5$--$5\text{e-}4$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Group C: Single-Teacher Controls (Matched Schedule)}} \\
+Full Math / IF & All weights, 1 tchr (2) & 3,075M & 100.0 & $3\text{e-}6$ \\
+LoRA $r=1$ Math / IF & All linear, 1 tchr (2) & 1.89M & 0.061 & $5\text{e-}5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation Benchmarks, Decoding, and Metrics}
+\label{sec:eval}
+All training and evaluation prompts are sampled without overlap from Open-MOPD's public prompt mixture (\texttt{BytedTsinghua-SIA/Open-MOPD-Data} \citep{gao2026openmopd}): 256 prompts (128 math, 128 IF) serve for training and a strictly disjoint 256-prompt split (128 math, 128 IF) serves for evaluation across two benchmarks:
+\begin{itemize}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\topsep}{3pt}
+\item \textbf{DAPO Math (128 problems):} Competition-level math problems curated from the DAPO RL dataset \citep{yu2025dapo}, requiring step-by-step derivation ending in a final \verb|\boxed{...}| expression checked for symbolic equivalence via \texttt{math\_verify}.
+\item \textbf{Nemotron Strict IF (128 prompts):} Verifiable instruction-following prompts from NVIDIA's Nemotron-RL-IF dataset \citep{nvidia2025nemotron3nano}, each bundling 1--3 programmatic formatting, lexical, or structural rules (296 rules total) checked via IFEval-style verifiers \citep{zhou2023ifeval}.
+\end{itemize}
+
+\texttt{SmolLM3-3B}'s thinking-enabled chat template opens every assistant turn with a \texttt{<think>...</think>} block \citep{bakouch2025smollm3}. On math problems, models reason at length inside \texttt{<think>...</think>} before emitting \verb|\boxed{...}|; on IF prompts, \texttt{RL-IF} suppresses chain-of-thought overhead by immediately closing an empty thinking block (\texttt{<think>\textbackslash n</think>}) before writing the constrained answer. Under Open-MOPD's strict binary IF metric \citep{gao2026openmopd}, a prompt passes only if the response \emph{both} satisfies every content constraint \emph{and} begins (after stripping leading whitespace) with the exact empty prefix \texttt{<think>\textbackslash n</think>} containing one internal newline.
+
+We evaluate merged BF16 checkpoints in vLLM \citep{kwon2023vllm} ($n=1$ sample per prompt, $\text{top-}p=0.95$, $\text{top-}k=20$) using $T=1.0$ (up to 1,024 tokens) for IF and $T=0.6$ (up to \textbf{30,000 tokens}) for math—extending well beyond the 2,048-token training cap so reasoning models can finish full derivations and emit \verb|\boxed{...}|. We summarize overall performance via \textbf{Domain Macro accuracy}, the equal average of DAPO Math and Nemotron Strict IF pass rates ($0.391$\,pp per pass), and compute 95\% confidence intervals (CIs) via 10,000-resample domain-stratified paired bootstrap \citep{efron1993bootstrap}.
+
+\subsection{Why Math Grading Needs a 30k Horizon}
+\label{sec:budget}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures_expanded/fig2_budget_calibration.pdf}
+\caption{Math completions passing \texttt{math\_verify} and terminating with EOS within each generation budget ($N=128$). At 8,192 tokens, 75.0\% of \texttt{RL-Math} outputs remain unfinished; Table~\ref{tab:main} reports both 8k+EOS and full 30k totals.}
+\label{fig:budget}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_expanded/fig3_lr_scaling_3panel.pdf}
+\caption{Five tested learning rates plotted on a log axis for full fine-tuning vs.\ all-linear LoRA ($\alpha=32$) on DAPO Math (30k total, a), Nemotron Strict IF (b), and Domain Macro accuracy (c).}
+\label{fig:lr}
+\end{figure*}
+
+Figure~\ref{fig:budget} compares math accuracy across maximum generation budgets from 4,096 to 30,000 tokens when requiring both symbolic correctness and end-of-sequence (EOS) termination. Under an 8,192-token cap, 75.0\% (96/128) of \texttt{RL-Math} responses remain unfinished, causing \texttt{RL-Math} to trail \texttt{MixSFT} (28 vs.\ 30 solved, $21.9\%$ vs.\ $23.4\%$). Extending the horizon to 30,000 tokens lowers unfinished \texttt{RL-Math} generations to 12.5\% and uncovers $+15.6$\,pp headroom with EOS ($67$ vs.\ $47$), or $70$ vs.\ $48$ ($54.69\%$ vs.\ $37.50\%$) under standard 30k \texttt{math\_verify} scoring regardless of EOS (reported alongside 8k+EOS in Table~\ref{tab:main} and Figures~\ref{fig:lr}--\ref{fig:placement}).
+
+\section{Empirical Results and Analysis}
+\label{sec:results}
+
+\subsection{Learning-Rate Scaling and Failure Modes (H1)}
+\label{sec:h1}
+
+Figure~\ref{fig:lr} compares the five-rate sweeps across \texttt{FullFT} and all-linear LoRA ($r\in\{16,4,1\}$). Full-weight MOPD operates in a narrow low-rate window, peaking at $3\times 10^{-6}$ ($53.9\%$ macro) before instruction-following collapses at higher step sizes. Under fixed $\alpha=32$, all three all-linear LoRA ranks remain under-stepped near $45\%$ macro at $10^{-5}$—where full fine-tuning already fails—and peak instead in the $5\times 10^{-5}$--$10^{-4}$ band ($17\times$--$33\times$ full fine-tuning's optimum), gaining $7$--$12$\,pp over $10^{-5}$ with every paired 95\% CI excluding zero (Figure~\ref{fig:lr}c, Table~\ref{tab:main}). Fixed-$\alpha$ scaling aligns the rising portion of all three all-linear curves up to $10^{-4}$, consistent with Equation~\eqref{eq:lora}'s rank-1 averaging behavior, yet effective step sizes do not reduce to one universal multiplier across architectures: the narrower MLP-only and attention-only placements (Group~B) peak higher still at $2\times 10^{-4}$, where all-linear $r=16$ has already collapsed.
+
+\paragraph{Why strict IF collapses before math.}
+Across both full fine-tuning and higher-rank LoRA, strict IF collapses to zero at learning rates where math accuracy still remains high (Figure~\ref{fig:lr}a--b, Table~\ref{tab:failures}); pushing step sizes further to $5\times 10^{-4}$ degrades math as well, either through incorrect derivations ($r=16$) or runaway chains of thought that hit the 30k token cap without terminating ($r=4$). This asymmetry reflects how the two domains depend on token-level control: on math problems, noisy or circuitous intermediate steps inside \texttt{<think>...</think>} rarely stop the student from reaching a valid \verb|\boxed{...}| answer before 30,000 tokens. On Nemotron IF prompts, however, strict compliance hinges on a single immediate boundary token right after \texttt{<think>\textbackslash n}: the student must emit \texttt{</think>} to close an empty thinking block before writing its constrained answer. Under mixed batches where half the training rollouts consist of multi-thousand-token math derivations, step-size overshoot readily destabilizes that boundary—causing collapsed students either to leave \texttt{<think>} unclosed and spill long reasoning into IF replies (moderate overshoot in \texttt{FullFT} at $10^{-5}$ and $r=16$ at $\ge 2\times 10^{-4}$) or to drop thinking tags altogether (extreme overshoot in $r=4$ at $5\times 10^{-4}$), even while the generated text still satisfies many content rules (Table~\ref{tab:failures}). Because LoRA freezes the tied embedding and LM head, these formatting breakdowns originate within transformer block updates rather than direct drift in the output head.
+
+\subsection{Rank-1 Routing Over Controls and Parity (H2)}
+\label{sec:h2}
+
+\begin{table*}[t]
+\centering
+\caption{Evaluation results across 256 prompts ($128$ DAPO Math up to 30k tokens, $128$ Nemotron Strict IF up to 1,024 tokens) for untrained baselines, single-teacher controls, and best tested two-teacher students. \textbf{Math (8k+EOS)} counts correct solutions ending with EOS by 8,192 tokens; \textbf{Math (30k Total)} counts all 30k passes; \textbf{Strict IF (Prefix)} reports strict IF passes and valid empty \texttt{<think>\textbackslash n</think>} prefix counts. Paired 95\% CIs compare Macro accuracy against \texttt{FullFT Multi-Teacher (3e-6)}, except $r=1$ controls compared against routed $r=1$ ($^\dagger$).}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrrrrrrl@{}}
+\toprule
+Model / Group & Trainable & LR & Math (8k+EOS) & Math (30k Total) & Strict IF (Prefix) & Macro & $\Delta$ Macro [95\% CI] \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Untrained Base \& Specialist Teachers}} \\
+\texttt{MixSFT} (Base) & 0 & --- & 30 (23.4\%) & 48 (37.50\%) & 51 (128) & 38.67\% & $-15.23$ $[-21.09, -9.38]$ \\
+\texttt{RL-Math} (Teacher) & 3,075M & --- & 28 (21.9\%) & 70 (54.69\%) & 54 (128) & 48.44\% & $-5.47$ $[-11.33, +0.39]$ \\
+\texttt{RL-IF} (Teacher) & 3,075M & --- & 36 (28.1\%) & 49 (38.28\%) & 70 (127) & 46.48\% & $-7.42$ $[-12.89, -1.95]$ \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Single-Teacher Controls (Same 256 Mixed Rollout Prompts, 32 Steps)}} \\
+FullFT Math-Only & 3,075M & $3\text{e-}6$ & 26 (20.3\%) & 73 (57.03\%) & 49 (127) & 47.66\% & $-6.25$ $[-12.50, \phantom{-}0.00]$ \\
+FullFT IF-Only & 3,075M & $3\text{e-}6$ & 42 (32.8\%) & 56 (43.75\%) & 77 (127) & 51.95\% & $-1.95$ $[-7.81, +3.91]$ \\
+All-Linear $r=1$ Math-Only & 1.89M & $5\text{e-}5$ & 30 (23.4\%) & 70 (54.69\%) & 48 (128) & 46.09\% & $-8.20^\dagger$ $[-14.06, -2.34]$ \\
+All-Linear $r=1$ IF-Only & 1.89M & $5\text{e-}5$ & 33 (25.8\%) & 45 (35.16\%) & 67 (128) & 43.75\% & $-10.55^\dagger$ $[-16.41, -4.69]$ \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Two-Teacher Rank Sweep (Group A Best Tested Rates, $\alpha=32$)}} \\
+FullFT Multi-Teacher & 3,075M & $3\text{e-}6$ & 31 (24.2\%) & 69 (53.91\%) & 69 (128) & 53.91\% & Reference \\
+All-Linear LoRA $r=16$ & 30.23M & $1\text{e-}4$ & 36 (28.1\%) & 64 (50.00\%) & 70 (128) & 52.34\% & $-1.56$ $[-6.25, +3.12]$ \\
+All-Linear LoRA $r=4$ & 7.56M & $1\text{e-}4$ & 37 (28.9\%) & 70 (54.69\%) & 77 (128) & 57.42\% & $+3.52$ $[-1.17, +8.20]$ \\
+All-Linear LoRA $r=1$ & 1.89M & $5\text{e-}5$ & 35 (27.3\%) & 70 (54.69\%) & 69 (128) & 54.30\% & $+0.39$ $[-5.08, +5.86]$ \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Two-Teacher Placement Sweep at $\sim$7.5\,M Parameters (Group B Best Tested Rates, $\alpha=32$)}} \\
+MLP-Only LoRA $r=5$ & 7.05M & $2\text{e-}4$ & 34 (26.6\%) & 76 (59.38\%) & 72 (128) & 57.81\% & $+3.91$ $[-1.56, +9.38]$ \\
+Attention-Only LoRA $r=16$ & 7.67M & $2\text{e-}4$ & 28 (21.9\%) & 72 (56.25\%) & 73 (128) & 56.64\% & $+2.73$ $[-2.73, +8.20]$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures_expanded/fig4_routing_and_contrasts.pdf}
+\caption{Two-domain consolidation trade-off (a) and 95\% paired bootstrap contrasts (b). Single-teacher controls train on both prompt domains and favor their teacher's specialty (\texttt{FullFT IF-Only} also gains 48$\to$56 math passes over \texttt{MixSFT}, whereas $r=1$ controls gain only on their assigned domain). Routed $r=1$ gains on both domains and matches \texttt{FullFT}.}
+\label{fig:routing}
+\end{figure*}
+
+Table~\ref{tab:main} and Figure~\ref{fig:routing} present our cleanest empirical finding. To separate the benefit of two-teacher domain routing from mixed-prompt on-policy training alone, the single-teacher controls generate rollouts on the exact same 256 mixed math and IF prompts under an identical $r=1$ budget ($1.89$\,M trainable weights, $0.06\%$ of the base model) and 32-update schedule, changing only which teacher scores the trajectories. Under rank 1, single-teacher distillation produces strictly one-sided trade-offs (Figure~\ref{fig:routing}a): the math-only control matches two-teacher math accuracy while remaining near \texttt{MixSFT} on strict IF, whereas the IF-only control gains formatting accuracy while falling behind on math. (Full-weight IF-only distillation incidentally improves math over \texttt{MixSFT}, reflecting broader drift when updating all 3.08B parameters.)
+
+Routing each prompt to its domain specialist eliminates this trade-off within the same rank-1 subspace: routed $r=1$ gains $+15.6$\,pp over \texttt{MixSFT} and outperforms the math-only and IF-only controls by $+8.2$ and $+10.6$\,pp in macro accuracy, with all paired 95\% CIs excluding zero (Table~\ref{tab:main}, Figure~\ref{fig:routing}b). Against full-weight two-teacher MOPD, routed $r=1$ finishes within one net prompt ($54.3\%$ vs.\ $53.9\%$ macro, and ties identically when requiring math EOS completion), with its paired CI centered near zero. Although each individual projection perturbation $\Delta W = \alpha b a^\top$ has rank 1, composing 252 rank-1 updates across 36 nonlinear transformer layers gives the student ample representational capacity to separate long reasoning derivations from concise IF formatting without losing accuracy relative to full fine-tuning.
+
+\subsection{Module Placement and High-LR Divergence (H3)}
+\label{sec:placement}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures_expanded/fig5_placement_and_energy.pdf}
+\caption{Parameter-matched placement ($\sim$7.5\,M, $\alpha=32$): Macro accuracy vs.\ LR (a), Strict IF tolerance up to $5\times 10^{-4}$ (b), and 36-layer teacher weight-delta shares $\|\Delta W\|_F^2$ with per-parameter density ratios across all 252 block projections (c).}
+\label{fig:placement}
+\end{figure*}
+
+Motivated by single-task findings in which MLP adapters outperformed attention-only adapters at matched budgets \citep{schulman2025lora}, hypothesis \textbf{H3} predicted that allocating $\sim$7.5\,M trainable weights to MLP projections would outperform restricting them to attention. Empirically, however, once each placement family is tuned to its preferred learning rate, module choice has minimal effect on peak accuracy (Figure~\ref{fig:placement}a, Table~\ref{tab:main}): \texttt{MLP-Only r=5}, \texttt{All-Linear r=4}, and \texttt{Attn-Only r=16} all finish within a $1.2$\,pp band ($56.6\%$--$57.8\%$ macro), with broadly overlapping paired CIs (Figure~\ref{fig:routing}b) leaving H3's predicted MLP advantage unsupported.
+
+One possible explanation comes from examining how the teachers' static RL weight changes $\Delta W = W_{\text{teacher}} - W_{\text{MixSFT}}$ distribute across the 252 linear block projections once normalized by matrix size (Figure~\ref{fig:placement}c). In raw terms, MLP matrices account for over $80\%$ of total squared weight change $\sum \|\Delta W\|_F^2$ in both specialists—a pattern that initially appeared to favor MLP placement. Yet MLP projections also contain $86.6\%$ of all linear block parameters. Dividing total squared weight change by parameter count (which we refer to as \emph{update density}, the average squared weight change per individual parameter) shows that per-parameter movement in MLP is nearly identical to attention in \texttt{RL-Math} ($1.04\times$) and slightly lower than attention in \texttt{RL-IF} ($0.71\times$). Although static teacher weights do not govern how student gradients evolve during on-policy distillation, the absence of disproportionate per-parameter change in teacher MLPs offers a plausible structural explanation for why attention-only adapters were not bottlenecked at peak learning rates.
+
+While peak accuracy converges near $10^{-4}$--$2\times 10^{-4}$, the placement families diverge sharply when pushed to $5\times 10^{-4}$ (Figure~\ref{fig:placement}b, Table~\ref{tab:failures}). At that extreme step size, \texttt{MLP-Only r=5} and higher-rank all-linear adapters suffer near-complete strict IF collapse from malformed \texttt{<think>} prefixes, whereas \texttt{Attn-Only r=16} (alongside rank-1 \texttt{All-Linear r=1}) preserves valid empty prefixes across every IF prompt and retains most of its peak IF score.
+
+\section{Discussion, Limitations, and Conclusion}
+\label{sec:conclusion}
+
+\begin{table}[t]
+\centering
+\caption{High-learning-rate failure breakdown ($N=128$): Math total (EOS) and strict IF passes, valid empty-prefix counts (\textbf{Prefix}), \texttt{<think>} open/close counts, and content-rule passes (\textbf{Content}).}
+\label{tab:failures}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Run & LR & Math (EOS) & IF & Prefix & Open/Close & Content \\
+\midrule
+FullFT & $1\text{e-}5$ & 75 (75) & 0 & 0 & 128 / 0 & 14 \\
+All-Linear $r=16$ & $2\text{e-}4$ & 66 (64) & 0 & 0 & 128 / 3 & 32 \\
+All-Linear $r=16$ & $5\text{e-}4$ & 32 (32) & 0 & 0 & 128 / 0 & 41 \\
+All-Linear $r=4$ & $5\text{e-}4$ & 54 (7) & 0 & 0 & 0 / 0 & 30 \\
+MLP-Only $r=5$ & $5\text{e-}4$ & 59 (58) & 2 & 7 & 101 / 7 & 30 \\
+All-Linear $r=1$ & $5\text{e-}4$ & 59 (59) & 61 & 128 & 128 / 128 & 61 \\
+Attn-Only $r=16$ & $5\text{e-}4$ & 66 (65) & 64 & 128 & 128 / 128 & 64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Practical takeaways.}
+Low-rank MOPD cuts trainable weights to well under $1\%$ of \texttt{SmolLM3-3B} ($<0.5$\,GB of adapter and optimizer state vs.\ nearly $50$\,GB for full-weight AdamW) while preserving two-teacher consolidation even at rank $r=1$. Methodologically, two choices proved decisive for fair comparisons: (1) sweeping higher learning rates per LoRA family rather than reusing full fine-tuning's step size—reinforcing \citet{zhu2026sharedlr} that evaluating methods at one shared rate systematically penalizes LoRA—and (2) evaluating math under a 30k-token horizon rather than an 8k cutoff that truncates unfinished reasoning chains.
+
+\paragraph{Limitations.}
+Four boundaries qualify our study: (1) all runs train for 32 updates on 256 prompts with a 2,048-token math rollout cap (which most math training rollouts reach before terminating), leaving longer schedules and full-length training rollouts untested; (2) each configuration uses a single random seed (seed 29) and selects its best tested learning rate on the 256-prompt evaluation set, so multi-seed replications and independent held-out test benchmarks remain needed; (3) math and IF are evaluated separately, and consolidating three or more specialists (e.g., adding code) could require rank $r>1$; and (4) static teacher weight norms and surface tag counts diagnose behavioral collapse without isolating internal transformer circuits.
+
+\paragraph{Conclusion.}
+Across 32 two-teacher on-policy distillation updates on \texttt{SmolLM3-3B}, every LoRA family required learning rates one to two orders of magnitude above full fine-tuning to reach peak accuracy. At its tuned rate, domain-routed rank-1 LoRA ($0.06\%$ of base weights) substantially outperformed matched single-teacher controls ($+8.2$ to $+10.6$\,pp) and matched full-weight MOPD ($54.3\%$ vs.\ $53.9\%$). At matched $\sim$7.5\,M budgets, MLP-only, all-linear, and attention-only placements converged to similar peak accuracy ($56.6\%$--$57.8\%$, leaving H3 unresolved), differing mainly in their tolerance to extreme learning rates.
+
+\clearpage
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

@@ -26,3 +26,13 @@ credentials.json
 *.pt
 *.log
 data/test*.jsonl
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
